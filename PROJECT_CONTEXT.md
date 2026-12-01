@@ -190,7 +190,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   mitgelieferte Startliste (Assets), Vorrang für vor Ort eingetragene
   Werte.
 
-- Run 508 Go-Live-Plan: `.dev/golive_plan.md` ist Einstiegspunkt für
+- Run 508 Go-Live-Plan: `.dev/stand.md` (bis Run 515 golive_plan.md) ist Einstieg für
   den Go-Live SB/AT/CO (Status, Paco-Aufgaben, Mail an Yannik).
   Lokal Flutter 3.50.1, GitHub-Build 3.44.0: pubspec.lock und
   analysis_options.yaml lokal geändert, aber nicht committen.

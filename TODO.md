@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 515 · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 515a · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -7,7 +7,7 @@ abgeglichen, daher hält diese Datei nur die offenen Punkte schlank.
 Neu erledigte Punkte beim nächsten Archivierungs-Run dorthin verschieben.
 
 **Go-Live (seit 25.11.2026):** Reihenfolge und Status stehen in
-`.dev/golive_plan.md` – dort zuerst nachsehen.
+`.dev/stand.md` – dort zuerst nachsehen.
 
 **Aktueller Fokus (Paco, seit 2026-08-30):** korrekte Dateneingabe durch
 die MA und klare Benutzerführung (damit MA nicht durch die App irritiert
@@ -156,7 +156,7 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       nur künftig sauber halten? Ggf. mit Yannik klären, wie kritisch
       öffentlich bekannte TIDs sind.
       ENTSCHIEDEN (Paco, 25.11.2026): Repo wird nach dem Umzug auf den
-      Kino-Server privat (siehe .dev/golive_plan.md). Damit ist auch die
+      Kino-Server privat (siehe .dev/stand.md). Damit ist auch die
       Historie nicht mehr öffentlich; kein Neuschreiben, Dateien bis dahin
       nicht extra entfernen (bringt bei öffentlicher Historie nichts).
 

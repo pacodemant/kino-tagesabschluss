@@ -1,41 +1,71 @@
-# Go-Live-Plan SB / AT / CO
+# Projektstand Kassenabrechnung
 
-Stand: 26.11.2026 · Run 514b · Regie: Claude Code
+Stand: 1.12.2026 · Run 515 · gepflegt von Claude Code
 
-Diese Datei ist der Einstiegspunkt für jede Session. Claude liest sie
-zuerst, aktualisiert den Status nach jedem Schritt und hält oben fest,
-was gerade von Paco gebraucht wird.
-
----
-
-## ▶ Was gerade von Paco gebraucht wird
-
-Phase 1 (Claude) ist abgeschlossen (Runs 508–514). Jetzt hängt alles an
-Phase 2.
-
-**Stichtag Go-Live: Montag, 4. Januar 2027** (Yanniks Antwort in
-.dev/flurbocash stuff/fragen_yannik_nov3mi.md, "Erster Montag im
-Januar 2027"). Rechnung rückwärts: Mail an Yannik möglichst bald,
-damit er Server + Live-Keys bis ca. Mitte Dezember schafft und
-vor dem 4.1. ein echter Testversand in der SB möglich ist.
-
-1. **Mail an Yannik senden** – noch nicht raus (Stand 26.11., Postfach
-   geprüft). Entwurf unten im Abschnitt "Mail an Yannik", kopieren und
-   absenden. Das ist der Engpass für den Go-Live.
-2. **Entscheidung GitHub-Build:** Seit 25.11. scheitert die
-   Veröffentlichung der Test-App oft ("No artifacts named
-   github-pages"). Vorschlag: in .github/workflows/deploy.yml
-   `actions/upload-pages-artifact@v3` → `@v5` (eine Zeile). Antwort
-   "ja Build" genügt.
-
-Erledigt: Ausgabenlimit Anthropic (Paco, Prepaid-Guthaben je 5 €,
-nachladen von Hand). Folge im Live-Betrieb: Ist das Guthaben leer,
-scheitert der Belegscan an allen Standorten gleichzeitig; Beträge
-lassen sich dann manuell eintippen, die Abrechnung geht nicht verloren.
+Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
+die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ---
 
-## Arbeitsvereinbarung (Paco, 25.11.2026)
+## ▶ Lage
+
+- **Ziel:** Go-Live SB, AT, CO am **Montag, 4.1.2027** (mit Yannik
+  vereinbart, siehe .dev/flurbocash stuff/fragen_yannik_nov3mi.md).
+- **App:** für den Go-Live fertig (Phase 1, Runs 508–514). Es fehlen
+  nur Dinge von außen: Live-Zugangsdaten + Server von Yannik, Handys
+  für AT/CO.
+- **Test-App (GitHub Pages):** Build-Fix Run 515 eingespielt, Ergebnis
+  siehe Verlauf.
+
+## ▶ Was ich von dir brauche
+
+1. **Mail an Yannik senden** – offen seit 25.11. Der Engpass für alles
+   Weitere. Entwurf ganz unten ("Mail an Yannik"), Punkt 4 nennt jetzt
+   den 4.1. und bittet um die Daten bis ca. 18.12.
+2. **Belegscan-Key + Admin-PIN aufs Handy: willst du das vor dem
+   Go-Live?** Am 26.11. in einer anderen Sitzung besprochen
+   (Belegscan direkt vom Handy statt über den Cloudflare-Worker,
+   Admin-PIN je Gerät statt fest im Code). "go" war für den 27.11.
+   in der SB geplant, ist aber nicht passiert. Mein Rat: ja, vor dem
+   Go-Live, solange das Repo noch öffentlich ist; ca. 2 Runs.
+   Antwort "go Key+PIN" oder "nach Go-Live".
+3. Nach dem TODO-Aufräumen: die Streichliste kurz ansehen (kommt).
+
+## ▶ Was ich als Nächstes mache
+
+- TODO.md aufräumen (läuft seit 1.12.), danach Pakete unten eintragen.
+- Bei jedem Session-Start: Yannik-Mail und Build prüfen.
+
+## ▶ Wir warten auf
+
+- Yannik: Live-URL, Live-API-Keys SB/AT/CO, location_id SB + AT,
+  Server kassenabrechnung.c137-prime.de, CORS-Freigabe. (Mail noch
+  nicht raus.)
+- Smartphones für AT und CO: Modell und Termin unbekannt.
+
+## ▶ Weitere offene Fäden (nicht App-Code)
+
+- **Angebot ans Kino** (Vergütung/Lizenz): offen seit 3.11. Grundlagen
+  in .dev/verkauf/ und fragen_yannik.md 6.x, teils widersprüchlich.
+  Braucht eine eigene Sitzung mit dir; kein Termin.
+
+## ▶ Pakete (nächste Runs nach dem Go-Live)
+
+(wird nach dem TODO-Aufräumen eingetragen)
+
+## ▶ Verlauf (neueste oben)
+
+- 1.12. Run 515: GitHub-Build-Fix (upload-pages-artifact v5). Datei
+  zu stand.md umbenannt (vorher golive_plan.md), Projektleitung.
+- 26.11. Runs 514a/b: Stichtag 4.1.2027 eingetragen, Anthropic-Limit
+  erledigt. Paco richtet alle Handys selbst ein.
+- 25.–26.11. Runs 508–514: Phase 1 (siehe Tabelle unten).
+
+---
+
+## Arbeitsvereinbarung
+
+Go-Live (Paco, 25.11.2026):
 
 - "go Plan, Variante a": Ein go gilt für alle Runs aus Phase 1 unten.
   Claude führt sie nacheinander aus, testet selbst (Unit-/Widget-Tests,
@@ -45,6 +75,17 @@ lassen sich dann manuell eintippen, die Abrechnung geht nicht verloren.
 - Alles außerhalb dieses Plans fragt Claude weiterhin vorher
   (Standard-Lock aus AGENTS.md gilt sonst unverändert).
 - Rückkehrpunkt vor dem Plan: Git-Tag `v0.9.161-r507`.
+
+Projektleitung (Paco, 1.12.2026, "go Projekt"):
+
+- Claude führt das ganze Projekt, nicht nur den Go-Live. Diese Datei
+  ist der einzige Einstieg; oben steht immer die Lage auf einen Blick.
+- Session-Start: Claude liest diese Datei, schaut nach Yannik-Mails
+  und Build-Status und gibt Paco ZUERST die Lage in max. 10 Zeilen.
+- Nach jedem Schritt: Kopf dieser Datei aktualisieren (Lage, Paco-
+  Aufgaben mit "offen seit", nächster Schritt, Verlauf).
+- TODO.md ist das Archiv aller Ideen/Punkte; welche als Nächstes
+  drankommen, steht hier unter "Pakete".
 
 ## Technische Leitplanken für diesen Plan
 
@@ -58,6 +99,8 @@ lassen sich dann manuell eintippen, die Abrechnung geht nicht verloren.
   Pages, nur für Tests (Sandbox).
 
 ---
+
+# Go-Live SB / AT / CO (Details)
 
 ## Phase 1 – Claude allein (Status)
 
@@ -83,7 +126,7 @@ lassen sich dann manuell eintippen, die Abrechnung geht nicht verloren.
 ## Phase 2 – Paco (siehe oben "Was gerade gebraucht wird")
 
 - [ ] Mail an Yannik gesendet
-- [ ] Ausgabenlimit Anthropic gesetzt
+- [x] Ausgabenlimit Anthropic gesetzt (Prepaid je 5 €, 26.11.)
 - [x] Hosting-Variante entschieden: (a) GitHub-Release, Yanniks Server
       holt die Releases mit Leseschlüssel (Paco, 25.11.)
 
@@ -151,9 +194,10 @@ live gehen können, brauche ich noch vier Dinge von dir:
 3. Smartphones für AT und CO: Welches Modell, und wann sind sie da?
    Bekommt die SB auch ein neues?
 
-4. Termin: Sobald 1 und 2 stehen, brauche ich ein paar Tage zum
-   Einrichten und Testen. Wollen wir dann einen festen Starttermin
-   für die SB ausmachen? AT und CO folgen, sobald die Handys da sind.
+4. Termin: Wir haben Montag, den 4.1.2027 vereinbart. Damit ich die
+   Handys vorher in Ruhe einrichten und einen echten Testversand
+   machen kann, bräuchte ich 1 und 2 bis etwa 18.12. Klappt das?
+   AT und CO folgen, sobald die Handys da sind.
 
 Viele Grüße
 Paco

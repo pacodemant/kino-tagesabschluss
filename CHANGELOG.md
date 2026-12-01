@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 515a: Projektleitung durch Claude (Paco, "go Projekt", 1.12.).
+  .dev/golive_plan.md -> .dev/stand.md, oben Lage, Paco-Aufgaben,
+  Warten auf, Pakete, Verlauf. CLAUDE.md: Session-Start liest stand.md
+  und gibt zuerst die Lage in max. 10 Zeilen. Mail-Entwurf an Yannik
+  nennt den 4.1.2027. Kein App-Code geändert.
+
 - Run 515: GitHub-Build repariert. Seit 25.11. scheiterte das
   Veröffentlichen der Test-App oft ("No artifacts named github-pages",
   6 von 9 Builds); Ursache vermutlich der alte Upload-Baustein
