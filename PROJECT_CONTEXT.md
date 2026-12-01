@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.167 · Run 514
+Version: 0.9.168 · Run 515
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,11 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 514)
+## Laufender Entwicklungsstand (Run 515)
+
+- Run 515: deploy.yml nutzt actions/upload-pages-artifact@v5 (vorher
+  v3 von 2023, lud noch per upload-artifact@v4 hoch; deploy-pages@v5
+  fand das Paket sporadisch nicht: "No artifacts named github-pages").
 
 - Run 514: Einrichtungs-Checkliste .dev/einrichtung_checkliste.md;
   GeraeteEinrichtung prüft zusätzlich den Dev-Modus.

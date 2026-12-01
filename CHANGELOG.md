@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 515: GitHub-Build repariert. Seit 25.11. scheiterte das
+  Veröffentlichen der Test-App oft ("No artifacts named github-pages",
+  6 von 9 Builds); Ursache vermutlich der alte Upload-Baustein
+  upload-pages-artifact@v3 neben deploy-pages@v5. Jetzt @v5 (Paco-
+  Freigabe "ja Build", 1.12.). Keine Änderung am App-Verhalten.
+
 - Run 514: Einrichtungs-Checkliste `.dev/einrichtung_checkliste.md`
   (Kassen-Handy für den Go-Live, zum Abhaken vor Ort). Startmenü-
   Hinweis nennt jetzt die Beschriftungen aus den Einstellungen
