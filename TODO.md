@@ -1,13 +1,14 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 515a · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 515b · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
 abgeglichen, daher hält diese Datei nur die offenen Punkte schlank.
 Neu erledigte Punkte beim nächsten Archivierungs-Run dorthin verschieben.
 
-**Go-Live (seit 25.11.2026):** Reihenfolge und Status stehen in
-`.dev/stand.md` – dort zuerst nachsehen.
+**Projektstand und Prioritäten:** `.dev/stand.md` (seit 1.12.2026).
+Dort sind die offenen Punkte zu Paketen gebündelt (vor/nach Go-Live);
+diese Datei ist das vollständige Archiv der offenen Punkte.
 
 **Aktueller Fokus (Paco, seit 2026-08-30):** korrekte Dateneingabe durch
 die MA und klare Benutzerführung (damit MA nicht durch die App irritiert
@@ -26,19 +27,6 @@ um Durcheinander zu vermeiden.
       Sandbox bekannt: https://sandbox.flurbocash.c137-prime.de:666
       (wird aktuell für alle Tests genutzt). Ob das auch die
       Produktiv-URL ist oder Yannik später eine andere gibt: offen.
-
-- [ ] **Weitere Abrechnungsfelder** Kino-Soll, Bistro-Soll, Ausgaben,
-      Differenz werden laut Yannik NICHT benötigt (Flurbocash zieht
-      sich `system_total_cents` selbst aus dem Kassensystem; siehe
-      `.dev/flurbocash stuff/fragen_yannik.md`, Frage 2.2, beantwortet).
-      Offen bleibt nur noch: Mitarbeitername — laut Frage 2.3 war das
-      als zusätzliches freies JSON-Feld mitgeplant (analog zu `note`/
-      `sent_at`, seit Run 399a umgesetzt), aber bisher nicht in
-      `settlementsBody()` ergänzt.
-
-- [ ] **Stapel-Scanner: Übertragungsformat** Wie sollen gesammelte EC-Belege
-      an Flurbocash gehen — einzeln (je ein 2-Call-Flow) oder als Batch?
-      Separater Endpunkt oder derselbe wie die Tagesabrechnung?
 
 ---
 
@@ -145,21 +133,6 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       Rate-Limit + Herkunftsprüfung (Origin) im Worker, ggf. Worker
       unter neuem Namen anlegen.
 
-- [ ] **A2 HOCH: Echte Belege und TIDs öffentlich** In .dev/
-      kassenberichte dummies/img/ liegen echte Kassenschnitt-Fotos
-      (Stichprobe IMG_3606.JPG: Atlantis, TID lesbar, Umsätze, Datum);
-      dazu "Schauburgs TID Dummys"-Screenshots. Außerdem stehen alle
-      TIDs in der Git-Historie (gelöschte config/terminal_ids.json,
-      Run-488-Bericht/CHANGELOG-Stände). Fix: Dateien aus dem Repo
-      nehmen (lokal behalten, .gitignore). ENTSCHEIDUNG: Git-Historie
-      bereinigen (Neuschreiben + Force-Push, betrifft alle Klone) oder
-      nur künftig sauber halten? Ggf. mit Yannik klären, wie kritisch
-      öffentlich bekannte TIDs sind.
-      ENTSCHIEDEN (Paco, 25.11.2026): Repo wird nach dem Umzug auf den
-      Kino-Server privat (siehe .dev/stand.md). Damit ist auch die
-      Historie nicht mehr öffentlich; kein Neuschreiben, Dateien bis dahin
-      nicht extra entfernen (bringt bei öffentlicher Historie nichts).
-
 - [ ] **A3 MITTEL: Admin-PIN im Code** `1929` fest in
       einstellungen_seite.dart:436 und in CHANGELOG.md,
       PROJECT_CONTEXT.md, TODO_ERLEDIGT.md — öffentlich und in der
@@ -170,11 +143,6 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       gespeichert). OFFEN: Rücksetzweg bei vergessener PIN, ohne dass
       TIDs/API-Keys verloren gehen (z. B. Generalschlüssel nur bei
       Paco).
-
-- [ ] **A4 NIEDRIG: Weitere Spuren** Sandbox-Adresse von FC in
-      TODO.md/Doku, Anfang eines FC-API-Keys ("fck_2a843e19...") in
-      einer alten Doku-Fassung (Run 274l). Ohne vollständigen Key
-      wertlos, beim Aufräumen von A2 mit erledigen.
 
 ### B — Fehler, die abgefangen und verschluckt werden
 
@@ -241,8 +209,6 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       Gilt "ungesendet nie löschen" weiter (dann 30-Tage-Regel
       anpassen) oder soll nach 30 Tagen alles weg (Datenschutz)?
       Beide Funktionen sind ungetestet.
-
-### D — Netzwerk ohne Zeitlimit
 
 ### E — Gleiche Regel/Status an mehreren Stellen
 
@@ -488,31 +454,6 @@ Rechen- und Hilfslogik.
       sobald mind. ein Beleg Daten hat (`hatEcBelege`). Nur der
       Duplikat-Button selbst bleibt offen.
 
-- [ ] **Prüfen-Flag für Buchhaltung** Erst mit IT klären ob gewünscht und
-      wie es übermittelt wird (Flurbocash-Feld, E-Mail o. Ä.). Dann einplanen.
-
-- [ ] **Storno auf Belegen** Noch nie vorgekommen, aber die App muss
-      Stornos erkennen können.
-
-- [ ] **Vollständigkeits-Check: fehlende Terminal-Belege** Paco-Wunsch
-      (2026-09-07): Prüfung, ob am Ende von Schritt 2 alle für den
-      Standort erwarteten Terminal-Belege bereits eingescannt wurden;
-      falls nicht, Hinweis in der Art "Es fehlen noch Terminal-Nr.
-      XXXXX und YYYYYYY" — nur per Button "Verstanden" bestätigbar
-      (kein SnackBar-Wisch-weg; `beleg_scan_bestaetigen_dialog.dart`
-      als bestehendes Vorbild für einen Bestätigungs-Dialog).
-      BEWUSST ZURÜCKGESTELLT (Paco, 2026-09-07): Der Umstieg auf die
-      drei neuen SB-Terminals ist noch unruhig — die neuen Geräte
-      können vorerst nur Girocard, keine Kreditkarte, weshalb SB ab
-      heute sowohl die neuen als auch das alte Terminal parallel für
-      Zahlungen nutzt. Eine reine "sind alle TIDs aus
-      config/terminal_ids.json für diesen Standort gescannt"-Prüfung
-      würde deshalb ständig fälschlich warnen (z. B. wenn an einem Tag
-      keine Kreditkarten-Zahlung anfiel und das alte Terminal darum
-      gar nicht benutzt wurde). Vor einer Umsetzung muss erst geklärt
-      werden, wie "erwartet" von "an diesem Tag ggf. gar nicht genutzt"
-      unterschieden wird — sonst nervt der Hinweis mehr, als er hilft.
-
 - [ ] **BelegScan: Foto-Qualität/Ebenheit vor dem Senden prüfen**
       WARTEND (Paco-Idee 2026-09-18): Auslöser war die Frage, ob
       sich per iPhone-LiDAR prüfen lässt, ob ein Beleg beim
@@ -584,74 +525,6 @@ Rechen- und Hilfslogik.
 
 ### Flurbocash API-Integration *(Phase E — wartet auf IT)*
 
-- [ ] **"Erneut senden" → Korrektur-Call + Max-4-Fehlermeldung**
-      `settlement_number: 1` statt neuem Eintrag. Bei `400 "maximum reached"`:
-      verständliche Meldung + Textbutton "Info an Buchhaltung senden".
-      VERALTET (Paco-Entscheidung 2026-08-26): kein Mailversand für
-      Fallbacks vorgesehen — der Mail-Teil dieses Punkts entfällt.
-      Weiterhin offen: welcher Fallback beim 4x-Limit stattdessen
-      erscheinen soll (siehe .dev/flurbocash stuff/fragen_yannik.md,
-      Frage 3.4).
-      KORRIGIERT (2026-08-30, jetzt anhand `.dev/flurbocash stuff/
-      EXTERNAL_API_Schauburg_de.md` verifiziert, nicht mehr nur
-      vermutet): Die Notiz vom 2026-08-29 hier war falsch. Laut Doku
-      (Zeile 64-69) steuert `settlement_number` explizit, was ein PUT
-      auf `/settlements` bewirkt — WEGLASSEN legt eine NEUE Abrechnung
-      an (naechste freie Nummer, 1-4 pro Tag), nur ein gesetzter Wert
-      1-4 UEBERSCHREIBT eine bestehende. `settlementsBody()`
-      (api_upload_service.dart) setzt dieses Feld aktuell NIE. Jeder
-      Sendevorgang — Erstversand, "Erneut senden" nach einer Korrektur,
-      oder ein Doppel-Tap vor dem Run-400-Fix — legt bei Flurbocash also
-      tatsaechlich eine ZUSAETZLICHE Abrechnung an statt die vorherige
-      zu ersetzen. Die Server-Antwort-Felder `entered_total_cents` (Summe
-      ueber ALLE bisher fuer den Tag eingereichten Abrechnungen) und
-      `discrepancy_cents` zeigen das direkt: bei Paco am 2026-08-30 mit
-      Testdaten beobachtet (entered 3.757,20 € vs. system 1.545,00 €,
-      passt zu mehrfachem Testsenden ohne settlement_number).
-      Noch nicht Run-reif: Paco will vorher selbst verschiedene
-      Szenarien in der Sandbox durchspielen (Korrektur senden,
-      versehentlich doppelt senden, neue Abrechnung z. B. bei Bar Tabak
-      mit seinen 2 taeglichen Abrechnungen), um zu verstehen was
-      tatsaechlich gebraucht wird, bevor ein Loesungsansatz feststeht
-      (z. B. "immer settlement_number 1" wuerde fuer Bar Tabak mit 2
-      echten Abrechnungen/Tag vermutlich nicht reichen). Aktueller
-      Fokus liegt ohnehin auf MA-Bedienfuehrung/Dateneingabe-
-      Korrektheit, nicht auf diesem Thema (siehe Hinweis am Dateianfang).
-      Ergänzung Paco-Idee (2026-08-22): lokale Verlauf-Seite soll bei
-      einer Korrektur nicht nur `gesendetAm` am bestehenden Eintrag
-      aktualisieren, sondern einen zusätzlichen, eigenen
-      Verlaufseintrag anlegen — mit "Heute"-Badge (falls zutreffend)
-      UND einem neuen "Korr."-Badge, damit der ursprüngliche und der
-      Korrektur-Versand beide sichtbar und unterscheidbar bleiben.
-      Betrifft primär die lokale Datenhaltung/UI (verlauf_seite.dart,
-      verlauf_detail_seite.dart, TagesabschlussFinal), weitgehend
-      unabhängig von der offenen `settlement_number`-Frage oben — aber
-      inhaltlich verwandt, da beides denselben "Erneut senden"-Vorgang
-      betrifft. Vor Umsetzung klären, ob/wie sich das mit der
-      Mehrfach-Abrechnung-Logik für Kinos mit `maxAbrechnungenProTag`
-      > 1 (aktuell nur Bar Tabak) verträgt.
-      Zusatz (Run 399b): seit Run 399b zeigt
-      `LokalerSpeicher.ladeFinaleTagesabschluesseNeuesteProTag()`
-      im Verlauf und auf der Startseite pro Kalendertag grundsätzlich
-      nur noch den zuletzt erstellten Eintrag an (Paco-Entscheidung,
-      ausgelöst durch einen liegengebliebenen Testdaten-/Korrektur-
-      Eintrag im Verlauf). Ein zusätzlicher Korrektur-Verlaufseintrag
-      würde bei der Umsetzung dieses Punkts also ebenfalls
-      ausgeblendet, sofern er älter ist als der Haupteintrag —
-      diese Filterung muss beim Umsetzen entweder mit einbezogen
-      oder für Korrektur-Einträge gezielt umgangen werden.
-      Stand Run 477: Der Korrektur-Call selbst ist umgesetzt (vom
-      Server bestätigte settlement_number wird pro Kino + Abrechnungstag
-      gemerkt, jeder weitere Versand des Tages überschreibt, siehe
-      CHANGELOG). Run 478: Button/Popup heißen bei einer Korrektur
-      "Korrektur an Büro senden"/"Korrektur gesendet"; wurde die
-      gemerkte Abrechnung in FC gelöscht, legt die App automatisch neu
-      an. Run 479: "Korr."-Idee in vereinfachter Form umgesetzt
-      (Paco-Entscheidung 2026-09-26): kein zusätzlicher Verlaufseintrag,
-      sondern ein Badge "Korrigiert" am einen Eintrag des Tages; das
-      Original bleibt lokal nicht erhalten. Offen bleibt hier nur noch
-      die Fallback-Meldung beim 4x-Limit.
-
 - [ ] **Mechanismus für Verbindungsabbruch waehrend des Uebertragens**
       (Paco-Notiz 2026-08-30) Fall: Verbindung geht ausgerechnet
       waehrend des laufenden Sendevorgangs verloren (nicht vorher — die
@@ -714,16 +587,6 @@ Rechen- und Hilfslogik.
       (Mittag + Tagesende, künftig Buttons "1. Abrechnung"/"2.
       Abrechnung", FC-Nr. 1 und die nächste) muss das beim Umbau pro
       1./2. Abrechnung getrennt werden, sonst überschreibt die 2. die 1.
-
-### Stapel-Scanner *(Phase D/E — wartet auf IT)*
-
-- [ ] **Stapel-Scanner: Seite & Grundstruktur** Eigene Seite im
-      Verwaltungsbereich (hinter PIN). MA scannt reihenweise Belege, gespeichert
-      wie Verlauf. Nutzt EC-Kachel-Komponente aus Phase A. Senden-Button als Dummy.
-      Setzt TID-Whitelist und CORS-Freigabe voraus.
-
-- [ ] **Stapel-Scanner: echter Versand** Dummy-Button durch echten
-      Flurbocash-Call ersetzen. Format abhängig von Yannik-Antwort.
 
 ### App-Update / PWA
 
@@ -808,21 +671,6 @@ Rechen- und Hilfslogik.
       sie in den Daten vorhanden ist. Pro Beleg zusätzlich die einzelnen
       Kartenart-Zeilen ergänzen (gefiltert nach `belegIndex` analog zu
       `ApiUploadService._terminalsListe()`).
-
-- [ ] **Grünes "gesendet"-Badge im Verlauf** Aktuell gibt es nur ein
-      negatives `NichtGesendetBadge` (angezeigt wenn
-      `eintrag.gesendetAm == null`), aber kein positives Badge für
-      erfolgreich gesendete Einträge — der Zustand "gesendet" ist nur
-      am Fehlen des roten Badges erkennbar. Neues grünes Badge analog
-      zu `NichtGesendetBadge`/`HeuteBadge` ergänzen
-      (`verlauf_seite.dart`, `verlauf_detail_seite.dart`).
-      Zur Klarstellung (Prüfung 2026-08-22): Der frühere Bug
-      "erfolgreich gesendete Einträge zeigen weiterhin 'noch nicht
-      gesendet'" ist NICHT mehr offen — bereits in Run 396
-      vollständig behoben (beide Ursachen: markiereAlsGesendet() im
-      falschen mounted-Block + Verlauf-Liste lud nach "Erneut
-      senden" nicht neu). Dieser Punkt hier ist rein additiv (neues
-      positives Badge), kein Bugfix.
 
 - [ ] **Beleg-Foto im Verlauf exportieren/teilen** Miniaturansicht +
       Vollbild-Zoom ist seit Run 399a da (`verlauf_detail_seite.dart`,
@@ -1328,50 +1176,8 @@ Rechen- und Hilfslogik.
 
 ## ✅ Validierungen & Plausibilitätsprüfungen
 
-### Stückelung — Harte Fehler
-- *(Münzfeld-Teilbarkeit: bereits implementiert)*
-
-### Stückelung — Weiche Warnungen
-- [ ] Gesamtbarbestand nach Wechselgeld überschreitet Schwellwert (z. B. 3.000 €)
-      *(Run 317: bewusst weggelassen — Schritt-1-Übersicht macht den Wert
-      bereits sichtbar, Dialog wäre meist falsch-positiv.)*
-
-- [ ] Einzelne Denomination > 80 % des Gesamtbestands
-      *(Run 317: bewusst weggelassen — beim physischen Zählen offensichtlich,
-      zu edge-case für MA-Alltag.)*
-
-### Soll-Felder
-- [ ] Bistro-Soll > Kino-Soll — weicher Hinweis: in Run 316
-      umgesetzt, in Run 316a wieder entfernt. Grund: Prämisse
-      trifft nicht standortübergreifend zu — in der Gondel gibt
-      es Restaurant-Umsatz aus der Küche, dort kann Bistro-Soll
-      legitim höher sein als Kino-Soll. Vorerst bewusst offen
-      gelassen (MA prüfen Eingabe manuell); bei Bedarf durch die
-      Kino-Leitung ggf. später standortabhängig wieder einführen.
-
-### EC-Umsatz
-- [ ] EC-Betrag > Gesamt-Soll — harter Fehler
-      *(Run 317: weggelassen — im Ziffern-Modus kein realistisches Risiko.)*
-- [ ] **Hinweis, wenn nicht alle Terminals erfasst wurden** (Paco,
-      2026-09-25) Vor dem Senden einen Hinweistext zeigen, wenn für
-      den Standort nicht alle Terminals gescannt bzw. eingegeben
-      wurden (Abgleich z. B. gegen config/terminal_ids.json). Erst
-      umsetzen, wenn die Einrichtung der neuen Terminals
-      abgeschlossen ist. Bis dahin muss die MA bei einer zu großen
-      Differenz selbst prüfen, ob sie an alle Kassenschnitte gedacht
-      hat.
-
-### Differenz / Kassenstand
-- [ ] Differenz Soll/Ist überschreitet Schwellwert (± 50 €) — Bestätigung
-      *(Run 317: weggelassen — Schritt 3 zeigt Differenz bereits rot/grün,
-      Dialog wäre redundante Friction.)*
-
-- [ ] Ist > Soll — Warnung mit Erklärungstext
-      *(Run 317: weggelassen — grüne Differenz in Schritt 3 reicht.)*
-
-### Belege / Ausgaben
-- [ ] Ausgaben > Barbestand — harter Fehler
-      *(Run 317: weggelassen — im Ziffern-Modus kein realistisches Risiko.)*
+*(Alle übrigen Prüfungen: umgesetzt oder bewusst verworfen, siehe
+TODO_ERLEDIGT.md, "Aufräumen Run 515b".)*
 
 ### Zeitliche Plausibilität
 - [ ] Zweite Abrechnung: Soll niedriger als erste — weicher Hinweis

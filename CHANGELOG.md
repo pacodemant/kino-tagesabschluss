@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 515b: TODO.md gegen Code/Git/Yannik-Antworten geprüft. 19
+  erledigte oder überholte Punkte nach TODO_ERLEDIGT.md ("Aufräumen
+  Run 515b"), 64 offen. Offene Punkte in .dev/stand.md zu Paketen
+  gebündelt (V1–V3 vor Go-Live, N1–N6 danach) plus Streichkandidaten.
+  Neu gefunden: QR-Code im Footer zeigt auf GitHub-Adresse (Phase 3).
+  Kein App-Code geändert.
+
 - Run 515a: Projektleitung durch Claude (Paco, "go Projekt", 1.12.).
   .dev/golive_plan.md -> .dev/stand.md, oben Lage, Paco-Aufgaben,
   Warten auf, Pakete, Verlauf. CLAUDE.md: Session-Start liest stand.md

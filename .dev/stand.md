@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 1.12.2026 · Run 515 · gepflegt von Claude Code
+Stand: 1.12.2026 · Run 515b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -14,8 +14,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 - **App:** für den Go-Live fertig (Phase 1, Runs 508–514). Es fehlen
   nur Dinge von außen: Live-Zugangsdaten + Server von Yannik, Handys
   für AT/CO.
-- **Test-App (GitHub Pages):** Build-Fix Run 515 eingespielt, Ergebnis
-  siehe Verlauf.
+- **Test-App (GitHub Pages):** Build läuft wieder (Run 515), zeigt
+  Version 0.9.168.
 
 ## ▶ Was ich von dir brauche
 
@@ -29,11 +29,14 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    in der SB geplant, ist aber nicht passiert. Mein Rat: ja, vor dem
    Go-Live, solange das Repo noch öffentlich ist; ca. 2 Runs.
    Antwort "go Key+PIN" oder "nach Go-Live".
-3. Nach dem TODO-Aufräumen: die Streichliste kurz ansehen (kommt).
+3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
+   ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
+4. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
+   sagen, welche bleiben sollen. Nicht eilig.
 
 ## ▶ Was ich als Nächstes mache
 
-- TODO.md aufräumen (läuft seit 1.12.), danach Pakete unten eintragen.
+- Mit "go V1": Paket V1 (1 Run, selbst getestet).
 - Bei jedem Session-Start: Yannik-Mail und Build prüfen.
 
 ## ▶ Wir warten auf
@@ -51,10 +54,70 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Pakete (nächste Runs nach dem Go-Live)
 
-(wird nach dem TODO-Aufräumen eingetragen)
+TODO.md ist am 1.12. gegen Code und Git geprüft worden (Run 515b):
+19 Punkte waren erledigt oder überholt und stehen jetzt in
+TODO_ERLEDIGT.md, 64 sind offen. Die offenen sind hier zu Paketen
+gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
+
+### Vor dem Go-Live
+
+- **V1 Sendestatus-Lücken** (1 Run, klein, wartet auf "go V1")
+  a) Grüner Haken im Startmenü wird nicht neu geprüft, wenn die App
+     nur im Hintergrund war (Haken vom Vortag bleibt stehen).
+     "Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick"
+  b) "Erneut senden" im Verlauf setzt den grünen Haken im Startmenü
+     nicht; ein Fehlversuch für einen ALTEN Tag färbt HEUTE rot.
+     "Gesendet-Status aus einer Quelle" (nur diese 2 Lücken)
+  c) "testdaten"-Kommentar bleibt nach Ausschalten des Dev-Modus im
+     Entwurf stehen und würde echt mitgesendet.
+     "testdaten-Kommentar verschwindet nicht"
+  Warum vorher: "Erneut senden" im Verlauf ist genau der Rettungsweg
+  aus der Checkliste; c) betrifft den Einrichtungstag. Alle drei im
+  Code bestätigt (1.12.).
+- **V2 Belegscan-Key + Admin-PIN aufs Handy** (2 Runs, wartet auf
+  deine Entscheidung, siehe oben). Betrifft Audit A1/A3 und das Feld
+  "Anthropic API-Key".
+- **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
+  NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
+  (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
+  muss auf die neue Adresse umgestellt werden.
+
+### Nach dem Go-Live (Vorschlag Reihenfolge)
+
+- **N1 Sendestatus & Kommentar:** Vermerke im Kommentar bei
+  Verbindungsabbruch, Offline-Hinweis Belegscan "manuell eingeben",
+  Datumsprüfung im Scan-Popup, Audit B4 + C3.
+- **N2 Robustheit Speicher:** Audit B1/B2/B3/B5, globale
+  Fehlerbehandlung, toter Hive-Code Getränkeliste, try/catch
+  Zahlungsarten.
+- **N3 Verlauf:** JSON-Knopf, Unterkategorien klappbar, Kartenarten
+  pro Beleg, Verlauf löschen (Dev). Dazu Audit C4 Aufbewahrung
+  (braucht deine Entscheidung: wie lange bleiben Einträge?).
+- **N4 Bar Tabak + Gondel:** zwei Startseiten-Buttons, 2-Settlement-
+  Logik, Hinweis "2. Abrechnung Soll niedriger", Gondel-Abrechnung.
+- **N5 Kino SOLL:** Getränke am Kino-Terminal, MA-Hinweis Schritt 2
+  (Klärung mit Mello nötig).
+- **N6 Technik:** Flutter-Version im GitHub-Build anheben, Tests für
+  Seiten ohne Test (Audit G2), später Architektur (EC-Beleg-Klasse,
+  Schritt-2-Logik auslagern).
+- **Irgendwann:** Hilfe (Videos, Sprachen), Roadmap-Ideen, kleine
+  Text-/Optik-Punkte.
+
+### Streichkandidaten (deine Entscheidung, nicht eilig)
+
+- "Duplikat-Button" – Zweck ist auch dir unklar.
+- "Remote-Konfigurationsdashboard" + "Admin-Dashboard Kino-IT" –
+  gegen die Linie "Konfiguration von Hand am Handy".
+- "Abschluss-Export PDF/Teilen" – Daten gehen ohnehin an Flurbocash.
+- "Echte TIDs in Kommentar und Tests" – erledigt sich durch das
+  private Repo.
+- "Android-Build: AGP zu alt" + "CocoaPods entfernen" – betreffen nur
+  native Testbuilds, nicht die PWA.
 
 ## ▶ Verlauf (neueste oben)
 
+- 1.12. Run 515b: TODO.md geprüft und aufgeräumt (83 -> 64 offene
+  Punkte), Pakete und Streichkandidaten oben.
 - 1.12. Run 515: GitHub-Build-Fix (upload-pages-artifact v5). Datei
   zu stand.md umbenannt (vorher golive_plan.md), Projektleitung.
 - 26.11. Runs 514a/b: Stichtag 4.1.2027 eingetragen, Anthropic-Limit
@@ -137,7 +200,7 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 - [ ] Yannik hat Server eingerichtet (kassenabrechnung.c137-prime.de)
       und die Adresse für Uploads freigegeben (CORS, Sandbox + Live)
 - [ ] Claude: Release-Build für die neue Adresse (neuer base-href),
-      erstes GitHub-Release
+      QR-Code im Footer auf neue Adresse, erstes GitHub-Release
 - [ ] Leseschlüssel für Yannik anlegen (Claude sagt Paco, wo klicken)
 - [ ] SB: alte Abrechnungen bestätigt gesendet, Handy nach Checkliste
       neu eingerichtet, ein echter Testversand ins Livesystem
