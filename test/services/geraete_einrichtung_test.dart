@@ -64,6 +64,18 @@ void main() {
     ]);
   });
 
+  test('Anthropic-Key allein reicht für den Belegscan (Run 516)', () async {
+    await vollstaendigEingerichtet('kino_01');
+    final SharedPreferences speicher = await SharedPreferences.getInstance();
+    await speicher.remove(BelegScanService.belegScanUrlPrefKey);
+    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
+      GeraeteEinrichtung.belegScanFehlt,
+    ]);
+
+    await speicher.setString(BelegScanService.anthropicKeyPrefKey, 'k');
+    expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), isEmpty);
+  });
+
   test('SB im Livesystem ohne Live-Adresse und Live-location_id', () async {
     await vollstaendigEingerichtet('kino_01');
     await ApiUploadService.speichereLiveModus('kino_01', true);

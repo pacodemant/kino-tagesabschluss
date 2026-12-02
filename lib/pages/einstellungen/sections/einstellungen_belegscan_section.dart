@@ -35,8 +35,8 @@ class EinstellungenBelegscanSection extends StatelessWidget {
             child: TextField(
               controller: belegScanUrlController,
               decoration: const InputDecoration(
-                labelText: 'Service-URL',
-                hintText: 'z. B. https://…workers.dev',
+                labelText: 'Service-URL (alt, leer lassen)',
+                helperText: 'Nur für Geräte ohne Anthropic-Key',
                 isDense: true,
               ),
               onChanged: (_) => onBelegScanUrlGeaendert(),
@@ -46,8 +46,14 @@ class EinstellungenBelegscanSection extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: TextField(
               controller: anthropicApiKeyController,
+              // Run 516: Der Key wird jetzt benutzt (Scan direkt an
+              // Anthropic), deshalb verdeckt wie der Flurbocash-Key.
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
               decoration: const InputDecoration(
                 labelText: 'Anthropic API-Key',
+                helperText: 'Belegscan geht damit direkt an Anthropic',
               ),
               onChanged: (_) => onAnthropicApiKeyGeaendert(),
             ),

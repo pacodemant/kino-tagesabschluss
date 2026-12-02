@@ -63,8 +63,8 @@ void main() {
   });
 
   test(
-      'Service-URL nicht konfiguriert -> BelegScanException mit '
-      'entsprechendem Hinweis', () async {
+      'Weder Key noch Service-URL -> BelegScanException mit Hinweis auf '
+      'den Anthropic-Key (Run 516)', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
 
     expect(
@@ -73,7 +73,94 @@ void main() {
         isA<BelegScanException>().having(
           (BelegScanException e) => e.message,
           'message',
-          contains('Service-URL nicht konfiguriert'),
+          contains('Anthropic-Key eintragen'),
+        ),
+      ),
+    );
+  });
+
+  test(
+      'Mit Anthropic-Key: Anfrage geht direkt an Anthropic, mit Key und '
+      'Browser-Header, nicht an den Worker (Run 516)', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      BelegScanService.belegScanUrlPrefKey: 'https://worker.example/scan',
+      BelegScanService.anthropicKeyPrefKey: '  test-key  ',
+    });
+    Uri? ziel;
+    Map<String, String>? kopf;
+    BelegScanService.httpPostUeberschreibung =
+        (Uri url, Map<String, String> headers, String body) async {
+      ziel = url;
+      kopf = headers;
+      return http.Response(
+        anthropicAntwort(<String, dynamic>{'kein_terminal_beleg': false}),
+        200,
+      );
+    };
+
+    await BelegScanService.scan(fakeBild());
+
+    expect(ziel, Uri.parse('https://api.anthropic.com/v1/messages'));
+    expect(kopf!['x-api-key'], 'test-key');
+    expect(kopf!['anthropic-dangerous-direct-browser-access'], 'true');
+    expect(kopf!['anthropic-version'], isNotEmpty);
+  });
+
+  test(
+      'Ohne Anthropic-Key: weiter über die Service-URL, ohne Key im '
+      'Header (Übergang, Run 516)', () async {
+    Uri? ziel;
+    Map<String, String>? kopf;
+    BelegScanService.httpPostUeberschreibung =
+        (Uri url, Map<String, String> headers, String body) async {
+      ziel = url;
+      kopf = headers;
+      return http.Response(
+        anthropicAntwort(<String, dynamic>{'kein_terminal_beleg': false}),
+        200,
+      );
+    };
+
+    await BelegScanService.scan(fakeBild());
+
+    expect(ziel, Uri.parse('https://worker.example/scan'));
+    expect(kopf!.containsKey('x-api-key'), isFalse);
+  });
+
+  test('Key ungültig (401) -> verständlicher Hinweis (Run 516)', () async {
+    BelegScanService.httpPostUeberschreibung =
+        (Uri url, Map<String, String> headers, String body) async =>
+            http.Response('{"type":"error"}', 401);
+
+    await expectLater(
+      BelegScanService.scan(fakeBild()),
+      throwsA(
+        isA<BelegScanException>().having(
+          (BelegScanException e) => e.message,
+          'message',
+          contains('Anthropic-Key ungültig'),
+        ),
+      ),
+    );
+  });
+
+  test('Guthaben leer -> Hinweis "Guthaben aufgebraucht" (Run 516)',
+      () async {
+    BelegScanService.httpPostUeberschreibung =
+        (Uri url, Map<String, String> headers, String body) async =>
+            http.Response(
+              '{"type":"error","error":{"type":"invalid_request_error",'
+              '"message":"Your credit balance is too low"}}',
+              400,
+            );
+
+    await expectLater(
+      BelegScanService.scan(fakeBild()),
+      throwsA(
+        isA<BelegScanException>().having(
+          (BelegScanException e) => e.message,
+          'message',
+          contains('Guthaben aufgebraucht'),
         ),
       ),
     );

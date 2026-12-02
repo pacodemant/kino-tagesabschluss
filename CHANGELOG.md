@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 516: Belegscan direkt vom Handy an Anthropic (Paket V2, Teil 1;
+  Paco 2.12.). Der Anthropic API-Key in den Einstellungen wird jetzt
+  benutzt (Feld verdeckt); ohne Key läuft der Scan übergangsweise
+  weiter über den Cloudflare-Worker. Eigene Hinweise bei ungültigem Key
+  und leerem Guthaben. Startmenü-Hinweis: "Anthropic API-Key
+  (Belegscan) fehlt". Checkliste angepasst. 5 neue Tests.
+
 - Run 515d: stand.md – Paco-Entscheidung GitHub Pro (Test-App auf
   GitHub Pages bleibt nach Privatschaltung); Repo bleibt bei Paco,
   Eigentumsfrage gehört ins Angebot. Kein App-Code geändert.

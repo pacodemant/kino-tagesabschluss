@@ -18,7 +18,7 @@ class GeraeteEinrichtung {
   static const String apiKeyFehlt = 'API-Key fehlt';
   static const String locationIdFehlt = 'location_id fehlt';
   static const String tidsFehlen = 'TIDs fehlen';
-  static const String belegScanFehlt = 'Belegscan-Service-URL fehlt';
+  static const String belegScanFehlt = 'Anthropic API-Key (Belegscan) fehlt';
   // Run 514: Dev-Modus schreibt "testdaten" in den Kommentar an FC.
   static const String devModusAn = 'Dev-Modus (Auto-Fill) ist an';
 
@@ -51,7 +51,7 @@ class GeraeteEinrichtung {
     if ((await TerminalIdsConfigService.ladeTids(kinoId)).isEmpty) {
       fehlend.add(tidsFehlen);
     }
-    if ((await BelegScanService.ladeWorkerUrl()).isEmpty) {
+    if (!await BelegScanService.istEingerichtet()) {
       fehlend.add(belegScanFehlt);
     }
     if (await DevModus.istAktiv()) fehlend.add(devModusAn);

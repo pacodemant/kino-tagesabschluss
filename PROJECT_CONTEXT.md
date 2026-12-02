@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.168 · Run 515
+Version: 0.9.169 · Run 516
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,15 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 515)
+## Laufender Entwicklungsstand (Run 516)
+
+- Run 516: BelegScanService geht mit Anthropic-Key (Pref
+  'anthropic_api_key', Einstellungen → Belegscan) direkt an
+  api.anthropic.com (Header x-api-key, anthropic-version 2026-10-21,
+  anthropic-dangerous-direct-browser-access; CORS am 2.12. per curl
+  geprüft). Ohne Key Übergangsweg über die Service-URL (Worker).
+  istEingerichtet() für GeraeteEinrichtung. 401 und "credit balance"
+  mit eigenem Hinweis. Modell unverändert claude-sonnet-4-6.
 
 - Run 515: deploy.yml nutzt actions/upload-pages-artifact@v5 (vorher
   v3 von 2023, lud noch per upload-artifact@v4 hoch; deploy-pages@v5

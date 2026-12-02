@@ -1,6 +1,6 @@
 # Einrichtung Kassen-Handy (Go-Live)
 
-Stand: Run 514 · 26.11.2026 · für SB, AT, CO (je ein Handy pro Standort)
+Stand: Run 516 · 2.12.2026 · für SB, AT, CO (je ein Handy pro Standort)
 
 Zum Abhaken vor Ort. Was mit **(Yannik)** markiert ist, kommt von
 Yannik, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
@@ -37,8 +37,9 @@ Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
       schon "Standard: 5", dann leer lassen.
 - [ ] **API-Key**: Live-Key dieses Standorts eintragen **(Yannik)**.
       Das Feld zeigt nur Punkte, deshalb am besten einfügen statt tippen.
-- [ ] **Belegscan → Service-URL**: eintragen (von Paco).
-      Feld **Anthropic API-Key** leer lassen, wird nicht benutzt.
+- [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, eigener
+      Key je Standort, z. B. "Kasse SB"). Einfügen statt tippen.
+      Feld **Service-URL (alt)** leer lassen.
 - [ ] **TIDs**: alle Kartenterminals des Standorts (SB 3, AT 1, CO 1),
       jeweils **Nr.** wie auf dem Gerät, **KK** anhaken, wenn das Gerät
       an der Kinokasse hängt.

@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 515d · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 516 · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -132,6 +132,10 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       Code möglich: Ausgabenlimit im Anthropic-Konto setzen,
       Rate-Limit + Herkunftsprüfung (Origin) im Worker, ggf. Worker
       unter neuem Namen anlegen.
+      Stand Run 516: Scan geht mit Key direkt an Anthropic, Worker nur
+      noch Übergang. Erledigt, sobald alle aktiven Handys einen Key
+      haben und Paco den Worker bei Cloudflare gelöscht hat. Danach
+      Worker-Weg und Feld "Service-URL" aus dem Code entfernen.
 
 - [ ] **A3 MITTEL: Admin-PIN im Code** `1929` fest in
       einstellungen_seite.dart:436 und in CHANGELOG.md,
@@ -1054,7 +1058,8 @@ Rechen- und Hilfslogik.
       gespeichert, aber nirgends gelesen (beleg_scan_service.dart
       sendet den Scan-Request ohne API-Key-Header); Feld entfernen
       (da nie genutzt) oder Scan-Request tatsächlich mit API-Key
-      versehen?
+      versehen? → Erledigt Run 516: Scan nutzt den Key jetzt (direkt
+      an Anthropic).
       Erledigt: Run 429 (Ausgaben-Familie: 7 parallele Listen zu
       List<AusgabenZeile> konsolidiert, ~90 Fundstellen betroffen,
       neue Widget-Interaktionstests für Zeile hinzufügen/entfernen —

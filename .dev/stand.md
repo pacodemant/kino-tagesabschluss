@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 515d · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 516 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -22,13 +22,13 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 1. **Mail an Yannik senden** – offen seit 25.11. Der Engpass für alles
    Weitere. Entwurf ganz unten ("Mail an Yannik"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
-2. **Belegscan-Key + Admin-PIN aufs Handy: willst du das vor dem
-   Go-Live?** Am 26.11. in einer anderen Sitzung besprochen
-   (Belegscan direkt vom Handy statt über den Cloudflare-Worker,
-   Admin-PIN je Gerät statt fest im Code). "go" war für den 27.11.
-   in der SB geplant, ist aber nicht passiert. Mein Rat: ja, vor dem
-   Go-Live, solange das Repo noch öffentlich ist; ca. 2 Runs.
-   Antwort "go Key+PIN" oder "nach Go-Live".
+2. **Belegscan-Key ins SB-Handy** (Run 516 ist live, 2.12.):
+   a) console.anthropic.com → API Keys → neuen Key "Kasse SB"
+      anlegen, b) SB-Handy: App neu laden (Version r516), Einstellungen
+      → Admin → Belegscan → "Anthropic API-Key" einfügen, "Service-URL
+      (alt)" leeren, c) einen Beleg scannen. Danach dein iPhone
+      genauso. Wenn beide gehen: Worker bei Cloudflare löschen.
+   **Admin-PIN je Gerät** (Teil 2 von V2) wartet weiter auf "go PIN".
 3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
    ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
 4. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
@@ -78,9 +78,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   Warum vorher: "Erneut senden" im Verlauf ist genau der Rettungsweg
   aus der Checkliste; c) betrifft den Einrichtungstag. Alle drei im
   Code bestätigt (1.12.).
-- **V2 Belegscan-Key + Admin-PIN aufs Handy** (2 Runs, wartet auf
-  deine Entscheidung, siehe oben). Betrifft Audit A1/A3 und das Feld
-  "Anthropic API-Key".
+- **V2 Belegscan-Key + Admin-PIN aufs Handy:** Teil 1 (Belegscan
+  direkt an Anthropic) erledigt in Run 516; Rest: Key in die Handys,
+  Worker löschen, danach Worker-Weg aus dem Code. Teil 2 Admin-PIN je
+  Gerät wartet auf "go PIN".
 - **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
   NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
   (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
@@ -120,6 +121,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 516: Belegscan direkt vom Handy an Anthropic (Key in den
+  Einstellungen), Worker nur noch Übergang. Paco richtet SB-Handy ein.
 - 2.12. Run 515d: Entscheidung GitHub Pro (Test-App bleibt, Repo
   bleibt bei Paco, kein Umzug zu Yannik: Eigentum gehört ins Angebot).
 - 2.12. Run 515c: Ablauf Variante (a) für Paco erklärt; Mail-Entwurf

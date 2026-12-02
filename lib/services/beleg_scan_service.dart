@@ -21,11 +21,30 @@ class BelegScanService {
 
   static const String belegScanUrlPrefKey = 'belegscan_service_url';
 
+  /// Anthropic-Schlüssel dieses Geräts (Einstellungen → Belegscan). Seit
+  /// Run 516 geht der Scan damit direkt an Anthropic; der Cloudflare-
+  /// Worker (Service-URL) ist nur noch Ersatzweg für Geräte ohne Key.
+  static const String anthropicKeyPrefKey = 'anthropic_api_key';
+
+  static final Uri anthropicUrl =
+      Uri.parse('https://api.anthropic.com/v1/messages');
+
   static Future<String> ladeWorkerUrl() async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     final String? gespeichert = speicher.getString(belegScanUrlPrefKey);
     return gespeichert?.trim() ?? '';
   }
+
+  static Future<String> ladeAnthropicKey() async {
+    final SharedPreferences speicher = await SharedPreferences.getInstance();
+    return speicher.getString(anthropicKeyPrefKey)?.trim() ?? '';
+  }
+
+  /// Ob der Belegscan auf diesem Gerät eingerichtet ist (Key oder, als
+  /// Übergang, die alte Service-URL).
+  static Future<bool> istEingerichtet() async =>
+      (await ladeAnthropicKey()).isNotEmpty ||
+      (await ladeWorkerUrl()).isNotEmpty;
 
   static const String _systemPrompt =
       'Du bist ein Belegscanner für Kassensysteme. '
@@ -150,19 +169,35 @@ class BelegScanService {
       ],
     };
 
+    // Run 516: Mit Key direkt an Anthropic (Browser-Aufruf, dafür der
+    // "direct-browser-access"-Header). Ohne Key wie bisher über den
+    // Worker, der seinen eigenen Key anhängt.
+    final String anthropicKey = await ladeAnthropicKey();
     final String workerUrl = await ladeWorkerUrl();
-    if (workerUrl.isEmpty) {
+    final Uri ziel;
+    final Map<String, String> kopfzeilen;
+    if (anthropicKey.isNotEmpty) {
+      ziel = anthropicUrl;
+      kopfzeilen = <String, String>{
+        'content-type': 'application/json',
+        'x-api-key': anthropicKey,
+        'anthropic-version': '2026-10-21',
+        'anthropic-dangerous-direct-browser-access': 'true',
+      };
+    } else if (workerUrl.isNotEmpty) {
+      ziel = Uri.parse(workerUrl);
+      kopfzeilen = <String, String>{'content-type': 'application/json'};
+    } else {
       throw BelegScanException(
-          'Service-URL nicht konfiguriert – bitte in den Einstellungen eintragen.');
+          'Belegscan nicht eingerichtet – bitte in den Einstellungen den '
+          'Anthropic-Key eintragen. Beträge bitte manuell eingeben.');
     }
     final http.Response response;
     try {
       final Future<http.Response> anfrage =
           (httpPostUeberschreibung ?? _echterHttpPost)(
-        Uri.parse(workerUrl),
-        <String, String>{
-          'content-type': 'application/json',
-        },
+        ziel,
+        kopfzeilen,
         jsonEncode(requestBody),
       )
         // Fehler erst beim await unten auswerten, nicht als "unbehandelt"
@@ -185,6 +220,18 @@ class BelegScanService {
     }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
+      if (response.statusCode == 401) {
+        throw BelegScanException(
+            'Anthropic-Key ungültig – bitte in den Einstellungen prüfen. '
+            'Beträge bitte manuell eingeben.');
+      }
+      // Prepaid-Guthaben leer (Anthropic meldet das als Fehler mit
+      // "credit balance" im Text).
+      if (response.body.toLowerCase().contains('credit balance')) {
+        throw BelegScanException(
+            'Belegscan-Guthaben aufgebraucht – bitte der Leitung Bescheid '
+            'geben. Beträge bitte manuell eingeben.');
+      }
       throw BelegScanException(
           'HTTP ${response.statusCode}: ${response.body}');
     }
