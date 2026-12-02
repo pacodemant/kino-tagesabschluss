@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 516b · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 516c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -23,12 +23,13 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    angekündigt ("schicke dir heute noch ne Mail", Yannick: "ok"). Der
    Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannick"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
-2. **Belegscan-Key ins SB-Handy** (Run 516 ist live, 2.12.):
-   a) console.anthropic.com → API Keys → neuen Key "Kasse SB"
-      anlegen, b) SB-Handy: App neu laden (Version r516), Einstellungen
-      → Admin → Belegscan → "Anthropic API-Key" einfügen, "Service-URL
-      (alt)" leeren, c) einen Beleg scannen. Danach dein iPhone
-      genauso. Wenn beide gehen: Worker bei Cloudflare löschen.
+2. **Belegscan:** SB-Handy hat den Key, Scan direkt an Anthropic
+   funktioniert (Paco, 2.12.). Offen: a) dein iPhone (Test-App)
+   genauso einrichten, b) danach Worker bei Cloudflare löschen und
+   mir Bescheid geben, dann nehme ich den alten Weg aus dem Code,
+   c) bei Gelegenheit neuen Anthropic-Key anlegen und den alten
+   löschen (der alte war am 2.12. auf einem Foto im Chat lesbar);
+   dann den neuen auf beiden Geräten eintragen.
    **Admin-PIN je Gerät** (Teil 2 von V2) wartet weiter auf "go PIN".
 3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
    ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
@@ -122,6 +123,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 516c: SB-Handy scannt direkt mit Anthropic-Key (Paco
+  bestätigt). Key-Übertragung per icloud.com + Gboard-Textbearbeitung.
 - 2.12. Run 516b: Schreibweise überall "Yannick" (Paco). Mail-Entwurf:
   Frage nach Live-location_ids SB/AT/BT, Bitte um no-cache. Mail ist
   aus Claudes Sicht fertig zum Senden.

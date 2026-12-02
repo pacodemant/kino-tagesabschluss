@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 516c: stand.md – SB-Handy scannt direkt mit Anthropic-Key (Paco
+  live bestätigt, 2.12.). Offen: iPhone, Worker löschen, Key-Wechsel.
+  Kein App-Code geändert.
+
 - Run 516b: Schreibweise überall "Yannick" statt "Yannik" (Paco), auch
   Dateinamen: fragen_yannick.md, fragen_yannick_nov3mi.md. Nur Texte
   und Kommentare, kein App-Verhalten geändert. Mail-Entwurf in
