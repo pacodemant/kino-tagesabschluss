@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 515c: stand.md – Mail-Entwurf an Yannik nennt das Release-Format
+  (kassenabrechnung-web.zip, Adresse ohne Unterordner); neue Paco-
+  Frage: Test-App nach Privatschaltung nur mit GitHub Pro. Kein
+  App-Code geändert.
+
 - Run 515b: TODO.md gegen Code/Git/Yannik-Antworten geprüft. 19
   erledigte oder überholte Punkte nach TODO_ERLEDIGT.md ("Aufräumen
   Run 515b"), 64 offen. Offene Punkte in .dev/stand.md zu Paketen

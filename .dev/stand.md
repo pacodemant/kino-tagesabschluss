@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 1.12.2026 · Run 515b · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 515c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -31,7 +31,11 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    Antwort "go Key+PIN" oder "nach Go-Live".
 3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
    ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
-4. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
+4. **Testumgebung nach "Repo privat"** (nicht eilig, vor Phase-3-
+   Ende): GitHub Pages gibt es für private Repos nur mit GitHub Pro
+   (ca. 4 $/Monat). Ohne Pro fällt deine Test-App weg. Entscheidung:
+   "Pro" (alles bleibt wie heute) oder Alternative besprechen.
+5. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
    sagen, welche bleiben sollen. Nicht eilig.
 
 ## ▶ Was ich als Nächstes mache
@@ -116,6 +120,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 515c: Ablauf Variante (a) für Paco erklärt; Mail-Entwurf
+  nennt das Release-Format; Frage Testumgebung nach Privatschaltung.
 - 1.12. Run 515b: TODO.md geprüft und aufgeräumt (83 -> 64 offene
   Punkte), Pakete und Streichkandidaten oben.
 - 1.12. Run 515: GitHub-Build-Fix (upload-pages-artifact v5). Datei
@@ -205,7 +211,9 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 - [ ] SB: alte Abrechnungen bestätigt gesendet, Handy nach Checkliste
       neu eingerichtet, ein echter Testversand ins Livesystem
 - [ ] AT, CO: sobald die Handys da sind, gleiche Checkliste
-- [ ] Danach: GitHub Pages abschalten, Repo auf privat stellen
+- [ ] Danach: Repo auf privat stellen. GitHub Pages bleibt als
+      Test-App nur mit GitHub Pro (Paco-Entscheidung, siehe oben),
+      sonst abschalten.
 
 ## Handy-Test-Termin (wird gesammelt)
 
@@ -244,6 +252,9 @@ live gehen können, brauche ich noch vier Dinge von dir:
    Adresse: kassenabrechnung.c137-prime.de. Das Repo stelle ich nach
    dem Umzug auf privat, du bekommst dafür von mir einen Schlüssel,
    der nur dieses Repo lesen darf.
+   Jedes Release enthält eine Datei kassenabrechnung-web.zip, darin
+   der fertige Webordner (index.html usw.), gebaut für die Adresse
+   ohne Unterordner. Den Inhalt einfach ausliefern. Passt das so?
    Zwei Fragen dazu: Kann dein Server ein dringendes Update auch
    sofort holen, nicht erst nachts? Und kannst du die neue Adresse in
    Flurbocash für Uploads freigeben (CORS), in der Sandbox und im
