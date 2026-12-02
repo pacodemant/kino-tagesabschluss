@@ -199,7 +199,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   Werte.
 
 - Run 508 Go-Live-Plan: `.dev/stand.md` (bis Run 515 golive_plan.md) ist Einstieg für
-  den Go-Live SB/AT/CO (Status, Paco-Aufgaben, Mail an Yannik).
+  den Go-Live SB/AT/CO (Status, Paco-Aufgaben, Mail an Yannick).
   Lokal Flutter 3.50.1, GitHub-Build 3.44.0: pubspec.lock und
   analysis_options.yaml lokal geändert, aber nicht committen.
 
@@ -284,14 +284,14 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   Ticket-Umsatz. Neues Feld `kinokasseKarteCent` am Tagesabschluss
   (alte Einträge 0). Details siehe CHANGELOG.md.
 
-- Run 485 GO-TIDs von Yannik (Mail 08.10.2026) in
+- Run 485 GO-TIDs von Yannick (Mail 08.10.2026) in
   config/terminal_ids.json eingetragen (60561999, 60562000, 60562001,
   60562002), Platzhalter "XXXX" entfernt. Neue TIDs von AT/BT/CO
   bestätigt, alte TIDs bleiben bis zum stabilen Betrieb an allen
   Standorten. location_id unterscheidet sich zwischen Sandbox und
   Live (GO 5/3, CO 6/5) und wird weiter pro Gerät in den
   Einstellungen eingetragen; Live-Werte für SB/AT/BT offen
-  (fragen_yannik.md 1.10).
+  (fragen_yannick.md 1.10).
 
 - Run 484 ✅ Neue Tests für BelegScanService.scan() (7 Fehlerpfade:
   fehlende Service-URL, Erfolgsfall inkl. Markdown-Codeblock,
@@ -355,7 +355,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   übernimmt die Zuordnung vom Vorgänger. Weggefallene TIDs gehen mit
   0-Beträgen mit (FC-Upsert). Nummer nur bei gleicher `report_id`.
   Dev-Dialog "Server-Antwort anzeigen" zeigt jetzt ensure + settlements.
-  Offen: Duplikat bei verlorener Antwort (siehe fragen_yannik.md 3.1).
+  Offen: Duplikat bei verlorener Antwort (siehe fragen_yannick.md 3.1).
 
 - Run 475 ✅ Einheitliche Betragsfelder: zentrale Breite/Schrift in
   BetragCentEingabefeld (172 / 15), alle Betragsfelder der App
@@ -466,7 +466,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   Details siehe CHANGELOG.md.
 
 - Run 449a2 ✅ TODO.md: Offline-Fähigkeit (Service Worker) als
-  niedrig priorisierter Punkt dokumentiert, inkl. Yannik-tauglicher
+  niedrig priorisierter Punkt dokumentiert, inkl. Yannick-tauglicher
   Erklärung. Reine Doku-Änderung. Details siehe CHANGELOG.md.
 
 - Run 449a ✅ Testfeedback-Korrekturen zu Run 448/449: Popup-Text
@@ -808,7 +808,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   aufgeklappt statt eingeklappt (Paco-Wunsch). Reiner Wertewechsel.
   Details siehe CHANGELOG.md.
 
-- Run 403 ✅ Geschäftstag-Cutoff von 6 auf 5 Uhr umgestellt (Yannik-
+- Run 403 ✅ Geschäftstag-Cutoff von 6 auf 5 Uhr umgestellt (Yannick-
   Bestätigung für Flurbocash). Reiner Wertewechsel in
   `DatumsHelper._geschaeftstagCutoffStunde`, einzige Quelle für die
   Regel, wirkt automatisch auch für
@@ -885,7 +885,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 - Run 399a3 ✅ Drei Bugs behoben, die Paco beim Live-Test von Run 399a2
   gefunden hat: (1) zwei EC-Belege mit identischer TID wurden zu einer
   `terminals[]`-Zeile summiert statt als zwei separate Einträge
-  gesendet (Yannik-Antwort dazu bereits am 2026-08-26 vorgelegen,
+  gesendet (Yannick-Antwort dazu bereits am 2026-08-26 vorgelegen,
   Code-Fix jetzt umgesetzt: `ZahlungsartErgebnis.belegIndex`,
   `ApiUploadService._terminalsListe()`/`_fotoProGruppe()` gruppieren
   jetzt primär nach Beleg statt nach TID, Fallback für Alt-Daten
@@ -902,7 +902,7 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   Produktivcode geändert. Details siehe CHANGELOG.md.
 
 - Run 399a ✅ Direkte Anweisung ohne eigene Run-Nummer, Ergänzung zu
-  Run 399: Yannik hat den Vertrag für Beleg-Fotos in der
+  Run 399: Yannick hat den Vertrag für Beleg-Fotos in der
   Flurbocash-Übertragung geliefert. `settlementsBody()` schickt jetzt
   zusätzlich `note` (Kommentar aus Schritt 2, im Dev-Modus automatisch
   mit "testdaten" markiert), `sent_at` (Sende-Zeitstempel) und pro
@@ -1069,13 +1069,13 @@ Aktuelle Phase: **BelegScan & EC-Kachel (Phase A, Runs 275–280) + Flurbocash-I
   Neue Checks: Ausgaben mit Label ohne Betrag (V3), Kino-Soll = 0
   (V5, Bestätigung), EC = 0 (V7, Bestätigung). Ziffern-Modus
   jetzt fest. Unit-Tests für 2 neue Validierungsfunktionen.
-- Run 317a ✅ CORS-Header-Blocker aufgelöst: Yannik hat X-API-Key
+- Run 317a ✅ CORS-Header-Blocker aufgelöst: Yannick hat X-API-Key
   freigeschaltet. Erster echter Flurbocash-Live-Test (Schauburg,
   location_id 1) erfolgreich. Keine App-Code-Änderung.
 - Run 319 ✅ Datenschutzhinweise vorgezogen an den geplanten
   Flurbocash-Belegfoto-Versand angepasst (datenschutz_seite.dart).
   TODO.md-Punkt für die technische Umsetzung (base64-Versand)
-  ergänzt — wartet weiterhin auf Yannik-API-Vertrag.
+  ergänzt — wartet weiterhin auf Yannick-API-Vertrag.
 - Run 319d ✅ Widerspruch im Run-319-Text behoben: Satz "Foto
   verlässt nie die interne Kino-IT" widersprach der Anthropic-
   USA-Übermittlung im selben Absatz und wurde entfernt; Hinweis
@@ -1581,7 +1581,7 @@ Aktuelle Phase: **BelegScan & EC-Kachel (Phase A, Runs 275–280) + Flurbocash-I
   Auf der Kino-Home-Seite neuer Button "Hilfe" nach dem
   Verlauf-Button, öffnet die neue Seite.
 
-Blockiert (wartet auf IT / Yannik): Basis-URL (Sandbox bekannt,
+Blockiert (wartet auf IT / Yannick): Basis-URL (Sandbox bekannt,
 Produktiv-URL offen), TID-Bestätigung (5-Uhr-Knick seit Run 402
 geklärt).
 

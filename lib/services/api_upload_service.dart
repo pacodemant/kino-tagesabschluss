@@ -54,7 +54,7 @@ class ApiUploadService {
       : 'flurbocash_location_id_$kinoId';
 
   /// Schalter "Flurbocash-Livesystem" je Kino (Run 493, seit 493b pro
-  /// Standort statt geräteweit, weil der Umstieg laut Yannik je Standort
+  /// Standort statt geräteweit, weil der Umstieg laut Yannick je Standort
   /// erfolgt; Standard aus = Sandbox). Bestimmt Upload-URL, location_id
   /// aus dem Kino-Modell und den verwendeten Override.
   static String liveModusPrefKey(String kinoId) =>
@@ -143,7 +143,7 @@ class ApiUploadService {
   /// damit bei einer ungueltigen TID gar nichts an Flurbocash geschickt
   /// wird. Aeltere Doku-Note (bis Run 413a2, jetzt ueberholt): die
   /// Referenzliste war laut TODO.md fuer manche Standorte noch nicht von
-  /// Yannik bestaetigt — das Risiko einer falschen Referenzliste wird
+  /// Yannick bestaetigt — das Risiko einer falschen Referenzliste wird
   /// jetzt bewusst in Kauf genommen.
   ///
   /// Liefert beide Server-Antworten (ensure + settlements, seit Run 476
@@ -350,7 +350,7 @@ class ApiUploadService {
 
   /// Gleicht die tatsächlich zu sendenden TIDs gegen die in den
   /// Einstellungen eingetragenen TIDs des Standorts ab (Run 488). Bewusst NICHT blockierend (siehe pruefeTerminalIdsGegenKonfiguration):
-  /// solange Yannik die TIDs nicht bestaetigt hat, darf eine falsche
+  /// solange Yannick die TIDs nicht bestaetigt hat, darf eine falsche
   /// Referenzliste keine echten Abrechnungen verhindern.
   static Future<List<String>> _pruefeTerminalIds(
     TagesabschlussFinal abrechnung,
@@ -473,7 +473,7 @@ class ApiUploadService {
     // Run 492: Terminals mit "keine Umsätze" (seit Run 495a: Beleg mit
     // 0,00 €) mit 0-Beträgen mitsenden, damit Flurbocash sieht, dass sie
     // geprüft wurden — seit Run 495a mit dem gescannten 0-€-Beleg.
-    // "no_sales" ist ein freies Zusatzfeld (Yannik: unbekannte Felder
+    // "no_sales" ist ein freies Zusatzfeld (Yannick: unbekannte Felder
     // werden ignoriert, bis er sie auswertet).
     final Map<String, ({String base64, String mediaType})> fotos =
         _fotoProGruppe(abrechnung);
@@ -514,7 +514,7 @@ class ApiUploadService {
             'settlement_number': korrekturVon.settlementNummer,
           'cash_total': abrechnung.barBestandAbzglWechselgeldCent,
           if (note.isNotEmpty) 'note': note,
-          // Yannik: unbekannte/nicht benötigte Felder werden serverseitig
+          // Yannick: unbekannte/nicht benötigte Felder werden serverseitig
           // ignoriert, kein Vertragsbruch falls FC "sent_at" (noch) nicht
           // auswertet.
           'sent_at': (jetzt ?? DateTime.now()).toIso8601String(),
@@ -635,7 +635,7 @@ class ApiUploadService {
     // Gruppierung primär nach Beleg-Index: jeder erfasste Beleg wird ein
     // eigener terminals[]-Eintrag, AUCH wenn zwei Belege dieselbe TID
     // tragen (z. B. zwei Abrechnungen desselben Terminals am selben Tag).
-    // Laut Yannik (.dev/flurbocash stuff/fragen_yannik.md, Frage 2.1,
+    // Laut Yannick (.dev/flurbocash stuff/fragen_yannick.md, Frage 2.1,
     // 2026-08-26) will Flurbocash genau das: zwei separate Einträge
     // gleicher TID statt einem summierten. Für Alt-Daten ohne belegIndex
     // (gespeichert vor Run 399a3, z. B. erneuter Versand aus dem

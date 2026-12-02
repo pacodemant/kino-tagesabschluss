@@ -9,7 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
-- Run 516a: stand.md – Mail an Yannik am 2.12. angekündigt; Postfach-
+- Run 516b: Schreibweise überall "Yannick" statt "Yannik" (Paco), auch
+  Dateinamen: fragen_yannick.md, fragen_yannick_nov3mi.md. Nur Texte
+  und Kommentare, kein App-Verhalten geändert. Mail-Entwurf in
+  stand.md: Frage nach Live-location_ids SB/AT/BT, Bitte um
+  Cache-Control no-cache.
+
+- Run 516a: stand.md – Mail an Yannick am 2.12. angekündigt; Postfach-
   Prüfung vom 1.12. war falsch gefiltert (Yannick mit ck). Live-
   location_ids SB/AT weiter offen (nur GO 3, CO 5 bekannt). Kein
   App-Code geändert.
@@ -25,12 +31,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   GitHub Pages bleibt nach Privatschaltung); Repo bleibt bei Paco,
   Eigentumsfrage gehört ins Angebot. Kein App-Code geändert.
 
-- Run 515c: stand.md – Mail-Entwurf an Yannik nennt das Release-Format
+- Run 515c: stand.md – Mail-Entwurf an Yannick nennt das Release-Format
   (kassenabrechnung-web.zip, Adresse ohne Unterordner); neue Paco-
   Frage: Test-App nach Privatschaltung nur mit GitHub Pro. Kein
   App-Code geändert.
 
-- Run 515b: TODO.md gegen Code/Git/Yannik-Antworten geprüft. 19
+- Run 515b: TODO.md gegen Code/Git/Yannick-Antworten geprüft. 19
   erledigte oder überholte Punkte nach TODO_ERLEDIGT.md ("Aufräumen
   Run 515b"), 64 offen. Offene Punkte in .dev/stand.md zu Paketen
   gebündelt (V1–V3 vor Go-Live, N1–N6 danach) plus Streichkandidaten.
@@ -40,7 +46,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 - Run 515a: Projektleitung durch Claude (Paco, "go Projekt", 1.12.).
   .dev/golive_plan.md -> .dev/stand.md, oben Lage, Paco-Aufgaben,
   Warten auf, Pakete, Verlauf. CLAUDE.md: Session-Start liest stand.md
-  und gibt zuerst die Lage in max. 10 Zeilen. Mail-Entwurf an Yannik
+  und gibt zuerst die Lage in max. 10 Zeilen. Mail-Entwurf an Yannick
   nennt den 4.1.2027. Kein App-Code geändert.
 
 - Run 515: GitHub-Build repariert. Seit 25.11. scheiterte das
@@ -99,9 +105,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 - Run 508: Nur Doku. Go-Live-Plan `.dev/golive_plan.md` angelegt
   (Paco-Freigabe "go Plan, Variante a", 25.11.): Arbeitsvereinbarung,
-  Phasen mit Status, Paco-Aufgaben, Mail-Entwurf an Yannik. Veraltete
+  Phasen mit Status, Paco-Aufgaben, Mail-Entwurf an Yannick. Veraltete
   Doku korrigiert: TODO-Punkt "Mehrere Kassenschnitte gleicher TID"
-  nach TODO_ERLEDIGT (Yannik 14.10.: ignorieren); PROJECT_CONTEXT
+  nach TODO_ERLEDIGT (Yannick 14.10.: ignorieren); PROJECT_CONTEXT
   Versionierung (app_version.dart), 5-Uhr- statt 4-Uhr-Knick, Bar Tabak,
   ApiUploadService. CLAUDE.md: Plan-Datei beim Session-Start lesen.
   Rückkehrpunkt-Tag v0.9.161-r507 gesetzt.
@@ -115,16 +121,16 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   (Kupfer > Rest, Kupfer < Rest, kein Rest).
 
 - Run 506f: Nur Doku. Abgleich der Terminliste 11.11. mit Mails und
-  Projektdateien, Funde in fragen_yannik.md und fragen_yannik_nov3mi.md
-  eingetragen: 1.12 Smartphones (Mail 30.10., Yannik will je Standort
+  Projektdateien, Funde in fragen_yannick.md und fragen_yannick_nov3mi.md
+  eingetragen: 1.12 Smartphones (Mail 30.10., Yannick will je Standort
   ein Gerät, SB entscheidet er, Ticketleser-Hinweis, neue Teilfragen),
   2.9 Hinweis auf Pacos Mail 09.10. (Trinkgeld am Terminal eingeben,
   Teilfragen 1/5 nur bestätigen), 7.5 Verschiebung auch durch Paco
-  (Mail 20.10., Run 495–500), 7.3 Teilfrage 3 (Yannik 08.09., Pacos
+  (Mail 20.10., Run 495–500), 7.3 Teilfrage 3 (Yannick 08.09., Pacos
   Angebot 09.10.). 2.12-Prüfergebnis in der Hauptdatei nachgezogen.
 
-- Run 506e: Nur Doku. Termin mit Yannik vom 04.11. auf 11.11.
-  verschoben. fragen_yannik.md und fragen_yannik_nov3mi.md: neue Frage
+- Run 506e: Nur Doku. Termin mit Yannick vom 04.11. auf 11.11.
+  verschoben. fragen_yannick.md und fragen_yannick_nov3mi.md: neue Frage
   7.5 (neuer Stichtag für den Go-Live, der 02.11. aus 7.1 ist
   verstrichen). 1.10 (Live-Zugangsdaten) war fälschlich als
   beantwortet markiert, jetzt wieder offen und nach Teil 1 verschoben,
@@ -136,23 +142,23 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 - Run 506d: Nur Doku. Belegfoto zu Frage 2.9 (Trinkgeld an beiden
   Terminaltypen + Scan-Ergebnis) als .dev/flurbocash stuff/img/
   trinkgeld_belege.jpg abgelegt (verkleinert, 1600 px) und in
-  fragen_yannik.md und fragen_yannik_nov3mi.md eingebunden.
+  fragen_yannick.md und fragen_yannick_nov3mi.md eingebunden.
 
-- Run 506c: Nur Doku. fragen_yannik_nov3mi.md: die lockeren Fragen
+- Run 506c: Nur Doku. fragen_yannick_nov3mi.md: die lockeren Fragen
   9.1 (Stufenlicht), 6.6 (Schlafstörungen) und 9.2 (Cineville) als
   Gesprächseinstieg nach oben gezogen (Inhaltsliste und Fragenteil).
 
-- Run 506b: Nur Doku. Frage 2.9 (Trinkgeld) in fragen_yannik.md und
-  fragen_yannik_nov3mi.md ergänzt: Belegbefund an beiden Terminal-
+- Run 506b: Nur Doku. Frage 2.9 (Trinkgeld) in fragen_yannick.md und
+  fragen_yannick_nov3mi.md ergänzt: Belegbefund an beiden Terminal-
   typen ("davon Trinkgeld" enthalten vs. eigener Posten unter dem
-  Saldo, unklar), Yanniks WhatsApp-Hinweis zur Versteuerung, bisherige
+  Saldo, unklar), Yannicks WhatsApp-Hinweis zur Versteuerung, bisherige
   Praxis (Betrag inkl. Trinkgeld, bar in die Trinkgeldschale) und neue
   Teilfrage 5 "Wo deklarieren – Kasse oder Terminal?".
 
 - Run 506a: Nur Doku. Frage 2.10 (BT, zwei Abrechnungen pro Tag) aus
-  der Terminliste fragen_yannik_nov3mi.md genommen (jetzt 9 Fragen):
+  der Terminliste fragen_yannick_nov3mi.md genommen (jetzt 9 Fragen):
   Paco klärt sie selbst anhand der BT-Abrechnungen. In
-  fragen_yannik.md bleibt sie offen, mit Notiz.
+  fragen_yannick.md bleibt sie offen, mit Notiz.
 
 - Run 506: Verlauf-Liste und Verlauf-Detail zeigen bei bestätigt
   gesendeten Einträgen (gesendetAm gesetzt) ein grünes Badge
@@ -177,14 +183,14 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Schritt 1) und .dev/hilfetexte_kassenabrechnung.md (.docx/.rtf-
   Kopien nicht angepasst).
 
-- Run 503b: Nur Doku. fragen_yannik.md: Antwort zu 2.7 ("nur
+- Run 503b: Nur Doku. fragen_yannick.md: Antwort zu 2.7 ("nur
   Kinotickets, keine manuelle Eingabe") als Notiz mit unklarer Quelle
   gekennzeichnet (kam ohne Beleg in Run 486 in die Datei, Paco
   erinnert sich nicht daran), 2.12 offen formuliert. Neue Datei
-  .dev/flurbocash stuff/fragen_yannik_nov3mi.md: nur die 8 Fragen für
+  .dev/flurbocash stuff/fragen_yannick_nov3mi.md: nur die 8 Fragen für
   den Termin am 04.11., gleiches Schema und gleiche Nummern.
 
-- Run 503a: .dev/flurbocash stuff/fragen_yannik.md aufgeräumt (nur
+- Run 503a: .dev/flurbocash stuff/fragen_yannick.md aufgeräumt (nur
   Doku). Antworten vom Termin 14.10. als beantwortet nach Teil 2
   verschoben (1.9, 1.11, 2.1, 2.7, 2.11, 3.3, 7.1, 7.4, 8.1, 8.2),
   dazu Pacos Stand vom 03.11.: 1.10 (SB/AT/CO senden), 5.3 (überall
@@ -314,7 +320,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 - Run 493b: Schalter "Livesystem" je Kino statt geräteweit (Key
   `flurbocash_live_modus_<kinoId>`, ersetzt den erst in Run 493
-  eingeführten `flurbocash_live_modus`), da der Umstieg laut Yannik je
+  eingeführten `flurbocash_live_modus`), da der Umstieg laut Yannick je
   Standort erfolgt. Titel zeigt das Kürzel, z. B. "Livesystem (CO)".
   Wirkt auf Upload-URL und location_id. Unit-Tests angepasst/ergänzt.
 
@@ -373,7 +379,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
     Usecase, TagesabschlussFinal-JSON; alte Einträge null). Der Usecase
     behält nur TIDs mit 0 € (später doch erfasster Beleg gilt).
   - Flurbocash: diese Terminals mit 0-Beträgen + "no_sales": true
-    (freies Feld, Yannik sieht die Prüfung).
+    (freies Feld, Yannick sieht die Prüfung).
   - Umschlag/Schritt 3/Verlauf: "+ EC2 IST 0,00 €", grau "... · keine
     Umsätze".
   - Tests: Usecase-Filter, JSON neu/alt, Settlement-Body, Umschlag,
@@ -454,7 +460,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
     fremde TID, ohne Terminals, Seite SB und AT; zwei Run-486-Tests an
     das SB-Layout angepasst.
 
-- Run 488: TIDs nur noch in den Einstellungen (Yannik: keine TIDs im
+- Run 488: TIDs nur noch in den Einstellungen (Yannick: keine TIDs im
   Code). config/terminal_ids.json und Asset-Eintrag entfernt.
   - Neue Kachel "TIDs" im Admin-Bereich (pro Kino): bis zu 4 Terminals
     mit Nr. (einstellig, Aufkleber am Gerät), TID und Häkchen "KK"
@@ -501,7 +507,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   musste der MA dessen Kartenumsatz selbst zum Kino SOLL addieren.
   - Neue Einstellung "TID Kinokasse" (Flurbocash-Bereich, pro Kino,
     Key `kinokasse_tid_<kinoId>`, leer = aus). TID bewusst nicht im
-    Code (Yannik).
+    Code (Yannick).
   - Schritt 2 unverändert: Kino SOLL = Ticket-Umsatz wie bisher.
   - Beim Finalisieren: Summe der EC-Belege mit dieser TID ->
     neues Feld `kinokasseKarteCent` (JSON, alte Einträge 0, also
@@ -515,10 +521,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   - Tests: Summe/Gesamt SOLL/Differenz, mehrere Belege gleicher TID,
     fremde TID, leere Einstellung, JSON neu/alt.
 
-- Run 485d: Pacos gesendete Mails an Yannik (Juni–Oktober 2026)
-  mit fragen_yannik.md abgeglichen:
+- Run 485d: Pacos gesendete Mails an Yannick (Juni–Oktober 2026)
+  mit fragen_yannick.md abgeglichen:
   - 2.1 dringend: Paco hatte am 27.08. selbst beobachtet, dass FC bei
-    mehreren Belegen gleicher TID nur einen zeigt; Yannik: nur ein
+    mehreren Belegen gleicher TID nur einen zeigt; Yannick: nur ein
     Kassenschnitt pro TID und Settlement. Neues TODO "Mehrere
     Kassenschnitte gleicher TID — Datenverlust bei FC".
   - Neue Fragen: 1.11 Geräte/Kamera/Android-Testgerät, 2.10 BT mit
@@ -526,19 +532,19 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
     Übergabe/Ausfallsicherheit, 7.3 Schulung/Ansprechpartner, 7.4
     App-Name (aus 21.06.). 8.1 um die Frage der Scan-Kosten ergänzt.
   - Neues TODO: Wechselgeldbestand für den Folgetag unverständlich
-    (Rückmeldung Yannik 02.10.).
+    (Rückmeldung Yannick 02.10.).
   - TODO.md: "Registrierte TIDs" und "Konfiguration der Geräte" waren
     beantwortet -> nach TODO_ERLEDIGT.md verschoben.
 
-- Run 485c: fragen_yannik.md mit den übrigen 16 Yannik-Mails
+- Run 485c: fragen_yannick.md mit den übrigen 16 Yannick-Mails
   abgeglichen (Juni 2024 bis August 2026): 5.3 für SB beantwortet
   (WLAN "Schauburg-AP", 15.07.); 2.9 Trinkgeld als konkrete Fragen an
-  Yannik formuliert (Terminals abschalten? Auszahlung? an FC mit/ohne
+  Yannick formuliert (Terminals abschalten? Auszahlung? an FC mit/ohne
   Trinkgeld? Abgleich Kassen-SOLL?); 2.1 Hinweis, dass sich das Verhalten
   in der Sandbox selbst testen lässt; Hintergrund zu 2.2, 6.3 und 6.4
   ergänzt. CineVille-, Freikarten- und Betriebsrundmails ohne App-Bezug.
 
-- Run 485b: fragen_yannik.md mit Yanniks Mails aus der Mail App
+- Run 485b: fragen_yannick.md mit Yannicks Mails aus der Mail App
   abgeglichen (Thread "Start in SB", 26.08.–09.10.):
   - Datum korrigiert: Die Mail mit TIDs/IDs/Keys ist vom 08.10., nicht
     vom 14.10. (auch in CHANGELOG Run 485, PROJECT_CONTEXT,
@@ -551,25 +557,25 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
     photo failed" ohne settlement_number. Code geprüft: App wertet jede
     500 als Fehlschlag (api_upload_service.dart:639), erneutes Senden
     beim Erstversand legt dann eine zweite FC-Abrechnung an.
-  - Neu 2.9: Trinkgeld auf dem Kassenschnitt (Yannik: "dürften keine
+  - Neu 2.9: Trinkgeld auf dem Kassenschnitt (Yannick: "dürften keine
     auftauchen").
-  - 1.8 um Yanniks Vorschläge ergänzt (GitHub-Release oder
+  - 1.8 um Yannicks Vorschläge ergänzt (GitHub-Release oder
     Container-Image statt SFTP, Adresse [appname].c137-prime.de),
     2.5/7.1/8.1 um Aussagen aus den Mails ergänzt.
 
-- Run 485: Neue Zugangsdaten aus Yanniks Mail vom 08.10.2026.
+- Run 485: Neue Zugangsdaten aus Yannicks Mail vom 08.10.2026.
   - config/terminal_ids.json: GO bekommt die vier TIDs 60561999,
     60562000, 60562001, 60562002 (vorher Platzhalter "XXXX"). Damit
     füllt Schritt 2 in der Gondel die TID automatisch vor und der
     TID-Abgleich beim Senden greift. Neue TIDs von AT/BT/CO von
-    Yannik bestätigt; alte TIDs bleiben bewusst drin, bis die App an
+    Yannick bestätigt; alte TIDs bleiben bewusst drin, bis die App an
     allen Standorten korrekt läuft (Paco-Entscheidung).
   - terminal_ids_config_service_test.dart: Platzhalter-Testfall heißt
     nicht mehr "GO", sondern nutzt ein künstliches Kürzel "XY" (der
     Test baut seine Map selbst, prüft weiter dasselbe Verhalten).
   - tagesabschluss_schritt2_seite.dart: nur Doc-Kommentar, der die
     Gondel als Platzhalter-Beispiel nannte.
-  - .dev/flurbocash stuff/fragen_yannik.md: 1.2 bis auf SB beantwortet,
+  - .dev/flurbocash stuff/fragen_yannick.md: 1.2 bis auf SB beantwortet,
     1.3 beantwortet (location_id GO Sandbox 5/Live 3, CO Sandbox 6/
     Live 5), neue offene Frage 1.10 (Live-location_ids und Live-Keys
     für SB/AT/BT).
@@ -609,7 +615,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   vorher wegen Platzmangel abgeschnitten (Paco-Fund). Ohne TID bleibt
   "Beleg 3".
 
-- Run 483: Bugfix verrutschte Kartenart-Beträge. Auslöser: Yannik sah
+- Run 483: Bugfix verrutschte Kartenart-Beträge. Auslöser: Yannick sah
   am 06.10.2026 bei allen drei Terminals MasterCard im Feld Lastschrift
   und Visa im Feld MasterCard, die Summe stimmte. Ursache (seit Run
   274f): Der Schritt-2-Entwurf speicherte die Kartenart-Beträge nur als
@@ -653,7 +659,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   eine Zeile im Sende-Protokoll und im Erfolgs-Popup (Schritt 3 und
   Verlauf-Detail) der Hinweis, eine spätere Korrektur für den Tag mit
   der IT abzustimmen. FlurbocashUploadErgebnis.ohneAbrechnungsnummer.
-  fragen_yannik.md 2.4: Frage nach verlässlicher Empfangsbestätigung
+  fragen_yannick.md 2.4: Frage nach verlässlicher Empfangsbestätigung
   (2xx erst nach Speichern, Nummer immer in der Antwort) ergänzt.
   1 neuer Widget-Test, 1 bestehender um Negativ-Prüfung erweitert.
 - Run 479: Badge "Korrigiert" im Verlauf (Paco-Entscheidung Variante 1
@@ -679,7 +685,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Korrektur mit "settlement N does not exist" ab (Paco kann in FC
   Abrechnungen löschen, außer Nr. 1), sendet upload() einmal ohne
   Nummer neu und merkt sich die neue Nummer (Sende-Protokoll-Zeile).
-  Doku: "6-Uhr-Knick" -> "5-Uhr-Knick" (TODO.md, fragen_yannik.md,
+  Doku: "6-Uhr-Knick" -> "5-Uhr-Knick" (TODO.md, fragen_yannick.md,
   PROJECT_CONTEXT.md; der Code nutzt seit Run 402 einheitlich 5 Uhr).
   TODO: "Hinweis, wenn nicht alle Terminals erfasst wurden" (erst nach
   der Terminal-Einrichtung). 2 neue Tests.
@@ -742,7 +748,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Bescheid weiß." Höhen im Browser (E2E-Screenshots) geprüft: Label-
   und Betragsfeld bei Sonstiges gleich hoch. E2E-Szenario: Schalter-
   Text und x-Klickpunkte (195 -> 290) angepasst. Mitcommittet: Pacos
-  AT-TID 60561998 in config/terminal_ids.json und fragen_yannik.md.
+  AT-TID 60561998 in config/terminal_ids.json und fragen_yannick.md.
 - Run 474a: Sende-Protokoll kürzt Fehlertexte erst ab 300 statt 80
   Zeichen (neu: SendeProtokoll.fehlerText, genutzt in Schritt 3 und
   Verlauf-Detail). Anlass: beim TID-Fehler vom 19.09. war der
@@ -1270,7 +1276,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   "App-Shell offline-fähig machen" mit niedriger Priorität
   eingetragen — dokumentiert das Offline-Thema aus der Run-449a-
   Diagnose (Flutter cacht seit 3.44.5 nicht mehr automatisch) inkl.
-  einer für Yannik verständlichen Erklärung und Pacos Begründung, warum
+  einer für Yannick verständlichen Erklärung und Pacos Begründung, warum
   das aktuell keine hohe Priorität hat (alle beteiligten Systeme sowie
   die Ticketleser-Funktion derselben Smartphones brauchen ohnehin
   durchgehend Netz). Reine Doku-Änderung, kein App-Code betroffen.
@@ -1880,9 +1886,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   `_zeigeAbschlussDialog()` (tagesabschluss_schritt3_seite.dart)
   zeigt jetzt `zeigeHinweisSnackBar(context, 'Bereits an Flurbocash
   gesendet ✓')` in genau diesem Fall. Wortlaut/Idee angelehnt an
-  Pacos eigene Notiz in `.dev/flurbocash stuff/fragen_yannik.md`,
+  Pacos eigene Notiz in `.dev/flurbocash stuff/fragen_yannick.md`,
   Abschnitt 3.2 ("Du hast das schon geschickt") — dort noch offen
-  gegenüber Yannik, betrifft aber nur die serverseitige
+  gegenüber Yannick, betrifft aber nur die serverseitige
   Korrektur-Frage, nicht diese rein lokale UI-Rückmeldung.
   Bei derselben Gelegenheit totes Parallel-Datenmodell entfernt
   (bereits in einer früheren Code-Qualitäts-Diagnose als unbenutzt
@@ -2578,7 +2584,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Zukunftsgeräte — deckt SB/CO/AT sauber ab, reicht für BT (2 aktive
   TIDs) noch nicht, ist dort aber erst relevant sobald Bar Tabak
   gebaut wird. Gondel (Platzhalter "XXXX") bekommt weiterhin den
-  Platzhalter eingesetzt, bis Yannik echte TIDs liefert — bewusst kein
+  Platzhalter eingesetzt, bis Yannick echte TIDs liefert — bewusst kein
   Sonderfall dafür. Reiner Dev-Modus-Fix (gated hinter DevModus,
   keine Produktivauswirkung). Fünf neue Tests in
   terminal_ids_config_service_test.dart decken alle vier echten
@@ -2649,9 +2655,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   SOLL" ohne vorheriges Antippen im Baum steht. Alle 108 Tests gruen,
   flutter analyze sauber.
 
-- Run 403: Geschaeftstag-Cutoff von 6 auf 5 Uhr umgestellt (Yannik hat
+- Run 403: Geschaeftstag-Cutoff von 6 auf 5 Uhr umgestellt (Yannick hat
   bestaetigt: Flurbocash erwartet den logischen Geschaeftstag mit Knick
-  um 5 Uhr, nicht 6 Uhr, siehe .dev/flurbocash stuff/fragen_yannik.md
+  um 5 Uhr, nicht 6 Uhr, siehe .dev/flurbocash stuff/fragen_yannick.md
   Frage 2.6). Reiner Wertewechsel:
   DatumsHelper._geschaeftstagCutoffStunde (datums_helper.dart) von 6 auf
   5 — einzige Quelle fuer diese Regel, betrifft automatisch auch
@@ -2876,7 +2882,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
      Duplikation) und hängt eine eventuelle Warnung an die
      "Scan bestätigt"-SnackBar an (Format wie in Schritt 3: "— Achtung:
      ..."). Bewusst weiterhin nicht blockierend — siehe TODO.md,
-     Referenzliste für einige Standorte laut Yannik noch unbestätigt.
+     Referenzliste für einige Standorte laut Yannick noch unbestätigt.
      Der bestehende Check beim Upload in Schritt 3 bleibt zusätzlich
      bestehen (Sicherheitsnetz, z. B. bei manuell nachgetragener TID
      ohne erneuten Scan). Teilpunkt (b) (editierbare Felder in den
@@ -2919,8 +2925,8 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
      Beträge zweier Belege mit gleicher TID zu EINER `terminals[]`-
      Zeile statt zwei separate Einträge zu senden. Bereits vorher in
      TODO.md offen dokumentiert ("Terminals bei doppelter TID am
-     selben Tag") und von Yannik am 2026-08-26 beantwortet (siehe
-     `.dev/flurbocash stuff/fragen_yannik.md`, Frage 2.1): zwei
+     selben Tag") und von Yannick am 2026-08-26 beantwortet (siehe
+     `.dev/flurbocash stuff/fragen_yannick.md`, Frage 2.1): zwei
      separate `terminals[]`-Einträge mit identischer TID gewünscht,
      Flurbocash verarbeitet das korrekt. Fix: `ZahlungsartErgebnis`
      bekommt ein neues `belegIndex`-Feld (gesetzt in
@@ -2989,19 +2995,19 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   abgeschlossen, wenn Paco lokal getestet hat").
 
 - Run 399a: Direkte Anweisung ohne eigene Run-Nummer (Ergänzung zu
-  Run 399). Yannik hat den Vertrag für Beleg-Fotos in der
+  Run 399). Yannick hat den Vertrag für Beleg-Fotos in der
   Flurbocash-Übertragung per Beispiel-PUT geliefert. Umgesetzt:
   1) `note` (Kommentarfeld aus Schritt 2) wird jetzt im settlement
      mitgeschickt, sofern nicht leer. Im Dev-Modus (Auto-Fill) wird
      automatisch das Kennzeichen "testdaten" ergänzt
      (`_anmerkungFuerUebertragung()` in
      tagesabschluss_schritt2_seite.dart), damit mit Dummy-Zahlen
-     erzeugte Testabrechnungen für Yannik/Buchhaltung erkennbar
+     erzeugte Testabrechnungen für Yannick/Buchhaltung erkennbar
      bleiben, auch wenn der Dev-Modus bis zum tatsächlichen Versand
      wieder ausgeschaltet wird.
   2) `sent_at` (ISO-Zeitstempel des Sendevorgangs) neu im settlement,
      `settlementsBody()` bekommt dafür einen optionalen `jetzt`-
-     Parameter für Tests. Laut Yannik werden unbekannte/ungenutzte
+     Parameter für Tests. Laut Yannick werden unbekannte/ungenutzte
      Felder serverseitig ignoriert.
   3) `terminals[].receipt_photo` (base64) + `receipt_media_type`:
      Der bereits für den KI-Call kodierte Beleg-Scan wird jetzt bis
@@ -3037,10 +3043,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   receipt_photo-Zuordnung/kein-Foto-Fall) und
   test/domain/tagesabschluss_finalisieren_usecase_test.dart
   (Foto-Listen-Durchreichung + Leer-zu-null-Normalisierung).
-  Beim Gegenlesen von `.dev/flurbocash stuff/fragen_yannik.md`
+  Beim Gegenlesen von `.dev/flurbocash stuff/fragen_yannick.md`
   (Pacos eigene, im Arbeitsverzeichnis offene Notizen, nicht Teil
   dieses Runs, aber mitcommittet) aufgefallen und in TODO.md
-  nachgezogen: (a) Yannik hat die bestehende offene Frage "Terminals
+  nachgezogen: (a) Yannick hat die bestehende offene Frage "Terminals
   bei doppelter TID" bereits beantwortet — zwei EC-Belege derselben
   TID sollen als zwei separate `terminals[]`-Einträge mit identischer
   TID übertragen werden, nicht wie aktuell im Code zu einer Zeile
@@ -3087,7 +3093,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   im TODO-Punkt skizziert — siehe Bericht/Rückfrage im Chat, Ort war
   Paco zur Entscheidung freigestellt). Bewusst NICHT als Exception:
   TODO.md dokumentiert, dass die TIDs in terminal_ids.json für alle
-  Standorte noch nicht von Yannik bestätigt sind (Gondel hat nur den
+  Standorte noch nicht von Yannick bestätigt sind (Gondel hat nur den
   Platzhalter "XXXX") — ein harter Block hätte also potenziell
   korrekte Abrechnungen verhindern können. Stattdessen liefert
   upload() jetzt `Future<List<String>>` (Warnungen statt `void`);
@@ -3145,7 +3151,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
      Ergänzung beim bestehenden Punkt "'Erneut senden' →
      Korrektur-Call + Max-4-Fehlermeldung" (Flurbocash
      API-Integration) eingetragen — keine Umsetzung, da inhaltlich an
-     die noch offene settlement_number-Klärung mit Yannik/IT
+     die noch offene settlement_number-Klärung mit Yannick/IT
      gekoppelt.
   Zusätzlich: Paco bat allgemein darum, künftige Anweisungen vor der
   Umsetzung stärker auf fachliche Logik/Praktikabilität zu prüfen und
@@ -5957,7 +5963,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Standorte unverändert. Ersetzt NICHT die eigentliche "1./2.
   Abrechnung"-Buttons-Umstellung (TODO.md "Größere Umbauten"),
   reduziert nur das Datenverlust-Risiko bis dahin. Grundlage für
-  (5): Yannik/Flurbocash-Doku bestätigt, dass BT serverseitig
+  (5): Yannick/Flurbocash-Doku bestätigt, dass BT serverseitig
   bereits über auto-nummerierte `settlement_number` unterstützt
   wird — die App-lokale Seite hatte dafür bisher keine
   Absicherung. Versionsstring r319a. Dateien:
@@ -5973,7 +5979,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   rechtskonformen Archivierung übertragen; Satz „kein Foto wird
   gespeichert oder weitergeleitet" entfernt. TODO.md-Punkt
   „Belegfoto als base64 an Flurbocash" ergänzt (wartet auf
-  Yannik-API-Vertrag). Versionsstring r319. Dateien:
+  Yannick-API-Vertrag). Versionsstring r319. Dateien:
   datenschutz_seite.dart, TODO.md, pubspec.yaml,
   startmenue_seite.dart, kinoauswahl_seite.dart.
 
@@ -6004,7 +6010,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   tagesabschluss_schritt2_seite.dart, pubspec.yaml,
   startmenue_seite.dart, kinoauswahl_seite.dart.
 
-- Run 317a: TODO.md-Punkt "CORS-Header" abgehakt. Yannik hat
+- Run 317a: TODO.md-Punkt "CORS-Header" abgehakt. Yannick hat
   X-API-Key zu access-control-allow-headers ergänzt ("x-api-keys
   sind nun erlaubt", 2026-07-14). Erster echter Live-Test des
   Flurbocash-Uploads für Schauburg (location_id 1) erfolgreich —
@@ -6024,7 +6030,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   startmenue_seite.dart, kinoauswahl_seite.dart.
 
 - Run 316d: TODO.md-Punkte im Block "Blockiert — wartet auf IT
-  (Yannik)" mit aktuellem Wissensstand (2026-07-12) abgeglichen.
+  (Yannick)" mit aktuellem Wissensstand (2026-07-12) abgeglichen.
   Beantwortet/abgehakt: location_id (SB=1, Atlantis=3,
   BarTabac=4; Gondel/CO weiterhin offen, aber laut Plan erst
   nach SB relevant), X-API-Key-Modell (ein eigener Key pro
@@ -6032,7 +6038,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Datei, nur in den App-Einstellungen), Testumgebung (Sandbox-
   URL bekannt). CORS-Header-Punkt präzisiert: Origin ist
   gesetzt, einziger noch offener Blocker ist X-API-Key in
-  access-control-allow-headers (Anfrage an Yannik läuft). Keine
+  access-control-allow-headers (Anfrage an Yannick läuft). Keine
   App-Code-Änderung. Versionsstring r316d. Datei: TODO.md.
 
 - Run 316c: Flurbocash-Fehlermeldungen präzisiert. Bisher zeigte
@@ -6324,7 +6330,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
   Korrekturen legt nahe, dass TID der eindeutige Schlüssel je
   Abrechnung ist — ein rein lokaler Fix (zwei Terminal-Zeilen mit
   gleicher TID senden) hätte bei Flurbocash vermutlich nichts
-  bewirkt. Kein Code geändert, Klärung mit Yannik nötig. Datei:
+  bewirkt. Kein Code geändert, Klärung mit Yannick nötig. Datei:
   TODO.md.
 
 - Run 307: Prüf-Popup nach EC-Beleg-Scan entfernt — nach einem
@@ -6481,7 +6487,7 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 - Run 274l: TODO.md grundlegend überarbeitet (Roadmap mit Run-Nummern 275–292, neue Blöcke „Blockiert – wartet auf IT" und „Flurbocash API-Integration"); neue Doku .dev/KI stuff/ (EXTERNAL_API_Schauburg.md/_de.md, kassenabrechnung-flurbocash-integration.html); .dev/kassenabrechnung-konzept-belegscan.html nach .dev/verkauf/ verschoben; config/kartenzahlungsanbieter.txt befüllt (girocard, lastschrift, mastercard, visa, maestro, vpay); config/terminal_ids.json um Hinweis-Kommentar ergänzt; generierte Plugin-Dateien (ios/macos/windows) durch flutter pub get aktualisiert; r274l.
 
-- Run 274k: config/terminal_ids.json befüllt – Terminal-IDs je Standort (AT, SB, CO, GO je 1, BT 2), Werte als Platzhalter "XXXX" bis Yannik die echten TIDs liefert (TODO: „Registrierte TIDs pro Standort"); r274k.
+- Run 274k: config/terminal_ids.json befüllt – Terminal-IDs je Standort (AT, SB, CO, GO je 1, BT 2), Werte als Platzhalter "XXXX" bis Yannick die echten TIDs liefert (TODO: „Registrierte TIDs pro Standort"); r274k.
 
 - Run 274fc: Architektur-Refactor Zahlungsarten-Tabelle: 6 Parallel-Arrays (_zahlungsartenListe, _zahlungsartAnzahlController, _zahlungsartBetragController, _zahlungsartAnzahlWerte, _zahlungsartBetragCentWerte, _zahlungsartNichtPlausibel) ersetzt durch eine Liste von _ZahlungsartZeile-Objekten (name, anzahlController, betragController, anzahlWert, betragCentWert, nichtPlausibel, jeweils mit dispose()/reset()); betrifft initState, dispose, _ladeEntwurf, _speichereEntwurf, alle Reset-Stellen, _sortiereZahlungsartenNachBeleg, _preFillZahlungsartenFromScan, _baueZahlungsartenListe, _baueKartenartenZeile, _baueZahlungsartenTabelle; keine Verhaltens- oder UI-Änderung; r274fc.
 

@@ -1625,7 +1625,7 @@ class _TagesabschlussSchritt2SeiteState
   Future<void> _autoFillDev() async {
     final Map<String, dynamic>? daten =
         await LokalerSpeicher.ladeAutoFillSchritt2(widget.kinoId);
-    // TIDs aus den Einstellungen, nie aus dem Code (Run 491, Yannik).
+    // TIDs aus den Einstellungen, nie aus dem Code (Run 491, Yannick).
     final List<TerminalEintrag> terminals =
         await TerminalIdsConfigService.ladeTerminals(widget.kinoId);
     // Ohne dieses Warten kann der Zahlungsarten-Namensabgleich unten ins

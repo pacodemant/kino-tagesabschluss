@@ -249,7 +249,7 @@ void main() {
         'Bug (gefunden beim Testen, 2026-08-27): zwei Belege MIT '
         'identischer TID werden NICHT mehr zu einer Zeile summiert, '
         'sondern als zwei separate terminals[]-Einträge übertragen '
-        '(Yannik-Antwort, fragen_yannik.md Frage 2.1) — jeder Beleg '
+        '(Yannick-Antwort, fragen_yannick.md Frage 2.1) — jeder Beleg '
         'behält dabei sein eigenes Foto', () {
       final Map<String, dynamic> body = ApiUploadService.settlementsBody(
         abrechnung(
@@ -496,7 +496,7 @@ void main() {
   });
 
   group('ApiUploadService location_id (Run 493)', () {
-    test('Modell: Sandbox- und Live-IDs laut Yannik-Mails', () {
+    test('Modell: Sandbox- und Live-IDs laut Yannick-Mails', () {
       int? id(String kinoId, bool live) => ApiUploadService.standardLocationId(
         KinoRepository.nachId(kinoId),
         live: live,

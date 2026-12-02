@@ -102,7 +102,7 @@ Feldreferenz (alle Beträge in Cent):
 | `settlement_number`                | int    | Optional. Weglassen = neue Abrechnung; `1`–`4` = diese überschreiben |
 | `cash_total`                       | int    | Gezählter Kassenbestand dieser Abrechnung                             |
 | `note`                             | string | Optional. Freitext-Kommentar zur Abrechnung (fehlt im JSON, wenn leer) |
-| `sent_at`                          | string | Optional, ISO-8601. Zeitpunkt des tatsächlichen Sendevorgangs (App-seitig erzeugt, nicht der Zähl-/Erstellzeitpunkt). Laut Yannik (Stand 2026-08-26): unbekannte/ungenutzte Felder werden serverseitig ignoriert, kein Vertragsbruch falls FC das Feld (noch) nicht auswertet — siehe auch `terminals[].receipt_photo` unten |
+| `sent_at`                          | string | Optional, ISO-8601. Zeitpunkt des tatsächlichen Sendevorgangs (App-seitig erzeugt, nicht der Zähl-/Erstellzeitpunkt). Laut Yannick (Stand 2026-08-26): unbekannte/ungenutzte Felder werden serverseitig ignoriert, kein Vertragsbruch falls FC das Feld (noch) nicht auswertet — siehe auch `terminals[].receipt_photo` unten |
 | `terminals[].tid`                  | string | Terminal-ID, muss für den Standort registriert sein                   |
 | `terminals[].girocard`             | int    | EC-Karte: Girocard                                                    |
 | `terminals[].lastschrift`          | int    | EC-Karte: Lastschrift                                                 |

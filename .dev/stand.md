@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 516a · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 516b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -9,19 +9,19 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Lage
 
-- **Ziel:** Go-Live SB, AT, CO am **Montag, 4.1.2027** (mit Yannik
-  vereinbart, siehe .dev/flurbocash stuff/fragen_yannik_nov3mi.md).
+- **Ziel:** Go-Live SB, AT, CO am **Montag, 4.1.2027** (mit Yannick
+  vereinbart, siehe .dev/flurbocash stuff/fragen_yannick_nov3mi.md).
 - **App:** für den Go-Live fertig (Phase 1, Runs 508–514). Es fehlen
-  nur Dinge von außen: Live-Zugangsdaten + Server von Yannik, Handys
+  nur Dinge von außen: Live-Zugangsdaten + Server von Yannick, Handys
   für AT/CO.
 - **Test-App (GitHub Pages):** Build läuft wieder (Run 515), zeigt
   Version 0.9.168.
 
 ## ▶ Was ich von dir brauche
 
-1. **Mail an Yannik senden** – offen seit 25.11., am 2.12. von dir
-   angekündigt ("schicke dir heute noch ne Mail", Yannik: "ok"). Der
-   Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannik"), Punkt 4 nennt jetzt
+1. **Mail an Yannick senden** – offen seit 25.11., am 2.12. von dir
+   angekündigt ("schicke dir heute noch ne Mail", Yannick: "ok"). Der
+   Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannick"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
 2. **Belegscan-Key ins SB-Handy** (Run 516 ist live, 2.12.):
    a) console.anthropic.com → API Keys → neuen Key "Kasse SB"
@@ -42,11 +42,11 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 ## ▶ Was ich als Nächstes mache
 
 - Mit "go V1": Paket V1 (1 Run, selbst getestet).
-- Bei jedem Session-Start: Yannik-Mail und Build prüfen.
+- Bei jedem Session-Start: Yannick-Mail und Build prüfen.
 
 ## ▶ Wir warten auf
 
-- Yannik: Live-URL, Live-API-Keys SB/AT/CO, location_id SB + AT,
+- Yannick: Live-URL, Live-API-Keys SB/AT/CO, location_id SB + AT,
   Server kassenabrechnung.c137-prime.de, CORS-Freigabe. (Mail noch
   nicht raus.)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
@@ -54,7 +54,7 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 ## ▶ Weitere offene Fäden (nicht App-Code)
 
 - **Angebot ans Kino** (Vergütung/Lizenz): offen seit 3.11. Grundlagen
-  in .dev/verkauf/ und fragen_yannik.md 6.x, teils widersprüchlich.
+  in .dev/verkauf/ und fragen_yannick.md 6.x, teils widersprüchlich.
   Braucht eine eigene Sitzung mit dir; kein Termin.
 
 ## ▶ Pakete (nächste Runs nach dem Go-Live)
@@ -122,13 +122,16 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 516b: Schreibweise überall "Yannick" (Paco). Mail-Entwurf:
+  Frage nach Live-location_ids SB/AT/BT, Bitte um no-cache. Mail ist
+  aus Claudes Sicht fertig zum Senden.
 - 2.12. Run 516a: Postfach-Prüfung korrigiert (Yannick mit ck; die
   Prüfung vom 1.12. hatte falsch gefiltert). Live-location_ids SB/AT
-  weder in Notizen noch in Yanniks Mails, nur GO 3 und CO 5.
+  weder in Notizen noch in Yannicks Mails, nur GO 3 und CO 5.
 - 2.12. Run 516: Belegscan direkt vom Handy an Anthropic (Key in den
   Einstellungen), Worker nur noch Übergang. Paco richtet SB-Handy ein.
 - 2.12. Run 515d: Entscheidung GitHub Pro (Test-App bleibt, Repo
-  bleibt bei Paco, kein Umzug zu Yannik: Eigentum gehört ins Angebot).
+  bleibt bei Paco, kein Umzug zu Yannick: Eigentum gehört ins Angebot).
 - 2.12. Run 515c: Ablauf Variante (a) für Paco erklärt; Mail-Entwurf
   nennt das Release-Format; Frage Testumgebung nach Privatschaltung.
 - 1.12. Run 515b: TODO.md geprüft und aufgeräumt (83 -> 64 offene
@@ -158,7 +161,7 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 - Claude führt das ganze Projekt, nicht nur den Go-Live. Diese Datei
   ist der einzige Einstieg; oben steht immer die Lage auf einen Blick.
-- Session-Start: Claude liest diese Datei, schaut nach Yannik-Mails
+- Session-Start: Claude liest diese Datei, schaut nach Yannick-Mails
   und Build-Status und gibt Paco ZUERST die Lage in max. 10 Zeilen.
 - Nach jedem Schritt: Kopf dieser Datei aktualisieren (Lage, Paco-
   Aufgaben mit "offen seit", nächster Schritt, Verlauf).
@@ -203,20 +206,20 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ## Phase 2 – Paco (siehe oben "Was gerade gebraucht wird")
 
-- [ ] Mail an Yannik gesendet
+- [ ] Mail an Yannick gesendet
 - [x] Ausgabenlimit Anthropic gesetzt (Prepaid je 5 €, 26.11.)
-- [x] Hosting-Variante entschieden: (a) GitHub-Release, Yanniks Server
+- [x] Hosting-Variante entschieden: (a) GitHub-Release, Yannicks Server
       holt die Releases mit Leseschlüssel (Paco, 25.11.)
 
-## Phase 3 – nach Yanniks Antwort
+## Phase 3 – nach Yannicks Antwort
 
 - [ ] Live-Zugangsdaten da: Live-URL, API-Keys SB/AT/CO,
       Live-location_id SB + AT (CO = 5 bekannt)
-- [ ] Yannik hat Server eingerichtet (kassenabrechnung.c137-prime.de)
+- [ ] Yannick hat Server eingerichtet (kassenabrechnung.c137-prime.de)
       und die Adresse für Uploads freigegeben (CORS, Sandbox + Live)
 - [ ] Claude: Release-Build für die neue Adresse (neuer base-href),
       QR-Code im Footer auf neue Adresse, erstes GitHub-Release
-- [ ] Leseschlüssel für Yannik anlegen (Claude sagt Paco, wo klicken)
+- [ ] Leseschlüssel für Yannick anlegen (Claude sagt Paco, wo klicken)
 - [ ] SB: alte Abrechnungen bestätigt gesendet, Handy nach Checkliste
       neu eingerichtet, ein echter Testversand ins Livesystem
 - [ ] AT, CO: sobald die Handys da sind, gleiche Checkliste
@@ -247,11 +250,11 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ---
 
-## Mail an Yannik (Entwurf, von Paco zu senden)
+## Mail an Yannick (Entwurf, von Paco zu senden)
 
 Betreff: Kassenabrechnung – was für den Start noch fehlt
 
-Hallo Yannik,
+Hallo Yannick,
 
 die App ist für den Start in SB, AT und CO so weit fertig. Damit wir
 live gehen können, brauche ich noch vier Dinge von dir:
@@ -268,11 +271,17 @@ live gehen können, brauche ich noch vier Dinge von dir:
    sofort holen, nicht erst nachts? Und kannst du die neue Adresse in
    Flurbocash für Uploads freigeben (CORS), in der Sandbox und im
    Livesystem? Sonst blockiert der Browser jeden Versand.
+   Kleine Bitte zum Server: index.html, flutter_bootstrap.js und
+   main.dart.js mit "Cache-Control: no-cache" ausliefern, sonst kommen
+   Updates auf den Handys verzögert an.
 
 2. Live-Zugangsdaten: die Live-URL von Flurbocash (über Port 443?
-   Port 666 ist im Gäste-WLAN gesperrt), die Live-API-Keys für SB,
-   AT und CO, und die Live-location_ids für SB und AT (CO hat die 5,
-   hast du mir schon geschickt).
+   Port 666 ist im Gäste-WLAN gesperrt) und die Live-API-Keys für SB,
+   AT und CO.
+   Außerdem die Live-location_ids: Von dir habe ich bisher nur GO (3)
+   und CO (5). Ich bin mir nicht sicher, ob du mir die übrigen schon
+   genannt hast, deshalb frage ich lieber noch mal: Welche
+   Live-location_ids haben SB, AT und BT?
 
 3. Smartphones für AT und CO: Welches Modell, und wann sind sie da?
    Bekommt die SB auch ein neues?

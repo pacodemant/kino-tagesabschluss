@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Liest und speichert die Kartenterminals (TID, Nummer, "KK connected")
 /// eines Standorts. Seit Run 488 pro Gerät in den Einstellungen (Kachel
-/// "TIDs") statt in config/terminal_ids.json — Yannik: keine TIDs im Code.
+/// "TIDs") statt in config/terminal_ids.json — Yannick: keine TIDs im Code.
 /// Kein Terminal eingetragen = keine TID-Prüfung auf diesem Gerät.
 class TerminalIdsConfigService {
   const TerminalIdsConfigService._();

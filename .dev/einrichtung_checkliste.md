@@ -2,8 +2,8 @@
 
 Stand: Run 516 · 2.12.2026 · für SB, AT, CO (je ein Handy pro Standort)
 
-Zum Abhaken vor Ort. Was mit **(Yannik)** markiert ist, kommt von
-Yannik, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
+Zum Abhaken vor Ort. Was mit **(Yannick)** markiert ist, kommt von
+Yannick, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
 
 ---
 
@@ -19,7 +19,7 @@ Yannik, bevor es losgeht. Dauer: ca. 15 Minuten pro Handy.
 - [ ] Handy im **internen WLAN** (nicht Gäste-WLAN, das sperrt
       Flurbocash).
 - [ ] In **Chrome** die neue Adresse öffnen:
-      `https://kassenabrechnung.c137-prime.de` **(Yannik)**
+      `https://kassenabrechnung.c137-prime.de` **(Yannick)**
 - [ ] Chrome-Menü (⋮) → **App installieren** bzw. **Zum
       Startbildschirm hinzufügen**. Ab jetzt nur noch über das neue
       Symbol starten.
@@ -32,10 +32,10 @@ Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
 - [ ] **Flurbocash-Anbindung**: an.
 - [ ] **Livesystem (SB/AT/CO)**: an. Unterzeile muss lauten: "Abrechnungen
       gehen an das echte Flurbocash".
-- [ ] **Upload-URL (Live)**: eintragen **(Yannik)**.
-- [ ] **location_id (Live)**: eintragen **(Yannik)**. Bei CO steht
+- [ ] **Upload-URL (Live)**: eintragen **(Yannick)**.
+- [ ] **location_id (Live)**: eintragen **(Yannick)**. Bei CO steht
       schon "Standard: 5", dann leer lassen.
-- [ ] **API-Key**: Live-Key dieses Standorts eintragen **(Yannik)**.
+- [ ] **API-Key**: Live-Key dieses Standorts eintragen **(Yannick)**.
       Das Feld zeigt nur Punkte, deshalb am besten einfügen statt tippen.
 - [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, eigener
       Key je Standort, z. B. "Kasse SB"). Einfügen statt tippen.
@@ -58,7 +58,7 @@ Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
       Liste sagt, was noch fehlt.
 - [ ] Versionsnummer unten auf dem Startmenü notieren: __________
 - [ ] Die **erste echte Abrechnung** wird normal gesendet. Danach mit
-      Yannik in Flurbocash nachsehen, ob sie vollständig angekommen ist:
+      Yannick in Flurbocash nachsehen, ob sie vollständig angekommen ist:
       Bargeld, EC-Beträge je Terminal, Belegfotos, Kommentar.
       Bis dahin zusätzlich wie bisher auf Papier abrechnen.
 

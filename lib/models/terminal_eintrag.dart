@@ -1,5 +1,5 @@
 /// Ein Kartenterminal eines Standorts, pro Gerät in den Einstellungen
-/// konfiguriert (Run 488, ersetzt config/terminal_ids.json — Yannik:
+/// konfiguriert (Run 488, ersetzt config/terminal_ids.json — Yannick:
 /// keine TIDs im Code).
 class TerminalEintrag {
   const TerminalEintrag({

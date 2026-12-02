@@ -30,7 +30,7 @@ class Kino {
 
   /// Flurbocash-location_id dieses Kinos in der Sandbox bzw. im
   /// Livesystem (Run 493). Die IDs sind in beiden Systemen verschieden
-  /// und unabhängig von der App-internen [id]. Quelle: Yannik-Mails
+  /// und unabhängig von der App-internen [id]. Quelle: Yannick-Mails
   /// 16.06.2026 (Sandbox SB/AT/BT) und 08.10.2026 (GO/CO). null = noch
   /// nicht bekannt -> nur per Override in den Einstellungen nutzbar.
   final int? fcLocationIdSandbox;

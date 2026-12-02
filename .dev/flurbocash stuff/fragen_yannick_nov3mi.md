@@ -1,9 +1,9 @@
-# Fragen an Yannik — Termin Mittwoch, 11.11.2026, 11.00 Uhr
+# Fragen an Yannick — Termin Mittwoch, 11.11.2026, 11.00 Uhr
 
-Stand: 11.11.2026 (Run 506f) · Auszug aus `fragen_yannik.md`: nur die
+Stand: 11.11.2026 (Run 506f) · Auszug aus `fragen_yannick.md`: nur die
 Fragen für den Termin am 11.11.2026, in Gesprächsreihenfolge.
 2.10 (BT, zwei Abrechnungen) klärt Paco selbst anhand der BT-Abrechnungen,
-bleibt aber in `fragen_yannik.md` offen.
+bleibt aber in `fragen_yannick.md` offen.
 
 ⏳ offen · ◐ teilweise geklärt · ✅ beantwortet · – entfällt/zurückgestellt
 
@@ -105,7 +105,7 @@ in Run 495–500).
 ◐ teilweise geklärt — dringend für den Go-Live (7.5)
 
 **Hintergrund:** Die location_id ist nicht in Sandbox und Livesystem
-gleich (laut Yannik nicht mehr einfach änderbar). Stand aller Standorte
+gleich (laut Yannick nicht mehr einfach änderbar). Stand aller Standorte
 (**?** = fehlt noch):
 
 
@@ -139,7 +139,7 @@ im Code oder als Override stehen.
 > *Stand 11.11.:* Live-IDs gibt es nur für GO (3) und CO (5), aus der
 > Mail vom 08.10. Alles andere fehlt noch.
 >
-> Jedes Kino hat einen Live-Key, die sollten irgenwo in den Projektdaten stehen. Ansonsten noch mal Yannik fragen, ob er sie noch mal senden kann.
+> Jedes Kino hat einen Live-Key, die sollten irgenwo in den Projektdaten stehen. Ansonsten noch mal Yannick fragen, ob er sie noch mal senden kann.
 
 [↑ zum Inhalt](#inhalt-offene-fragen-12)
 
@@ -178,7 +178,7 @@ prüft das am 03.11. vor Ort.
    nicht von Kinotickets unterscheiden.
 4. Gilt das auch für angeschlossene Terminals an anderen Standorten?
 
-> **Antwort:** *checkt Yannik
+> **Antwort:** *checkt Yannick
 
 [↑ zum Inhalt](#inhalt-offene-fragen-12)
 
@@ -188,14 +188,14 @@ prüft das am 03.11. vor Ort.
 
 ⏳ offen *(neu, 03.11.)*
 
-**Hintergrund:** Paco hat Yannik Smartphones für die Kassen
+**Hintergrund:** Paco hat Yannick Smartphones für die Kassen
 vorgeschlagen (Mail 30.10.: Galaxy A37 5G oder Motorola Edge 70 Fusion,
 je ca. 280 €, bisher unbeantwortet). Zu 1.11 hieß es am 14.10. noch, die
 Qualität der Belegfotos genüge. Zielplattform bleibt Android (PWA).
 
-Stand (Paco, 11.11.): Yannik will für jeden Standort ein Smartphone
+Stand (Paco, 11.11.): Yannick will für jeden Standort ein Smartphone
 besorgen. Die SB hat schon eines. Ob sie trotzdem ein neues bekommt,
-entscheidet Yannik (bei mehreren Geräten fällt eins mehr kaum ins
+entscheidet Yannick (bei mehreren Geräten fällt eins mehr kaum ins
 Gewicht). Die anderen Standorte brauchen auf jeden Fall eins.
 
 Zu beachten: Die Kassen-Handys sind gleichzeitig Ticketleser für
@@ -208,7 +208,7 @@ Ticketleser-App können.
 2. Bekommt die SB auch ein neues?
 3. Läuft die Ticketleser-App auf dem gewählten Modell?
 
-> **Antwort:** bestellt Yannik
+> **Antwort:** bestellt Yannick
 
 [↑ zum Inhalt](#inhalt-offene-fragen-12)
 
@@ -219,7 +219,7 @@ Ticketleser-App können.
 ⏳ offen *(neu, aus Mail 02.10.)*
 
 **Hintergrund:** Ich hatte geschrieben: „Trinkgelder auf dem
-Kassenschnitt kann die App jetzt auch.“ Yannik: „Auf dem Kassenschnitt
+Kassenschnitt kann die App jetzt auch.“ Yannick: „Auf dem Kassenschnitt
 dürften keine Trinkgelder auftauchen. o.O“
 Gemeint war Run 452: Die neuen Terminals erlauben eine Trinkgeld-Eingabe
 per Karte, das Trinkgeld steht dann als eigener Posten auf dem
@@ -239,7 +239,7 @@ tatsächlich, an beiden Terminaltypen, aber unterschiedlich ausgewiesen:
 
 ![Trinkgeld auf Kassenschnitten: links Atlantis 60561998 ("davon Trinkgeld"), Mitte Scan-Ergebnis in der App, rechts Ostertor 60561995 (eigener Posten unter dem Saldo)](img/trinkgeld_belege.jpg)
 
-Außerdem hat Yannik in der MA-Gruppe (WhatsApp) beanstandet, dass das
+Außerdem hat Yannick in der MA-Gruppe (WhatsApp) beanstandet, dass das
 Team Trinkgeld versteuern muss, wenn es nicht als Trinkgeld deklariert
 ist.
 
@@ -249,10 +249,10 @@ Trinkgeld-Funktion), danach kommt 1 € bar aus der Kasse in die
 Trinkgeldschale. Wenn sich das ändern soll, müssen wir es den MA
 deutlich kommunizieren.
 
-**Hinweis (11.11.):** In Pacos Mail an Yannik vom 09.10. steht: „Wir
+**Hinweis (11.11.):** In Pacos Mail an Yannick vom 09.10. steht: „Wir
 wurden ja über die neuen Terminals informiert und dass wir digital
 gezahltes Trinkgeld auch eingeben sollen, damit ihr das nicht versteuern
-müsst. Das habe ich gemacht ...“ Yannik hat dem nicht widersprochen.
+müsst. Das habe ich gemacht ...“ Yannick hat dem nicht widersprochen.
 Teilfrage 1 (ja) und 5 (am Terminal) sind damit wohl schon beantwortet,
 beim Termin nur bestätigen lassen: „Trinkgeld per Karte immer über die
 Trinkgeld-Funktion am Terminal, richtig?“ Wirklich offen bleiben 2–4.
@@ -296,11 +296,11 @@ Trinkgeld-Funktion am Terminal, richtig?“ Wirklich offen bleiben 2–4.
 
 ### 8.3 Eigene KI-API für den Beleg-Scan
 
-⏳ offen — Hinweis an Yannik *(neu, 03.11., aus 8.1 Frage 3)*
+⏳ offen — Hinweis an Yannick *(neu, 03.11., aus 8.1 Frage 3)*
 
 **Hintergrund:** Der Beleg-Scan läuft bisher über Pacos eigenen
 Cloudflare-Worker mit Pacos Anthropic-Key (ca. 1–2 Cent pro Scan).
-Yannik (10.09.): „Wir haben keine Claude API. Kann ich mich am WE
+Yannick (10.09.): „Wir haben keine Claude API. Kann ich mich am WE
 drumkümmern.“ Seitdem ist nichts passiert. Das Kino braucht einen
 eigenen Anthropic-Account mit API-Key. Der Key darf nicht in die App,
 sondern gehört auf einen eigenen Worker (oder einen vergleichbaren
@@ -309,7 +309,7 @@ Service-URL umgestellt.
 
 **Frage:** Wann richtet ihr den API-Zugang ein?
 
-> **Antwort:** *macht Yannik*
+> **Antwort:** *macht Yannick*
 
 [↑ zum Inhalt](#inhalt-offene-fragen-12)
 
@@ -335,7 +335,7 @@ Kurzanleitung lesen Mello und Wolfgang gegen (30.09.).
 > **Antwort (Paco, 03.11.):** 1. Die Schulung macht Paco.
 > 2. und 3. *noch offen*.
 >
-> *Zu 3 (11.11.):* Yannik (08.09.): Eine verpflichtende Einführung ist
+> *Zu 3 (11.11.):* Yannick (08.09.): Eine verpflichtende Einführung ist
 > für ihn ok, aber vorher mit Mello sprechen. Paco hat am 09.10.
 > angeboten, den Termin selbst an alle in der SB zu kommunizieren,
 > bisher ohne Antwort. Eigentliche Frage also: Wer kommuniziert, und
@@ -352,10 +352,10 @@ Kurzanleitung lesen Mello und Wolfgang gegen (30.09.).
 
 ◐ beantwortet (Termin 14.10.: Option 1), Umsetzung bei FC offen
 
-**Hintergrund (Yannik, 02.10.):** Werden die Werte gespeichert, aber die
+**Hintergrund (Yannick, 02.10.):** Werden die Werte gespeichert, aber die
 Archivierung des Belegfotos scheitert, antwortet FC mit 500 „settlement
 data was saved, but archiving the receipt photo … failed“ — ohne
-settlement_number. Yannik bietet zwei Optionen an:
+settlement_number. Yannick bietet zwei Optionen an:
 
 1. Reihenfolge umdrehen: erst archivieren, dann speichern. Eine 500
    bedeutet dann immer „nichts gespeichert“.
@@ -381,7 +381,7 @@ Foto fehlt“ erkennen und sich die Nummer merken kann.
 > dann speichern) schon umgestellt? Bis dahin kann eine 500 weiter
 > eine zweite Abrechnung erzeugen.
 >
-> Macht Yannik jetzt
+> Macht Yannick jetzt
 
 
 

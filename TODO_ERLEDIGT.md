@@ -6,12 +6,12 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 
 ---
 
-## 🔴 Blockiert — wartet auf IT (Yannik)
+## 🔴 Blockiert — wartet auf IT (Yannick)
 
 - [x] **Mehrere Kassenschnitte gleicher TID — Datenverlust bei FC**
-      WARTEND auf `.dev/flurbocash stuff/fragen_yannik.md` 2.1
+      WARTEND auf `.dev/flurbocash stuff/fragen_yannick.md` 2.1
       (dringend). Paco sah am 27.08.2026 im FC-Dashboard bei mehreren
-      EC-Belegen gleicher TID nur einen Beleg; Yannik antwortete:
+      EC-Belegen gleicher TID nur einen Beleg; Yannick antwortete:
       "Pro TID und Settlement kann es nur einen Kassenschnitt geben."
       Die App schickt seit Run 399a3 trotzdem je Beleg einen eigenen
       `terminals[]`-Eintrag (`ApiUploadService._terminalsListe()`,
@@ -20,13 +20,13 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       Sandbox prüfen (zwei Belege gleicher TID senden, im
       FC-Webinterface nachsehen). Falls bestätigt: wieder pro TID
       summieren; offen ist, wie mehrere Fotos derselben TID mitgehen.
-      ERLEDIGT ohne Code-Änderung (Run 508): Yannik, Termin 14.10.:
-      "ignorieren, kommt zu selten vor" (fragen_yannik.md 2.1). App
+      ERLEDIGT ohne Code-Änderung (Run 508): Yannick, Termin 14.10.:
+      "ignorieren, kommt zu selten vor" (fragen_yannick.md 2.1). App
       schickt weiter je Beleg einen eigenen terminals[]-Eintrag.
 
 - [x] **Registrierte TIDs pro Standort** Welche Terminal-IDs sind in
       Flurbocash für welchen Standort hinterlegt?
-      Beantwortet (Mails Yannik 26.08., 02.10. und 08.10.2026): neue
+      Beantwortet (Mails Yannick 26.08., 02.10. und 08.10.2026): neue
       TIDs aller fünf Standorte bestätigt, GO in Run 485 eingetragen.
       Alte TIDs bleiben bis zum stabilen Betrieb an allen Standorten in
       config/terminal_ids.json (Paco, 14.10.2026).
@@ -34,25 +34,25 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 
 - [x] **Konfiguration der Geräte** Wer richtet die Smartphones ein — IT
       oder MA? Wer pflegt Änderungen (neuer API-Key, neue TID)?
-      Beantwortet (fragen_yannik.md 1.5/1.6): Paco richtet die Geräte
+      Beantwortet (fragen_yannick.md 1.5/1.6): Paco richtet die Geräte
       initial ein, Änderungen direkt am Gerät vor Ort, nicht zentral.
       War in TODO.md nur noch nicht ausgetragen. *(Run 485d)*
 
 - [x] **location_id pro Standort** Welche interne Flurbocash-ID hat jeder Standort?
       (Schauburg, Gondel, Atlantis, Cinema Ostertor, Bar Tabak)
-      Teilweise beantwortet (Mail Yannik, 2026-07-12): Schauburg = 1,
+      Teilweise beantwortet (Mail Yannick, 2026-07-12): Schauburg = 1,
       Atlantis = 3, Bar Tabak = 4. Gondel/Cinema Ostertor noch offen —
       laut Plan aber erst relevant, wenn SB vollständig läuft.
 
 - [x] **X-API-Key** Tatsächlicher Schlüssel — ein Key für alle oder je einer
-      pro Standort, nach Yanniks Ermessen.
-      Beantwortet (Mail Yannik, 2026-07-12): je ein eigener Key pro
+      pro Standort, nach Yannicks Ermessen.
+      Beantwortet (Mail Yannick, 2026-07-12): je ein eigener Key pro
       Standort, kein gemeinsamer Key für alle. Die konkreten Key-Werte
       stehen NICHT hier, sondern nur in den App-Einstellungen pro Kino.
 
 - [x] **CORS-Header** Server muss `Access-Control-Allow-Origin: *` senden.
       Bereits konfiguriert?
-      Erledigt (Stand 2026-07-14): Yannik hat X-API-Key zu
+      Erledigt (Stand 2026-07-14): Yannick hat X-API-Key zu
       access-control-allow-headers ergänzt ("x-api-keys sind nun
       erlaubt"). Erster echter Live-Test für Schauburg (location_id 1)
       erfolgreich — Tagesbericht kam im Flurbocash-Dashboard korrekt
@@ -303,7 +303,7 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       *(Run 404)* Umgesetzt wie beschrieben: `initiallyExpanded: false`
       → `true`, reiner Wertewechsel. Neuer Widget-Test ergänzt.
 
-- [x] **Geschäftstag-Cutoff von 6 auf 5 Uhr umstellen** Yannik hat
+- [x] **Geschäftstag-Cutoff von 6 auf 5 Uhr umstellen** Yannick hat
       bestätigt: Flurbocash erwartet den logischen Geschäftstag mit
       Knick um 5 Uhr, nicht 6 Uhr wie bisher in der App.
       *(Run 403)* Umgesetzt wie beschrieben: reiner Wertewechsel
@@ -537,7 +537,7 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       aktive TID statt der hartcodierten SB-TID. Deckt SB/CO/AT sauber
       ab; BT (2 aktive TIDs) und GO (noch Platzhalter) bleiben wie
       erwartet unvollständig, bis diese Standorte tatsächlich gebaut
-      bzw. von Yannik bestätigt sind — kein Sonderfall dafür eingebaut.
+      bzw. von Yannick bestätigt sind — kein Sonderfall dafür eingebaut.
       Fünf neue Tests in terminal_ids_config_service_test.dart.
 
 - [x] **Standort-Betriebsmodus (Admin)** Im Verwaltungsbereich einstellbar,
@@ -583,7 +583,7 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       Asset gelistet); `ApiUploadService.pruefeTerminalIdsGegenKonfiguration()`
       vergleicht die zu sendenden TIDs damit und liefert Warnungen statt
       zu blockieren — die Referenzliste ist laut Punkt "Registrierte TIDs
-      pro Standort" oben noch nicht von Yannik bestätigt, ein harter Block
+      pro Standort" oben noch nicht von Yannick bestätigt, ein harter Block
       hätte also potenziell korrekte Abrechnungen verhindern können.
       `ApiUploadService.upload()` liefert jetzt `Future<List<String>>`
       (Warnungen), Schritt 3 hängt sie an die Erfolgs-SnackBar an, ohne den
@@ -610,11 +610,11 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       Weiterhin offen: eigene, editierbare Felder pro Standort in den
       Einstellungen statt der statischen JSON-Datei (siehe auch
       blockierten Punkt "Registrierte TIDs pro Standort" oben — Werte
-      bis auf SB von Yannik noch nicht bestätigt; da der Abgleich jetzt
+      bis auf SB von Yannick noch nicht bestätigt; da der Abgleich jetzt
       blockierend ist, hat eine falsche/unvollständige Referenzliste
       ein höheres Gewicht als vorher).
 
-- [x] **(erledigt Run 488)** **TIDs aus der App raus in die Einstellungen** Yannik (14.10.):
+- [x] **(erledigt Run 488)** **TIDs aus der App raus in die Einstellungen** Yannick (14.10.):
       TIDs dürfen nicht im Code stehen. `config/terminal_ids.json` wird
       als Asset ausgeliefert (in der PWA öffentlich abrufbar). Klären,
       ob er das auch meint; dann alle TIDs pro Gerät/Standort in die
@@ -639,7 +639,7 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 - [x] **location_id ins Kino-Modell** *(Run 493)* Umgesetzt als zwei
       Felder (Sandbox/Live) plus Admin-Schalter "Livesystem"; das
       Einstellungsfeld bleibt als Override je Umgebung. Live-IDs für
-      SB/AT/BT fehlen noch (fragen_yannik.md 1.10), bis dahin dort nur
+      SB/AT/BT fehlen noch (fragen_yannick.md 1.10), bis dahin dort nur
       per Override.
 
 - [x] **0-EUR-Terminal-Upload ohne Fehlermeldung** In
@@ -658,7 +658,7 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       eine feste Kartenart zu raten wäre falsche Buchhaltungsdaten).
       *(Run 386; entdeckt bei Codebasis-Analyse 2026-08-16.)*
 
-- [x] **Belegfoto als base64 an Flurbocash** Yannik hat den Vertrag per
+- [x] **Belegfoto als base64 an Flurbocash** Yannick hat den Vertrag per
       Beispiel-PUT geliefert (2026-08-26): `terminals[].receipt_photo`
       (base64, unveränderte JPEG-Rohbytes vom Kamera-Foto) +
       `terminals[].receipt_media_type`. `BelegScanService.scan()` gibt
@@ -672,8 +672,8 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       (nicht summierbar wie die Kartenbeträge). Zusätzlich im selben Run
       ergänzt, weil fachlich zusammengehörig: `note` (Kommentarfeld,
       im Dev-Modus automatisch um "testdaten" ergänzt, damit
-      Auto-Fill-Testabrechnungen für Yannik erkennbar bleiben) und
-      `sent_at` (ISO-Zeitstempel des Sendevorgangs, laut Yannik
+      Auto-Fill-Testabrechnungen für Yannick erkennbar bleiben) und
+      `sent_at` (ISO-Zeitstempel des Sendevorgangs, laut Yannick
       serverseitig ignoriert falls FC das Feld nicht braucht).
       `EXTERNAL_API_Schauburg_de.md` entsprechend aktualisiert. Verlauf
       zeigt gescannte Belege zusätzlich als antippbare Miniaturansicht
@@ -682,8 +682,8 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       für ein Umsetzungsdetail (neue Dependency vs. Web-Download).
       *(Run 399a)*
 
-- [x] **Terminals bei doppelter TID am selben Tag** Von Yannik
-      beantwortet (`.dev/flurbocash stuff/fragen_yannik.md`, Frage 2.1,
+- [x] **Terminals bei doppelter TID am selben Tag** Von Yannick
+      beantwortet (`.dev/flurbocash stuff/fragen_yannick.md`, Frage 2.1,
       2026-08-26): zwei EC-Belege derselben TID sollen als zwei
       separate `terminals[]`-Einträge übertragen werden, nicht zu
       einer Zeile summiert. Beim Live-Test von Run 399a durch Paco
@@ -928,21 +928,21 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 
 ## 🧹 Aufräumen Run 515b (1.12.2026)
 
-TODO.md gegen Code, Git-Historie und Yannik-Antworten geprüft (Paco: "go
+TODO.md gegen Code, Git-Historie und Yannick-Antworten geprüft (Paco: "go
 Projekt"). Diese Punkte waren erledigt oder durch Entscheidungen
 überholt. In Klammern der Abschnitt, in dem sie in TODO.md standen.
 
-**ÜBERHOLT** (Blockiert — wartet auf IT) – Mitarbeitername-Eingabe in Run 298a entfernt, es gibt nichts zu senden; übrige Felder laut Yannik nicht nötig.
+**ÜBERHOLT** (Blockiert — wartet auf IT) – Mitarbeitername-Eingabe in Run 298a entfernt, es gibt nichts zu senden; übrige Felder laut Yannick nicht nötig.
 - [ ] **Weitere Abrechnungsfelder** Kino-Soll, Bistro-Soll, Ausgaben,
-      Differenz werden laut Yannik NICHT benötigt (Flurbocash zieht
+      Differenz werden laut Yannick NICHT benötigt (Flurbocash zieht
       sich `system_total_cents` selbst aus dem Kassensystem; siehe
-      `.dev/flurbocash stuff/fragen_yannik.md`, Frage 2.2, beantwortet).
+      `.dev/flurbocash stuff/fragen_yannick.md`, Frage 2.2, beantwortet).
       Offen bleibt nur noch: Mitarbeitername — laut Frage 2.3 war das
       als zusätzliches freies JSON-Feld mitgeplant (analog zu `note`/
       `sent_at`, seit Run 399a umgesetzt), aber bisher nicht in
       `settlementsBody()` ergänzt.
 
-**ÜBERHOLT** (Blockiert — wartet auf IT) – Yannik: Stapelscanner wird nicht gebraucht (fragen_yannik.md 5.2).
+**ÜBERHOLT** (Blockiert — wartet auf IT) – Yannick: Stapelscanner wird nicht gebraucht (fragen_yannick.md 5.2).
 - [ ] **Stapel-Scanner: Übertragungsformat** Wie sollen gesammelte EC-Belege
       an Flurbocash gehen — einzeln (je ein 2-Call-Flow) oder als Batch?
       Separater Endpunkt oder derselbe wie die Tagesabrechnung?
@@ -956,7 +956,7 @@ Projekt"). Diese Punkte waren erledigt oder durch Entscheidungen
       Run-488-Bericht/CHANGELOG-Stände). Fix: Dateien aus dem Repo
       nehmen (lokal behalten, .gitignore). ENTSCHEIDUNG: Git-Historie
       bereinigen (Neuschreiben + Force-Push, betrifft alle Klone) oder
-      nur künftig sauber halten? Ggf. mit Yannik klären, wie kritisch
+      nur künftig sauber halten? Ggf. mit Yannick klären, wie kritisch
       öffentlich bekannte TIDs sind.
       ENTSCHIEDEN (Paco, 25.11.2026): Repo wird nach dem Umzug auf den
       Kino-Server privat (siehe .dev/stand.md). Damit ist auch die
@@ -972,11 +972,11 @@ Projekt"). Diese Punkte waren erledigt oder durch Entscheidungen
 **ERLEDIGT** (Audit 494 / D) – Leere Überschrift: D2 Run 509, Zeitlimit Flurbocash 90 s (Run 510), Belegscan 60 s (Run 513).
 ### D — Netzwerk ohne Zeitlimit
 
-**ÜBERHOLT** (Mittlere Features / BelegScan) – Yannik: nein, läuft über das Kommentarfeld (fragen_yannik.md 4.3).
+**ÜBERHOLT** (Mittlere Features / BelegScan) – Yannick: nein, läuft über das Kommentarfeld (fragen_yannick.md 4.3).
 - [ ] **Prüfen-Flag für Buchhaltung** Erst mit IT klären ob gewünscht und
       wie es übermittelt wird (Flurbocash-Feld, E-Mail o. Ä.). Dann einplanen.
 
-**ÜBERHOLT** (Mittlere Features / BelegScan) – Yannik 14.10.: ignorieren, kommt selten vor (fragen_yannik.md 2.11).
+**ÜBERHOLT** (Mittlere Features / BelegScan) – Yannick 14.10.: ignorieren, kommt selten vor (fragen_yannick.md 2.11).
 - [ ] **Storno auf Belegen** Noch nie vorgekommen, aber die App muss
       Stornos erkennen können.
 
@@ -1000,14 +1000,14 @@ Projekt"). Diese Punkte waren erledigt oder durch Entscheidungen
       werden, wie "erwartet" von "an diesem Tag ggf. gar nicht genutzt"
       unterschieden wird — sonst nervt der Hinweis mehr, als er hilft.
 
-**ÜBERHOLT** (Mittlere Features / Flurbocash) – Korrektur-Call Runs 477–479 erledigt; 4x-Limit laut Yannik 14.10. ignorieren (fragen_yannik.md 3.3), kein Mailversand.
+**ÜBERHOLT** (Mittlere Features / Flurbocash) – Korrektur-Call Runs 477–479 erledigt; 4x-Limit laut Yannick 14.10. ignorieren (fragen_yannick.md 3.3), kein Mailversand.
 - [ ] **"Erneut senden" → Korrektur-Call + Max-4-Fehlermeldung**
       `settlement_number: 1` statt neuem Eintrag. Bei `400 "maximum reached"`:
       verständliche Meldung + Textbutton "Info an Buchhaltung senden".
       VERALTET (Paco-Entscheidung 2026-08-26): kein Mailversand für
       Fallbacks vorgesehen — der Mail-Teil dieses Punkts entfällt.
       Weiterhin offen: welcher Fallback beim 4x-Limit stattdessen
-      erscheinen soll (siehe .dev/flurbocash stuff/fragen_yannik.md,
+      erscheinen soll (siehe .dev/flurbocash stuff/fragen_yannick.md,
       Frage 3.4).
       KORRIGIERT (2026-08-30, jetzt anhand `.dev/flurbocash stuff/
       EXTERNAL_API_Schauburg_de.md` verifiziert, nicht mehr nur
@@ -1069,7 +1069,7 @@ Projekt"). Diese Punkte waren erledigt oder durch Entscheidungen
       Original bleibt lokal nicht erhalten. Offen bleibt hier nur noch
       die Fallback-Meldung beim 4x-Limit.
 
-**ÜBERHOLT** (Mittlere Features / Stapel-Scanner) – Yannik: Stapelscanner wird nicht gebraucht (fragen_yannik.md 5.2).
+**ÜBERHOLT** (Mittlere Features / Stapel-Scanner) – Yannick: Stapelscanner wird nicht gebraucht (fragen_yannick.md 5.2).
 ### Stapel-Scanner *(Phase D/E — wartet auf IT)*
 
 - [ ] **Stapel-Scanner: Seite & Grundstruktur** Eigene Seite im
@@ -1078,7 +1078,7 @@ Projekt"). Diese Punkte waren erledigt oder durch Entscheidungen
       Setzt TID-Whitelist und CORS-Freigabe voraus.
 
 - [ ] **Stapel-Scanner: echter Versand** Dummy-Button durch echten
-      Flurbocash-Call ersetzen. Format abhängig von Yannik-Antwort.
+      Flurbocash-Call ersetzen. Format abhängig von Yannick-Antwort.
 
 **ERLEDIGT** (Mittlere Features / Verlauf) – Run 506: GesendetBadge in Verlauf und Verlauf-Detail.
 - [ ] **Grünes "gesendet"-Badge im Verlauf** Aktuell gibt es nur ein

@@ -30,7 +30,7 @@ Führe zu Beginn jeder neuen Session aus:
     flutter pub get
 
 Danach `.dev/stand.md` lesen (Projektleitung durch Claude, seit
-1.12.2026). Dann Yannik-Mails (nur lesen) und GitHub-Build prüfen und
+1.12.2026). Dann Yannick-Mails (nur lesen) und GitHub-Build prüfen und
 Paco ZUERST die Lage in max. 10 Zeilen geben: was sich getan hat, was
 von ihm gebraucht wird, was Claude als Nächstes macht. stand.md nach
 jedem Schritt aktualisieren.

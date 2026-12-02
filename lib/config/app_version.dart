@@ -5,5 +5,5 @@
 class AppVersion {
   const AppVersion._();
 
-  static const String text = 'Web App 0.9.169 · r516a';
+  static const String text = 'Web App 0.9.169 · r516b';
 }

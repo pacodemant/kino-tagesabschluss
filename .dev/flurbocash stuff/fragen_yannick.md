@@ -1,6 +1,6 @@
-# Fragen an Yannik
+# Fragen an Yannick
 
-Stand: 11.11.2026 (Run 506f) · zentrale Tracking-Datei für alle Fragen an Yannik:
+Stand: 11.11.2026 (Run 506f) · zentrale Tracking-Datei für alle Fragen an Yannick:
 Flurbocash-Anbindung, Projektplanung, Vergütung und Persönliches.
 
 **So ist die Datei aufgebaut:**
@@ -40,7 +40,7 @@ Flurbocash-Anbindung, Projektplanung, Vergütung und Persönliches.
 **B. Bereitet Paco selbst vor (kein Thema am 11.11.)**
 
 - ◐ [1.8 Kann die App jetzt auf den Kino-Server umziehen?](#18-app-hosting-auf-kino-server-statt-github-pages)
-- ⏳ [6.1 Wie hoch soll die Vergütung sein, nach welchem Modell?](#61-vergütung-yannik-höhemodell)
+- ⏳ [6.1 Wie hoch soll die Vergütung sein, nach welchem Modell?](#61-vergütung-yannick-höhemodell)
 - ⏳ [6.3 Ich brauche wieder einen Vorschuss.](#63-vorschuss)
 - ⏳ [6.4 Kaffee-Flat, während ich in der BT an der App arbeite?](#64-kaffee-flat-in-der-bt)
 - ⏳ [6.5 Wer bekommt Zugriff auf Code und Repository, wenn ich ausfalle?](#65-übergabe-und-ausfallsicherheit)
@@ -143,7 +143,7 @@ in Run 495–500).
 ◐ teilweise geklärt — dringend für den Go-Live (7.5)
 
 **Hintergrund:** Die location_id ist nicht in Sandbox und Livesystem
-gleich (laut Yannik nicht mehr einfach änderbar). Stand aller Standorte
+gleich (laut Yannick nicht mehr einfach änderbar). Stand aller Standorte
 (**?** = fehlt noch):
 
 
@@ -224,14 +224,14 @@ prüft das am 03.11. vor Ort.
 
 ⏳ offen *(neu, 03.11.)*
 
-**Hintergrund:** Paco hat Yannik Smartphones für die Kassen
+**Hintergrund:** Paco hat Yannick Smartphones für die Kassen
 vorgeschlagen (Mail 30.10.: Galaxy A37 5G oder Motorola Edge 70 Fusion,
 je ca. 280 €, bisher unbeantwortet). Zu 1.11 hieß es am 14.10. noch, die
 Qualität der Belegfotos genüge. Zielplattform bleibt Android (PWA).
 
-Stand (Paco, 11.11.): Yannik will für jeden Standort ein Smartphone
+Stand (Paco, 11.11.): Yannick will für jeden Standort ein Smartphone
 besorgen. Die SB hat schon eines. Ob sie trotzdem ein neues bekommt,
-entscheidet Yannik (bei mehreren Geräten fällt eins mehr kaum ins
+entscheidet Yannick (bei mehreren Geräten fällt eins mehr kaum ins
 Gewicht). Die anderen Standorte brauchen auf jeden Fall eins.
 
 Zu beachten: Die Kassen-Handys sind gleichzeitig Ticketleser für
@@ -267,7 +267,7 @@ Ticketleser-App können.
 ⏳ offen *(neu, 14.10.)*
 
 **Notiz (Paco, 04.11.):** Klärt sich wahrscheinlich, wenn Paco sich die
-Abrechnungen in der BT selbst ansieht. Yannik muss dazu vorerst nicht
+Abrechnungen in der BT selbst ansieht. Yannick muss dazu vorerst nicht
 gefragt werden. Deshalb nicht im Termin am 04.11., bleibt aber offen.
 
 **Jetzt dringend:** BT ist der nächste Standort nach SB, AT und CO
@@ -299,7 +299,7 @@ und 3.3 (4×-Limit).
 ⏳ offen *(neu, aus Mail 02.10.)*
 
 **Hintergrund:** Ich hatte geschrieben: „Trinkgelder auf dem
-Kassenschnitt kann die App jetzt auch.“ Yannik: „Auf dem Kassenschnitt
+Kassenschnitt kann die App jetzt auch.“ Yannick: „Auf dem Kassenschnitt
 dürften keine Trinkgelder auftauchen. o.O“
 Gemeint war Run 452: Die neuen Terminals erlauben eine Trinkgeld-Eingabe
 per Karte, das Trinkgeld steht dann als eigener Posten auf dem
@@ -318,7 +318,7 @@ tatsächlich, an beiden Terminaltypen, aber unterschiedlich ausgewiesen:
 
 ![Trinkgeld auf Kassenschnitten: links Atlantis 60561998 ("davon Trinkgeld"), Mitte Scan-Ergebnis in der App, rechts Ostertor 60561995 (eigener Posten unter dem Saldo)](img/trinkgeld_belege.jpg)
 
-Außerdem hat Yannik in der MA-Gruppe (WhatsApp) beanstandet, dass das
+Außerdem hat Yannick in der MA-Gruppe (WhatsApp) beanstandet, dass das
 Team Trinkgeld versteuern muss, wenn es nicht als Trinkgeld deklariert
 ist.
 
@@ -328,10 +328,10 @@ Trinkgeld-Funktion), danach kommt 1 € bar aus der Kasse in die
 Trinkgeldschale. Wenn sich das ändern soll, müssen wir es den MA
 deutlich kommunizieren.
 
-**Hinweis (11.11.):** In Pacos Mail an Yannik vom 09.10. steht: „Wir
+**Hinweis (11.11.):** In Pacos Mail an Yannick vom 09.10. steht: „Wir
 wurden ja über die neuen Terminals informiert und dass wir digital
 gezahltes Trinkgeld auch eingeben sollen, damit ihr das nicht versteuern
-müsst. Das habe ich gemacht ...“ Yannik hat dem nicht widersprochen.
+müsst. Das habe ich gemacht ...“ Yannick hat dem nicht widersprochen.
 Teilfrage 1 (ja) und 5 (am Terminal) sind damit wohl schon beantwortet,
 beim Termin nur bestätigen lassen: „Trinkgeld per Karte immer über die
 Trinkgeld-Funktion am Terminal, richtig?“ Wirklich offen bleiben 2–4.
@@ -375,11 +375,11 @@ Trinkgeld-Funktion am Terminal, richtig?“ Wirklich offen bleiben 2–4.
 
 ### 8.3 Eigene KI-API für den Beleg-Scan
 
-⏳ offen — Hinweis an Yannik *(neu, 03.11., aus 8.1 Frage 3)*
+⏳ offen — Hinweis an Yannick *(neu, 03.11., aus 8.1 Frage 3)*
 
 **Hintergrund:** Der Beleg-Scan läuft bisher über Pacos eigenen
 Cloudflare-Worker mit Pacos Anthropic-Key (ca. 1–2 Cent pro Scan).
-Yannik (10.09.): „Wir haben keine Claude API. Kann ich mich am WE
+Yannick (10.09.): „Wir haben keine Claude API. Kann ich mich am WE
 drumkümmern.“ Seitdem ist nichts passiert. Das Kino braucht einen
 eigenen Anthropic-Account mit API-Key. Der Key darf nicht in die App,
 sondern gehört auf einen eigenen Worker (oder einen vergleichbaren
@@ -415,7 +415,7 @@ Kurzanleitung lesen Mello und Wolfgang gegen (30.09.).
 > **Antwort (Paco, 03.11.):** 1. Die Schulung macht Paco.
 > 2. und 3. *noch offen*.
 >
-> *Zu 3 (11.11.):* Yannik (08.09.): Eine verpflichtende Einführung ist
+> *Zu 3 (11.11.):* Yannick (08.09.): Eine verpflichtende Einführung ist
 > für ihn ok, aber vorher mit Mello sprechen. Paco hat am 09.10.
 > angeboten, den Termin selbst an alle in der SB zu kommunizieren,
 > bisher ohne Antwort. Eigentliche Frage also: Wer kommuniziert, und
@@ -429,10 +429,10 @@ Kurzanleitung lesen Mello und Wolfgang gegen (30.09.).
 
 ◐ beantwortet (Termin 14.10.: Option 1), Umsetzung bei FC offen
 
-**Hintergrund (Yannik, 02.10.):** Werden die Werte gespeichert, aber die
+**Hintergrund (Yannick, 02.10.):** Werden die Werte gespeichert, aber die
 Archivierung des Belegfotos scheitert, antwortet FC mit 500 „settlement
 data was saved, but archiving the receipt photo … failed“ — ohne
-settlement_number. Yannik bietet zwei Optionen an:
+settlement_number. Yannick bietet zwei Optionen an:
 
 1. Reihenfolge umdrehen: erst archivieren, dann speichern. Eine 500
    bedeutet dann immer „nichts gespeichert“.
@@ -497,10 +497,10 @@ etwas.
 ◐ teilweise geklärt — Paco klärt Variante selbst
 
 **Hintergrund:** Die App läuft als PWA über GitHub Pages (Pacos privater
-Account). Infos an Yannik am 01.09.: SFTP-Upload in einen Ordner, alte
+Account). Infos an Yannick am 01.09.: SFTP-Upload in einen Ordner, alte
 Dateien werden ersetzt, HTTPS ist Pflicht; lokal generalprobt.
 
-Was Yannik vor dem ersten Upload wissen muss (30.09.):
+Was Yannick vor dem ersten Upload wissen muss (30.09.):
 
 - **Adresse/Pfad:** Domain und ggf. Unterordner. Wird beim Build fest als
   `--base-href` eingetragen (aktuell `/kino-tagesabschluss/`).
@@ -521,7 +521,7 @@ bestätigt gesendet sind.
 **Frage:** Hast du dir das angeschaut? Ist der Umzug jetzt möglich, und
 habe ich dann selbst Zugriff für Updates?
 
-> **Antwort (Mail Yannik, 02.10.):** Lieber kein SFTP („kein Loch in
+> **Antwort (Mail Yannick, 02.10.):** Lieber kein SFTP („kein Loch in
 > meine Firewall“). Zwei Vorschläge, Schnittstelle jeweils GitHub:
 > (a) Release als GitHub-Release (lokal oder per CI gebaut), sein Server
 > holt sich nachts automatisch neue Versionen; (b) CI baut ein
@@ -530,7 +530,7 @@ habe ich dann selbst Zugriff für Updates?
 >
 > *Noch offen (Paco):* Variante wählen — (a) liegt am nächsten am
 > bisherigen manuellen Ablauf (lokal bauen, nur hochladen) — und den
-> App-Namen festlegen. Rückfragen an Yannik: Kommt ein dringendes Update
+> App-Namen festlegen. Rückfragen an Yannick: Kommt ein dringendes Update
 > bei „nachts“ erst am Folgetag an, oder geht es auch sofort? Wird CORS
 > für die neue Adresse ergänzt?
 >
@@ -542,11 +542,11 @@ habe ich dann selbst Zugriff für Updates?
 
 ---
 
-### 6.1 Vergütung Yannik (Höhe/Modell)
+### 6.1 Vergütung Yannick (Höhe/Modell)
 
 ⏳ offen — beim Termin aktiv ansprechen, nicht nur beiläufig
 
-**Hintergrund:** Direkt an Yannik gerichtet — er ist nicht nur IT, sondern
+**Hintergrund:** Direkt an Yannick gerichtet — er ist nicht nur IT, sondern
 auch Chef-Sohn und Nachfolger.
 Vorschlag Paco: Vergütung am Einsparpotential orientieren, das die App
 gegenüber der bisherigen Abrechnungsweise bringt. Um nicht auf Schätzungen
@@ -680,7 +680,7 @@ selbst die zuletzt eingereichte Abrechnung des Tages überschreibt?
 ✅ beantwortet
 
 **Hintergrund:** Die Sandbox-Adresse ist nicht die Produktiv-Adresse; für
-den Echtbetrieb gibt es eine eigene URL von Yannik. Umstieg nach
+den Echtbetrieb gibt es eine eigene URL von Yannick. Umstieg nach
 erfolgreichen Tests (SB), nicht an einem festen Datum.
 
 **Frage:** Erfolgt der Umstieg standortweise nacheinander oder für alle
@@ -714,7 +714,7 @@ läuft weiter über das alte Terminal. Siehe auch 1.9 und 2.7.
 **Frage:** Sind die neuen TIDs bei FC hinterlegt, wann fallen die alten
 weg, und welche TID hat GO?
 
-> **Antwort (Mails Yannik):** Neue TIDs genannt am 26.08. (SB, BT, CO).
+> **Antwort (Mails Yannick):** Neue TIDs genannt am 26.08. (SB, BT, CO).
 > „Schauburg sind drin“ (02.10.). AT, BT, CO und GO bestätigt (08.10.),
 > GO in der App eingetragen (Run 485).
 > Alte TIDs (Paco, 14.10.): bleiben in der App, bis sie an allen
@@ -730,7 +730,7 @@ weg, und welche TID hat GO?
 
 **Frage:** Welche location_id haben GO und CO?
 
-> **Antwort (Mail Yannik, 08.10.):** GO: Sandbox 5, Live 3.
+> **Antwort (Mail Yannick, 08.10.):** GO: Sandbox 5, Live 3.
 > CO: Sandbox 6, Live 5. Die Werte unterscheiden sich also zwischen
 > Sandbox und Live. Gesamttabelle aller Standorte siehe
 > [1.10](#110-live-zugangsdaten-für-sb-at-bt).
@@ -746,7 +746,7 @@ weg, und welche TID hat GO?
 **Frage:** Wie lautet das Passwort für den Schauburg-AP?
 
 > **Antwort:** Keine formelle Frage mehr — Paco klärt das jeweils vor Ort
-> bzw. fragt Yannik spontan per Messenger.
+> bzw. fragt Yannick spontan per Messenger.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
 
@@ -771,7 +771,7 @@ weg, und welche TID hat GO?
 
 **Frage:** Wird die Konfiguration zentral oder pro Gerät gepflegt?
 
-> **Antwort:** Am Gerät vor Ort, nicht zentral von Yannik verwaltet.
+> **Antwort:** Am Gerät vor Ort, nicht zentral von Yannick verwaltet.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
 
@@ -783,7 +783,7 @@ weg, und welche TID hat GO?
 
 **Frage:** Wer besorgt ein Android-Testgerät?
 
-> **Antwort:** Yannik kauft eins.
+> **Antwort:** Yannick kauft eins.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
 
@@ -817,9 +817,9 @@ die MA verständlich.
 ✅ beantwortet (Termin 14.10.)
 
 **Hintergrund:** Die Fotos der Tickethandys sind deutlich schlechter als
-vom iPhone (meine Mail 10.09.); Yannik (02.10.): „Die Lichtempfindlichkeit
+vom iPhone (meine Mail 10.09.); Yannick (02.10.): „Die Lichtempfindlichkeit
 der Kamera ist totaler Scheiß. Wenn das Bild nicht gut ausgeleuchtet ist,
-ist die Qualität Mist.“ Das Android-Testgerät wollte Yannik kaufen (1.7).
+ist die Qualität Mist.“ Das Android-Testgerät wollte Yannick kaufen (1.7).
 
 **Frage:**
 
@@ -849,7 +849,7 @@ Run 399a3 als zwei getrennte `terminals[]`-Einträge mit gleicher TID.
 - 27.08. (meine Mail): „Kann es sein, dass FC bei mehreren EC-Belegen mit
   gleicher TID die ersten durch den jeweils letzten im JSON ersetzt? Ich
   sehe im Dashboard immer nur einen Beleg.“
-- 27.08. (Yannik, Antwort darauf): „Pro TID und Settlement kann es nur
+- 27.08. (Yannick, Antwort darauf): „Pro TID und Settlement kann es nur
   einen Kassenschnitt geben.“ Dazu bat er um zwei JSONs; was er damit
   meinte, konnte er am 08.09. nicht mehr sagen.
 
@@ -926,7 +926,7 @@ richtige Abrechnung überschreibt (seit Run 477).
 **Frage:** Kommt 2xx erst, wenn die Abrechnung wirklich gespeichert ist,
 und enthält die Antwort immer die settlement_number?
 
-> **Antwort (Mail Yannik, 02.10.):** „settlement_number kommt immer mit.
+> **Antwort (Mail Yannick, 02.10.):** „settlement_number kommt immer mit.
 > Und ja, 2xx kommt erst nach dem Speichern.“ Korrekturen: „Flurbocash
 > arbeitet mit Upsert.“ Ausnahme: Scheitert die Archivierung des
 > Belegfotos, kommt eine 500 ohne settlement_number, obwohl die Werte
@@ -958,7 +958,7 @@ unterscheidbar machen? Und schickt ihr einen Empfangs-Zeitstempel mit?
 
 **Frage:** Hat die Buchhaltung die SB-Testübertragungen geprüft?
 
-> **Antwort:** Stand 26.08.: noch nicht getestet. Mail Yannik 08.09.:
+> **Antwort:** Stand 26.08.: noch nicht getestet. Mail Yannick 08.09.:
 > „Die Daten für die SB sehen korrekt aus. Stichprobenartig getestet.“
 > Die realen AT-Abrechnungen vom 18. und 19.07. (meine Mail 19.07.) sind
 > nicht ausdrücklich geprüft worden.
@@ -985,7 +985,7 @@ Geschäftsdatum?
 
 ◐ Notiz vorhanden, Quelle unklar — Nachfrage siehe 2.12
 
-**Hintergrund:** Eines der drei neuen SB-Terminals hat Yannik direkt ans
+**Hintergrund:** Eines der drei neuen SB-Terminals hat Yannick direkt ans
 Kinokassen-System angeschlossen, sodass man den Betrag nicht mehr
 eintippen muss. Seitdem muss man den Kartenumsatz dieses Terminals und den
 Kinokarten-Umsatz addieren und das Ergebnis als Kino-SOLL in die App bzw.
@@ -1007,7 +1007,7 @@ auf den Umschlag eintragen. Warum, ist mir nicht klar.
 >
 > *Hinweis (03.11.):* Im Git-Verlauf taucht die Notiz erstmals in Run 486
 > (15.10.) auf, zusammen mit den anderen Stichworten vom Termin. Ob
-> Yannik das so gesagt hat, ist nicht belegt; Paco erinnert sich nicht.
+> Yannick das so gesagt hat, ist nicht belegt; Paco erinnert sich nicht.
 > Wird in 2.12 offen nachgefragt.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
@@ -1060,7 +1060,7 @@ Abrechnung, Korrektur und versehentlichem Doppel-Versand? Wäre ein
 
 > **Antwort (Paco, 30.09.):** Keine App-Frage. Die App schickt
 > settlement_number und `sent_at`, ob und wie FC das anzeigt, entscheidet
-> Yannik. Korrekturen kommen ohnehin meist am selben Abend.
+> Yannick. Korrekturen kommen ohnehin meist am selben Abend.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
 
@@ -1091,7 +1091,7 @@ doppelt bei FC landet (Doppel-Tap, Verbindungsabbruch)?
 > Sende-Signatur, dass schon gesendet wurde, und zeigt den Dialog „Du hast
 > die Abrechnung bereits gesendet“ (Hinweis ergänzt in Run 482). Ein
 > erneuter Versand überschreibt per settlement_number dieselbe Abrechnung
-> (Run 477). Falls doch Yanniks Einschätzung gewünscht: zurück zu den
+> (Run 477). Falls doch Yannicks Einschätzung gewünscht: zurück zu den
 > offenen Fragen.
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
@@ -1138,7 +1138,7 @@ Abrechnung?
 **Frage:** In welchem Feld und Format wird das Belegfoto übertragen?
 
 > **Antwort:** base64 direkt im JSON, Feldname frei wählbar (z. B.
-> `beleg_foto_base64`). Keine maximale Dateigröße (Yannik, 26.08.).
+> `beleg_foto_base64`). Keine maximale Dateigröße (Yannick, 26.08.).
 
 [↑ zum Inhalt](#inhalt-beantwortete-fragen-35)
 
@@ -1194,7 +1194,7 @@ muss aus diesem WLAN erreichbar sein).
 **Frage:** Welches WLAN ist an den einzelnen Standorten (SB, GO, AT, CO,
 BT) für den Flurbocash-Zugriff vorgesehen bzw. freigegeben?
 
-> **Antwort (teilweise, Mail Yannik 15.07.):** SB: „Du musst in das
+> **Antwort (teilweise, Mail Yannick 15.07.):** SB: „Du musst in das
 > Schauburg-AP Netz. Nicht Bremer Filmkunsttheater. Die Daten sind in dem
 > SB Handy gespeichert.“ Eine Änderung des öffentlichen WLANs lehnte er
 > ab.
@@ -1230,7 +1230,7 @@ angekommen ist, wenn die Verbindung mittendrin abbricht?
 
 **Hintergrund:** Der Umstieg erfolgt je Standort (1.1). Ein Termin hängt
 an Punkten, die nicht in Pacos Hand liegen (Live-Zugangsdaten 1.10,
-Server-Umzug 1.8). Yannik (08.09.): Eine verpflichtende Einführung ist für
+Server-Umzug 1.8). Yannick (08.09.): Eine verpflichtende Einführung ist für
 ihn ok, vorher aber mit Mello sprechen, und die Schauburg müsste dann an
 das echte Flurbocash senden statt an die Sandbox.
 
@@ -1301,7 +1301,7 @@ Werte dann selbst ab.
    die Buchhaltung kennzeichnen (z. B. im Kommentarfeld, wie „test“ bei
    2.4a)?
 3. Wäre ein zweiter KI-Anbieter als Ausweichlösung gewünscht? Hängt mit
-   dem geplanten eigenen Anthropic-Account des Kinos zusammen — Yannik
+   dem geplanten eigenen Anthropic-Account des Kinos zusammen — Yannick
    (10.09.): „Wir haben keine Claude API. Kann ich mich am WE
    drumkümmern.“ Stand? Bis dahin laufen die Scans über mein eigenes
    API-Kontingent (ca. 1–2 Cent pro Scan) — wer trägt diese Kosten?

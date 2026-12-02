@@ -5,7 +5,7 @@ class DatumsHelper {
   /// enden teils nach Mitternacht, der Geschaeftstag laeuft aber weiter).
   /// Einzige Quelle fuer diese Regel — auch fuer
   /// TagesabschlussFinalisierenUsecase.finalisieren(). Seit Run 402 5 Uhr
-  /// (vorher 6 Uhr) — von Yannik fuer Flurbocash bestaetigt.
+  /// (vorher 6 Uhr) — von Yannick fuer Flurbocash bestaetigt.
   static const int _geschaeftstagCutoffStunde = 5;
 
   /// Ab dieser Uhrzeit gilt der Tag fuer die Wechselgeldpruefung als

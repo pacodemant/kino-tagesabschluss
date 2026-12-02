@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 516a · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 516b · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -21,12 +21,12 @@ um Durcheinander zu vermeiden.
 
 ---
 
-## 🔴 Blockiert — wartet auf IT (Yannik)
+## 🔴 Blockiert — wartet auf IT (Yannick)
 
 - [ ] **Basis-URL Flurbocash-Server** HTTPS-Adresse der API.
       Sandbox bekannt: https://sandbox.flurbocash.c137-prime.de:666
       (wird aktuell für alle Tests genutzt). Ob das auch die
-      Produktiv-URL ist oder Yannik später eine andere gibt: offen.
+      Produktiv-URL ist oder Yannick später eine andere gibt: offen.
 
 ---
 
@@ -91,10 +91,10 @@ Regressionstest neu schreiben.
       Hive-Key je Foto, nicht im Entwurf), Signatur ohne Fotos.
       ENTSCHIEDEN (Paco, 2026-10-23): ein lesbares, verkleinertes Foto
       genügt (ersetzt die Run-451-Vorgabe "an FC in voller Auflösung");
-      falls Yannik doch volle Auflösung braucht, später anpassen.
+      falls Yannick doch volle Auflösung braucht, später anpassen.
       TEILWEISE ERLEDIGT (Run 495): Foto wird bei der Aufnahme auf max.
       2000 px / JPEG 85 verkleinert (BelegFotoKomprimierung.aufnahme*),
-      Signatur ohne Fotos. Offen: Yannik fragen, ob die Auflösung genügt
+      Signatur ohne Fotos. Offen: Yannick fragen, ob die Auflösung genügt
       (Paco).
       WEITER ERLEDIGT (Run 496, Paco 2026-10-29 vor Ort: "immer noch
       spürbar langsam"): Fotos liegen unter eigenem Hive-Key
@@ -288,7 +288,7 @@ Rechen- und Hilfslogik.
       Weitere Funde dazu siehe Abschnitt "Audit Run 494" (A1, A2).
 
 - [ ] **Wechselgeldbestand für den Folgetag: Schritt unverständlich**
-      Rückmeldung Yannik (Mail 02.10.2026) nach seiner eigenen
+      Rückmeldung Yannick (Mail 02.10.2026) nach seiner eigenen
       Abrechnung mit der App: "Die Bestimmung des Wechselgeldbestands
       für den Folgetag hab ich nicht verstanden, aber ansonsten war es
       selbsterklärend." Vor einer Umsetzung klären, an welcher Stelle
@@ -608,7 +608,7 @@ Rechen- und Hilfslogik.
       Issue flutter/flutter#156910). Das betrifft jede Flutter-Web-App
       in dieser Version, ist also keine Besonderheit dieses Projekts.
 
-      Erklärung für Yannik: Um Offline-Start wiederherzustellen,
+      Erklärung für Yannick: Um Offline-Start wiederherzustellen,
       müsste ein eigener Service Worker geschrieben werden, der das
       App-Grundgerüst (HTML/JS/Schriften/Icons — NICHT die Kassen-
       daten selbst) vorab lokal auf dem Gerät speichert
@@ -1211,7 +1211,7 @@ TODO_ERLEDIGT.md, "Aufräumen Run 515b".)*
 - [ ] **Management-Dashboard** Übersicht alle Standorte, Tagesverläufe,
       Abweichungen — separates Tool
 
-- [ ] **Remote-Konfigurationsdashboard** Zentrales Dashboard für Yannik
+- [ ] **Remote-Konfigurationsdashboard** Zentrales Dashboard für Yannick
       zum Verwalten aller Geräte ohne Vor-Ort-Einrichtung — eigenständiges
       zweites System, nicht V1
 
