@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 516 · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 516a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -19,8 +19,9 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich von dir brauche
 
-1. **Mail an Yannik senden** – offen seit 25.11. Der Engpass für alles
-   Weitere. Entwurf ganz unten ("Mail an Yannik"), Punkt 4 nennt jetzt
+1. **Mail an Yannik senden** – offen seit 25.11., am 2.12. von dir
+   angekündigt ("schicke dir heute noch ne Mail", Yannik: "ok"). Der
+   Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannik"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
 2. **Belegscan-Key ins SB-Handy** (Run 516 ist live, 2.12.):
    a) console.anthropic.com → API Keys → neuen Key "Kasse SB"
@@ -121,6 +122,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 516a: Postfach-Prüfung korrigiert (Yannick mit ck; die
+  Prüfung vom 1.12. hatte falsch gefiltert). Live-location_ids SB/AT
+  weder in Notizen noch in Yanniks Mails, nur GO 3 und CO 5.
 - 2.12. Run 516: Belegscan direkt vom Handy an Anthropic (Key in den
   Einstellungen), Worker nur noch Übergang. Paco richtet SB-Handy ein.
 - 2.12. Run 515d: Entscheidung GitHub Pro (Test-App bleibt, Repo

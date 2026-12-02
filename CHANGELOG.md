@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 516a: stand.md – Mail an Yannik am 2.12. angekündigt; Postfach-
+  Prüfung vom 1.12. war falsch gefiltert (Yannick mit ck). Live-
+  location_ids SB/AT weiter offen (nur GO 3, CO 5 bekannt). Kein
+  App-Code geändert.
+
 - Run 516: Belegscan direkt vom Handy an Anthropic (Paket V2, Teil 1;
   Paco 2.12.). Der Anthropic API-Key in den Einstellungen wird jetzt
   benutzt (Feld verdeckt); ohne Key läuft der Scan übergangsweise
