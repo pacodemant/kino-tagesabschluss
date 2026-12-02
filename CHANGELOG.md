@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 517: Einstellungen – Flurbocash-API-Key und Anthropic-Key lassen
+  sich per Augen-Symbol lesbar anzeigen und wieder verdecken (Paco-
+  Wunsch). Standard bleibt verdeckt. 2 neue Widget-Tests.
+
 - Run 516c: stand.md – SB-Handy scannt direkt mit Anthropic-Key (Paco
   live bestätigt, 2.12.). Offen: iPhone, Worker löschen, Key-Wechsel.
   Kein App-Code geändert.

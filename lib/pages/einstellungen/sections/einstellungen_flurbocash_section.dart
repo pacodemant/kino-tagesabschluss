@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
+import 'package:kino_bar_app/widgets/key_eingabefeld.dart';
 
 class EinstellungenFlurbocashSection extends StatelessWidget {
   const EinstellungenFlurbocashSection({
@@ -111,19 +112,14 @@ class EinstellungenFlurbocashSection extends StatelessWidget {
                     onEditingComplete: () => locationIdFocusNode.unfocus(),
                   ),
                   const SizedBox(height: 12),
-                  TextField(
+                  // Run 513: verdeckt wie ein Passwort; seit Run 517 per
+                  // Augen-Symbol lesbar schaltbar.
+                  KeyEingabefeld(
                     controller: flurbocashApiKeyController,
                     focusNode: flurbocashApiKeyFocusNode,
-                    // Run 513: verdeckt wie ein Passwort, damit der Key
-                    // nicht beim Blick aufs Handy abgelesen werden kann.
-                    obscureText: true,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    decoration: const InputDecoration(
-                      labelText: 'API-Key',
-                      isDense: true,
-                    ),
-                    onChanged: (_) => onFlurbocashApiKeyGeaendert(),
+                    labelText: 'API-Key',
+                    isDense: true,
+                    onChanged: onFlurbocashApiKeyGeaendert,
                     onEditingComplete: () =>
                         flurbocashApiKeyFocusNode.unfocus(),
                   ),

@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.169 · Run 516
+Version: 0.9.170 · Run 517
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,11 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 516)
+## Laufender Entwicklungsstand (Run 517)
+
+- Run 517: lib/widgets/key_eingabefeld.dart (KeyEingabefeld): verdecktes
+  Feld mit Augen-Symbol, Zustand nur im Widget (beim Verlassen wieder
+  verdeckt). Genutzt für Flurbocash-API-Key und Anthropic-Key.
 
 - Run 516: BelegScanService geht mit Anthropic-Key (Pref
   'anthropic_api_key', Einstellungen → Belegscan) direkt an

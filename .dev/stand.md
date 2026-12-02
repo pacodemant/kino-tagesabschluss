@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 516c · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 517 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 517: Augen-Symbol an den Key-Feldern (Paco-Wunsch).
 - 2.12. Run 516c: SB-Handy scannt direkt mit Anthropic-Key (Paco
   bestätigt). Key-Übertragung per icloud.com + Gboard-Textbearbeitung.
 - 2.12. Run 516b: Schreibweise überall "Yannick" (Paco). Mail-Entwurf:

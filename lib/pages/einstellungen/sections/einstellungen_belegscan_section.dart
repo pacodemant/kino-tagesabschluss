@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
+import 'package:kino_bar_app/widgets/key_eingabefeld.dart';
 
 class EinstellungenBelegscanSection extends StatelessWidget {
   const EinstellungenBelegscanSection({
@@ -44,18 +45,13 @@ class EinstellungenBelegscanSection extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: TextField(
+            // Run 516: verdeckt wie der Flurbocash-Key; seit Run 517 per
+            // Augen-Symbol lesbar schaltbar.
+            child: KeyEingabefeld(
               controller: anthropicApiKeyController,
-              // Run 516: Der Key wird jetzt benutzt (Scan direkt an
-              // Anthropic), deshalb verdeckt wie der Flurbocash-Key.
-              obscureText: true,
-              autocorrect: false,
-              enableSuggestions: false,
-              decoration: const InputDecoration(
-                labelText: 'Anthropic API-Key',
-                helperText: 'Belegscan geht damit direkt an Anthropic',
-              ),
-              onChanged: (_) => onAnthropicApiKeyGeaendert(),
+              labelText: 'Anthropic API-Key',
+              helperText: 'Belegscan geht damit direkt an Anthropic',
+              onChanged: onAnthropicApiKeyGeaendert,
             ),
           ),
         ],
