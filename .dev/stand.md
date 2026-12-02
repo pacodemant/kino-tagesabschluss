@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 515c · gepflegt von Claude Code
+Stand: 2.12.2026 · Run 515d · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -31,10 +31,10 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    Antwort "go Key+PIN" oder "nach Go-Live".
 3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
    ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
-4. **Testumgebung nach "Repo privat"** (nicht eilig, vor Phase-3-
-   Ende): GitHub Pages gibt es für private Repos nur mit GitHub Pro
-   (ca. 4 $/Monat). Ohne Pro fällt deine Test-App weg. Entscheidung:
-   "Pro" (alles bleibt wie heute) oder Alternative besprechen.
+4. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
+   Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
+   kostet es nur Geld. Danach in den Repo-Einstellungen prüfen, dass
+   Pages weiterläuft (Claude prüft mit).
 5. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
    sagen, welche bleiben sollen. Nicht eilig.
 
@@ -120,6 +120,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 2.12. Run 515d: Entscheidung GitHub Pro (Test-App bleibt, Repo
+  bleibt bei Paco, kein Umzug zu Yannik: Eigentum gehört ins Angebot).
 - 2.12. Run 515c: Ablauf Variante (a) für Paco erklärt; Mail-Entwurf
   nennt das Release-Format; Frage Testumgebung nach Privatschaltung.
 - 1.12. Run 515b: TODO.md geprüft und aufgeräumt (83 -> 64 offene
@@ -211,9 +213,9 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 - [ ] SB: alte Abrechnungen bestätigt gesendet, Handy nach Checkliste
       neu eingerichtet, ein echter Testversand ins Livesystem
 - [ ] AT, CO: sobald die Handys da sind, gleiche Checkliste
-- [ ] Danach: Repo auf privat stellen. GitHub Pages bleibt als
-      Test-App nur mit GitHub Pro (Paco-Entscheidung, siehe oben),
-      sonst abschalten.
+- [ ] Danach: GitHub Pro aktiv? Dann Repo auf privat stellen. Die
+      Test-App (GitHub Pages) bleibt mit Pro unter derselben Adresse
+      (Paco-Entscheidung 2.12.: Pro statt Cloudflare/Repo-Umzug).
 
 ## Handy-Test-Termin (wird gesammelt)
 

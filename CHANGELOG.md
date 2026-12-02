@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 515d: stand.md – Paco-Entscheidung GitHub Pro (Test-App auf
+  GitHub Pages bleibt nach Privatschaltung); Repo bleibt bei Paco,
+  Eigentumsfrage gehört ins Angebot. Kein App-Code geändert.
+
 - Run 515c: stand.md – Mail-Entwurf an Yannik nennt das Release-Format
   (kassenabrechnung-web.zip, Adresse ohne Unterordner); neue Paco-
   Frage: Test-App nach Privatschaltung nur mit GitHub Pro. Kein
