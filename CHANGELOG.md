@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 517a: stand.md – Veröffentlichung von Run 517 scheiterte erneut
+  am Artefakt-Fehler (Fix 515 unvollständig); dieser Commit löst einen
+  frischen Lauf aus. Kein App-Code geändert.
+
 - Run 517: Einstellungen – Flurbocash-API-Key und Anthropic-Key lassen
   sich per Augen-Symbol lesbar anzeigen und wieder verdecken (Paco-
   Wunsch). Standard bleibt verdeckt. 2 neue Widget-Tests.
