@@ -15,11 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  # Run 519: Bauen und Veröffentlichen in zwei getrennten Jobs (wie GitHubs
+  # Pages-Vorlage). Vorher lief beides in einem Job; deploy-pages fragte
+  # < 1 s nach dem Hochladen nach dem Paket und fand es seit 25.11.2026
+  # sporadisch noch nicht ("No artifacts named github-pages"), obwohl
+  # es hochgeladen war. Der zweite Job startet erst nach Abschluss des
+  # ersten, dann ist das Paket sicher sichtbar.
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -46,6 +49,13 @@ jobs:
         with:
           path: build/web
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

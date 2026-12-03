@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.171 · Run 518b
+Version: 0.9.172 · Run 519
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 518a)
+## Laufender Entwicklungsstand (Run 519)
+
+- Run 519: deploy.yml in zwei Jobs: "build" (bauen + hochladen) und
+  "deploy" (needs: build, deploy-pages). Ursache vorher: deploy-pages
+  fragte < 1 s nach dem Upload die Paketliste ab und fand das
+  hochgeladene Paket seit 25.11.2026 sporadisch nicht ("Found 0
+  artifact(s)"; Paket war per API danach vorhanden).
 
 - Run 518a: Hilfe-Sprachmenü (kurzeinstieg_seite.dart) nur noch
   lateinische/kyrillische Sprachen (Roboto reicht): de, en, fr, tr, it,

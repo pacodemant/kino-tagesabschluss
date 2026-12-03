@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 518c · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 519 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 519 ("go Build"): deploy.yml in zwei Jobs (bauen, dann
+  veröffentlichen). Ursache des Artefakt-Fehlers geklärt: Paket war
+  hochgeladen, Paketliste < 1 s später noch nicht aktuell; erst seit
+  25.11. (9 Fehler, vorher seit 1.9. keiner). Bei jedem Session-Start
+  beobachten, ob der Fehler wiederkommt.
 - 3.12. Run 518c: Build von 518b scheiterte wieder am Artefakt-Fehler
   (2. Mal nach 517). Neuer Commit als Abhilfe. Dauerhafte Lösung
   (Bauen/Veröffentlichen in zwei Jobs) wartet weiter auf Pacos OK.

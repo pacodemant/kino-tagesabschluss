@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 519: GitHub-Build – Bauen und Veröffentlichen in zwei getrennten
+  Jobs (wie GitHubs Pages-Vorlage). Behebt "No artifacts named
+  github-pages": Das Paket war hochgeladen, die Paketliste aber
+  Sekundenbruchteile später noch nicht aktuell. Kein App-Code geändert.
+
 - Run 518c: stand.md – Veröffentlichung von 518b scheiterte am
   Artefakt-Fehler; dieser Commit löst einen frischen Lauf aus. Kein
   App-Code geändert.
