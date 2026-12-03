@@ -164,8 +164,8 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
       gespeichert). OFFEN: Rücksetzweg bei vergessener PIN, ohne dass
       TIDs/API-Keys verloren gehen (z. B. Generalschlüssel nur bei
       Paco).
-      ERLEDIGT Run 524: PIN je Gerät (AdminPin, lokal). Start-PIN 1929
-      bleibt im Code, wirkt aber nur auf einem Handy ohne eigene PIN und
+      ERLEDIGT Run 524: PIN je Gerät (AdminPin, lokal). Start-PIN (seit
+      524a 1234, damit 1929 als eigene PIN wählbar ist) steht im Code, wirkt aber nur auf einem Handy ohne eigene PIN und
       nur zum Festlegen einer eigenen PIN. "PIN vergessen?" im Dialog
       löscht PIN + alle Keys (Flurbocash aller Standorte, Belegscan);
       TIDs, URLs, Verlauf bleiben (Paco 26.11.: Keys dürfen verloren

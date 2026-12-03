@@ -28,7 +28,9 @@ enum AdminPinErgebnis {
 class AdminPin {
   const AdminPin._();
 
-  static const String startPin = '1929';
+  // Run 524a: 1234 statt 1929, damit Paco 1929 als eigene PIN festlegen
+  // kann.
+  static const String startPin = '1234';
   static const int laenge = 4;
   static const String prefKey = 'admin_pin_geraet';
 

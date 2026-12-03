@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 524 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 524a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -117,6 +117,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 524a: Start-PIN 1234, damit Paco 1929 als eigene PIN
+  festlegen kann.
 - 3.12. Run 524 ("go PIN"): Admin-PIN je Gerät (Start-PIN nur zum
   Festlegen, "PIN vergessen?" löscht PIN + Keys). Paket V2 damit
   komplett. Key-Feld heißt "Belegscan Anthropic API-Key" (Paco).
@@ -319,7 +321,7 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 - Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
   Beleg-Scan funktioniert wie bisher?
 - Run 524: Auf JEDEM Handy einmal Einstellungen -> Admin: Start-PIN
-  eingeben, eigene PIN festlegen (gut merken!). Danach öffnet nur
+  1234 eingeben, eigene PIN festlegen (gut merken!). Danach öffnet nur
   noch die eigene PIN. Nicht "PIN vergessen?" antippen, das löscht
   die Keys.
 - Run 523: Startmenü mit grünem Haken, App in den Hintergrund, am

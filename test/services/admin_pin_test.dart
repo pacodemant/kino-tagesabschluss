@@ -12,7 +12,7 @@ void main() {
       () async {
     expect(await AdminPin.pruefe(AdminPin.startPin),
         AdminPinErgebnis.eigenePinFestlegen);
-    expect(await AdminPin.pruefe('1234'), AdminPinErgebnis.falsch);
+    expect(await AdminPin.pruefe('5555'), AdminPinErgebnis.falsch);
   });
 
   test('Mit eigener PIN: nur diese öffnet, die Start-PIN nicht mehr',
@@ -25,6 +25,8 @@ void main() {
 
   test('Neue PIN: genau 4 Ziffern und nicht die Start-PIN', () {
     expect(AdminPin.istGueltigeNeuePin('4711'), isTrue);
+    // Run 524a: Pacos gewohnte PIN geht als eigene PIN.
+    expect(AdminPin.istGueltigeNeuePin('1929'), isTrue);
     expect(AdminPin.istGueltigeNeuePin(AdminPin.startPin), isFalse);
     expect(AdminPin.istGueltigeNeuePin('471'), isFalse);
     expect(AdminPin.istGueltigeNeuePin('47a1'), isFalse);

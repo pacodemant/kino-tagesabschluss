@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524a: Start-PIN ist jetzt 1234 (statt 1929), damit 1929 als
+  eigene Geräte-PIN festgelegt werden kann (Paco).
+
 - Run 524: Admin-PIN je Gerät statt fester PIN. Ohne eigene PIN fragt
   der Admin-Dialog die Start-PIN ab und lässt dann eine eigene PIN
   festlegen (zweimal eingeben). Danach gilt nur noch die eigene PIN.
