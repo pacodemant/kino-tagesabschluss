@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 518c: stand.md – Veröffentlichung von 518b scheiterte am
+  Artefakt-Fehler; dieser Commit löst einen frischen Lauf aus. Kein
+  App-Code geändert.
+
 - Run 518b: Hilfe-Sprachmenü: Hinweis "maschinell übersetzt" nicht mehr
   im "Bald verfügbar"-Dialog, sondern vorgemerkt für die übersetzte
   Hilfe (TODO). Neuer Test: Menü scrollt auf kleinem Bildschirm bis zur

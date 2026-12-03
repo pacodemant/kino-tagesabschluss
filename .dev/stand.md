@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 518b · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 518c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 518c: Build von 518b scheiterte wieder am Artefakt-Fehler
+  (2. Mal nach 517). Neuer Commit als Abhilfe. Dauerhafte Lösung
+  (Bauen/Veröffentlichen in zwei Jobs) wartet weiter auf Pacos OK.
 - 3.12. Run 518b: Hinweis "maschinell übersetzt" aus dem "Bald
   verfügbar"-Dialog genommen, gehört erst in die übersetzte Hilfe
   (klein, grau, kursiv; in TODO "Hilfe-Übersetzung" notiert). Test:
