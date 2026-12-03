@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 517b: stand.md – Ablauf und Zeitpunkte für den Umzug auf
+  Yannicks Server in Phase 3 (kein Live-Testversand vor dem 4.1.,
+  Reihenfolge GitHub Pro / Leseschlüssel / Repo privat). Kein
+  App-Code geändert.
+
 - Run 517a: stand.md – Veröffentlichung von Run 517 scheiterte erneut
   am Artefakt-Fehler (Fix 515 unvollständig); dieser Commit löst einen
   frischen Lauf aus. Kein App-Code geändert.

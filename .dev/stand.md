@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 2.12.2026 · Run 517a · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 517b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 517b: Ablauf Umzug auf Yannicks Server mit Zeitpunkten in
+  Phase 3 (nächtliches Holen, Umstellen nur tagsüber, kein Live-
+  Testversand vor 4.1., Reihenfolge Pro/Schlüssel/privat). Lage
+  3.12.: keine neue Yannick-Mail, Mail an ihn noch nicht raus.
 - 2.12. Run 517a: Build von 517 scheiterte wieder ("No artifacts named
   github-pages", obwohl hochgeladen; Neustart scheitert dann an "2
   Artefakte"). Fix 515 also unvollständig. Abhilfe: neuer Commit statt
@@ -222,19 +226,40 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ## Phase 3 – nach Yannicks Antwort
 
+Reihenfolge und Zeitpunkte (mit Paco besprochen 3.12.):
+
 - [ ] Live-Zugangsdaten da: Live-URL, API-Keys SB/AT/CO,
       Live-location_id SB + AT (CO = 5 bekannt)
 - [ ] Yannick hat Server eingerichtet (kassenabrechnung.c137-prime.de)
       und die Adresse für Uploads freigegeben (CORS, Sandbox + Live)
 - [ ] Claude: Release-Build für die neue Adresse (neuer base-href),
       QR-Code im Footer auf neue Adresse, erstes GitHub-Release
-- [ ] Leseschlüssel für Yannick anlegen (Claude sagt Paco, wo klicken)
-- [ ] SB: alte Abrechnungen bestätigt gesendet, Handy nach Checkliste
-      neu eingerichtet, ein echter Testversand ins Livesystem
+      (braucht Pacos "go", geht nach außen)
+- [ ] Yannicks Server holt das Release (laut Vorschlag nachts): App
+      ist frühestens am nächsten Morgen erreichbar. Gilt für jedes
+      Update, jeder Fehler im Release kostet also einen Tag.
+      Zielmarke: erstes Release läuft bis ca. 28.12. (Puffer
+      Weihnachten).
+- [ ] Browser-Test ohne Handy: neue Adresse öffnen, Versand an die
+      Sandbox -> prüft CORS. Erst danach Handys anfassen.
+- [ ] SB: Handy nach Checkliste umstellen, tagsüber vor Schichtbeginn,
+      nie mitten in einer Abrechnung (neue Adresse = leerer Speicher;
+      Entwurf, Verlauf, Keys, TIDs, Getränke, Wechselgeld bleiben in
+      der alten App). Vorher alte Abrechnungen bestätigt gesendet.
+- [ ] KEIN Testversand ins Livesystem vor dem 4.1. ohne Absprache mit
+      Yannick: jeder Versand legt eine echte Abrechnung an, Nr. 1
+      eines Tages ist nicht löschbar (zumindest Sandbox). Der Test ist
+      die erste echte Abrechnung am 4.1., parallel auf Papier, danach
+      mit Yannick in Flurbocash prüfen.
 - [ ] AT, CO: sobald die Handys da sind, gleiche Checkliste
-- [ ] Danach: GitHub Pro aktiv? Dann Repo auf privat stellen. Die
-      Test-App (GitHub Pages) bleibt mit Pro unter derselben Adresse
-      (Paco-Entscheidung 2.12.: Pro statt Cloudflare/Repo-Umzug).
+- [ ] Zum Schluss, genau in dieser Reihenfolge: GitHub Pro aktiv ->
+      Leseschlüssel für Yannick (Claude sagt Paco, wo klicken) ->
+      Yannicks Server hat damit erfolgreich ein Release geholt -> erst
+      dann Repo auf privat. Andersherum ist die Test-App (GitHub Pages)
+      weg oder sein Server findet nichts mehr.
+
+Unkritisch: Updates im Betrieb. Handy prüft höchstens 1x/Tag (Start
+oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Handy-Test-Termin (wird gesammelt)
 
