@@ -26,8 +26,9 @@ class EinstellungenBelegscanSection extends StatelessWidget {
           // Augen-Symbol lesbar schaltbar.
           child: KeyEingabefeld(
             controller: anthropicApiKeyController,
-            labelText: 'Anthropic API-Key',
-            helperText: 'Für den KI-Belegscan (ein Key für alle Standorte)',
+            // Run 524: "Belegscan" davor (Paco).
+            labelText: 'Belegscan Anthropic API-Key',
+            helperText: 'Ein Key für alle Standorte',
             onChanged: onAnthropicApiKeyGeaendert,
           ),
         ),

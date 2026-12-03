@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 523 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 524 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -37,8 +37,6 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich als Nächstes mache
 
-- Run 524: Admin-PIN je Gerät ("go PIN", 3.12.), dazu Label
-  "Belegscan Anthropic API-Key".
 - Bei jedem Session-Start: Yannick-Mail und Build prüfen.
 
 ## ▶ Wir warten auf
@@ -79,7 +77,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 - **V2 Belegscan-Key + Admin-PIN aufs Handy:** Teil 1 erledigt
   (Run 516 direkt an Anthropic, Run 520 Worker-Weg und Feld
   "Service-URL" entfernt, Worker von Paco gelöscht 3.12.). Teil 2
-  Admin-PIN je Gerät: "go PIN" 3.12., Run 524.
+  Admin-PIN je Gerät: ERLEDIGT Run 524.
 - **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
   NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
   (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
@@ -119,6 +117,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 524 ("go PIN"): Admin-PIN je Gerät (Start-PIN nur zum
+  Festlegen, "PIN vergessen?" löscht PIN + Keys). Paket V2 damit
+  komplett. Key-Feld heißt "Belegscan Anthropic API-Key" (Paco).
 - 3.12. Run 523 ("go V1"): Paket V1 Sendestatus-Lücken erledigt (Haken
   nach Rückkehr aus Hintergrund, "Erneut senden" im Verlauf, testdaten-
   Kommentar bei Dev-Modus aus). Paco hat den Worker bei Cloudflare
@@ -317,6 +318,10 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   erreichbar, Dialog ohne Übersetzungs-Hinweis?
 - Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
   Beleg-Scan funktioniert wie bisher?
+- Run 524: Auf JEDEM Handy einmal Einstellungen -> Admin: Start-PIN
+  eingeben, eigene PIN festlegen (gut merken!). Danach öffnet nur
+  noch die eigene PIN. Nicht "PIN vergessen?" antippen, das löscht
+  die Keys.
 - Run 523: Startmenü mit grünem Haken, App in den Hintergrund, am
   nächsten Morgen (nach 5 Uhr) zurückholen: Haken weg?
 - Run 522: Einstellungen -> Admin: drei Gruppen (Einrichtung,

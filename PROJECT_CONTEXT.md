@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.176 · Run 523
+Version: 0.9.177 · Run 524
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 523)
+## Laufender Entwicklungsstand (Run 524)
+
+- Run 524: lib/services/admin_pin.dart (AdminPin: Pref
+  admin_pin_geraet, pruefe() -> richtig/eigenePinFestlegen/falsch,
+  zuruecksetzen() löscht PIN, anthropic_api_key, api_upload_key und
+  flurbocash_api_key_<kino>). EinstellungenSeite._zeigePinDialog nutzt
+  ihn; _PinDialog mit Titel/Hinweis/"PIN vergessen?".
 
 - Run 523 (V1): StartmenueSeite mit AppLifecycleListener (onResume ->
   _ladeDaten, nur wenn Route oben liegt). LokalerSpeicher.

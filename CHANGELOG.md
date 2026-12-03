@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524: Admin-PIN je Gerät statt fester PIN. Ohne eigene PIN fragt
+  der Admin-Dialog die Start-PIN ab und lässt dann eine eigene PIN
+  festlegen (zweimal eingeben). Danach gilt nur noch die eigene PIN.
+  "PIN vergessen?" löscht PIN und alle Keys auf dem Handy, Verlauf und
+  übrige Einstellungen bleiben. Key-Feld heißt jetzt "Belegscan
+  Anthropic API-Key". 4 neue Tests.
+
 - Run 523 (Paket V1): Sendestatus-Lücken geschlossen. a) Startmenü
   prüft den grünen Haken beim Zurückholen der App aus dem Hintergrund
   neu (Haken vom Vortag blieb stehen). b) "Erneut senden" im Verlauf

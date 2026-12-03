@@ -9,6 +9,7 @@ import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/models/kassenzeile.dart';
 import 'package:kino_bar_app/models/kino.dart';
 import 'package:kino_bar_app/services/abrechnung_speicher.dart';
+import 'package:kino_bar_app/services/admin_pin.dart';
 import 'package:kino_bar_app/services/admin_session.dart';
 import 'package:kino_bar_app/services/dev_modus.dart';
 import 'package:kino_bar_app/services/getraenke_config_service.dart';
@@ -415,19 +416,92 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
     }
   }
 
+  /// Run 524: PIN je Gerät statt fester PIN (siehe AdminPin). Ohne eigene
+  /// PIN führt die Start-PIN zum Festlegen einer eigenen PIN.
   Future<void> _zeigePinDialog() async {
+    final bool hatEigenePin = await AdminPin.laden() != null;
+    if (!mounted) return;
     final String? eingegebenerPin = await showDialog<String>(
       context: context,
-      builder: (BuildContext dialogContext) => const _PinDialog(),
+      builder: (BuildContext dialogContext) => _PinDialog(
+        hinweis: hatEigenePin ? null : 'Start-PIN eingeben',
+        mitPinVergessen: hatEigenePin,
+      ),
     );
     if (!mounted) return;
     if (eingegebenerPin == null) return;
-    if (eingegebenerPin == '1929') {
-      AdminSession.entsperrt = true;
-      setState(() => _devAufgeklappt = true);
-    } else {
-      zeigeHinweisSnackBar(context, 'Falscher PIN');
+    if (eingegebenerPin == _PinDialog.pinVergessen) {
+      await _pinVergessen();
+      return;
     }
+    switch (await AdminPin.pruefe(eingegebenerPin)) {
+      case AdminPinErgebnis.richtig:
+        _entsperreAdmin();
+      case AdminPinErgebnis.eigenePinFestlegen:
+        await _eigenePinFestlegen();
+      case AdminPinErgebnis.falsch:
+        if (mounted) zeigeHinweisSnackBar(context, 'Falscher PIN');
+    }
+  }
+
+  void _entsperreAdmin() {
+    if (!mounted) return;
+    AdminSession.entsperrt = true;
+    setState(() => _devAufgeklappt = true);
+  }
+
+  Future<void> _eigenePinFestlegen() async {
+    final String? neu = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) => const _PinDialog(
+        titel: 'Eigene PIN festlegen',
+        hinweis: 'Neue PIN für dieses Handy (4 Ziffern, nicht die '
+            'Start-PIN). Gut merken: Vergessen löscht alle Keys.',
+      ),
+    );
+    if (!mounted || neu == null) return;
+    if (!AdminPin.istGueltigeNeuePin(neu)) {
+      zeigeHinweisSnackBar(
+        context,
+        'Bitte 4 Ziffern wählen, nicht die Start-PIN',
+      );
+      return;
+    }
+    final String? wiederholt = await showDialog<String>(
+      context: context,
+      builder: (BuildContext dialogContext) => const _PinDialog(
+        titel: 'PIN wiederholen',
+      ),
+    );
+    if (!mounted || wiederholt == null) return;
+    if (wiederholt != neu) {
+      zeigeHinweisSnackBar(context, 'PINs stimmen nicht überein');
+      return;
+    }
+    await AdminPin.speichern(neu);
+    if (!mounted) return;
+    zeigeHinweisSnackBar(context, 'PIN für dieses Handy gespeichert');
+    _entsperreAdmin();
+  }
+
+  Future<void> _pinVergessen() async {
+    final bool? bestaetigt = await zeigeBestaetigungsDialog(
+      context,
+      titel: 'PIN zurücksetzen?',
+      inhalt: 'Dabei werden auf diesem Handy alle Keys gelöscht '
+          '(Flurbocash aller Standorte und Belegscan). Verlauf, TIDs und '
+          'andere Einstellungen bleiben. Danach mit der Start-PIN eine '
+          'neue PIN festlegen und die Keys neu eintragen.',
+      bestaetigenText: 'Zurücksetzen',
+    );
+    if (bestaetigt != true) return;
+    await AdminPin.zuruecksetzen();
+    if (!mounted) return;
+    setState(() {
+      _anthropicApiKeyCtrl.clear();
+      _flurbocashApiKeyCtrl.clear();
+    });
+    zeigeHinweisSnackBar(context, 'PIN und Keys gelöscht');
   }
 
   void _onWgChanged(String text) {
@@ -1257,7 +1331,18 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
 // TextField hinterher und führte zu "TextEditingController was used
 // after being disposed" mit Folgeabsturz ('_dependents.isEmpty').
 class _PinDialog extends StatefulWidget {
-  const _PinDialog();
+  const _PinDialog({
+    this.titel = 'Admin',
+    this.hinweis,
+    this.mitPinVergessen = false,
+  });
+
+  /// Rückgabewert, wenn "PIN vergessen?" angetippt wurde (Run 524).
+  static const String pinVergessen = '__pin_vergessen__';
+
+  final String titel;
+  final String? hinweis;
+  final bool mitPinVergessen;
 
   @override
   State<_PinDialog> createState() => _PinDialogState();
@@ -1274,21 +1359,46 @@ class _PinDialogState extends State<_PinDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final TextField feld = TextField(
+      controller: _pinCtrl,
+      obscureText: true,
+      keyboardType: TextInputType.number,
+      maxLength: AdminPin.laenge,
+      autofocus: true,
+      decoration: const InputDecoration(hintText: 'PIN', counterText: ''),
+      onChanged: (String value) {
+        if (value.length == AdminPin.laenge) {
+          Navigator.of(context).pop(value);
+        }
+      },
+      onSubmitted: (String value) => Navigator.of(context).pop(value),
+    );
     return AlertDialog(
-      title: const Text('Admin'),
-      content: TextField(
-        controller: _pinCtrl,
-        obscureText: true,
-        keyboardType: TextInputType.number,
-        maxLength: 4,
-        autofocus: true,
-        decoration: const InputDecoration(hintText: 'PIN', counterText: ''),
-        onChanged: (String value) {
-          if (value.length == 4) {
-            Navigator.of(context).pop(value);
-          }
-        },
-        onSubmitted: (String value) => Navigator.of(context).pop(value),
+      title: Text(widget.titel),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          if (widget.hinweis != null)
+            Text(
+              widget.hinweis!,
+              style: const TextStyle(fontSize: 13, color: Colors.grey),
+            ),
+          feld,
+          // Klein unter dem Feld statt als dritter Knopf (der hätte die
+          // Knöpfe auf schmalen Handys untereinander gestapelt).
+          if (widget.mitPinVergessen)
+            TextButton(
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.zero,
+                visualDensity: VisualDensity.compact,
+                textStyle: const TextStyle(fontSize: 13),
+              ),
+              onPressed: () =>
+                  Navigator.of(context).pop(_PinDialog.pinVergessen),
+              child: const Text('PIN vergessen?'),
+            ),
+        ],
       ),
       actions: <Widget>[
         TextButton(

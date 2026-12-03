@@ -152,6 +152,25 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 
 ## 🟠 Audit Run 494: versteckte Problemstellen (2026-10-25)
 
+### A — Sensible Daten im öffentlichen Repo
+
+- [x] **A3 MITTEL: Admin-PIN im Code** `1929` fest in
+      einstellungen_seite.dart:436 und in CHANGELOG.md,
+      PROJECT_CONTEXT.md, TODO_ERLEDIGT.md — öffentlich und in der
+      ausgelieferten Web-App lesbar. Eine PIN ohne Server ist nur
+      Schutz gegen versehentliches Bedienen, nie echte Sicherheit.
+      Paco-Idee (2026-10-25): Start-PIN im Code, beim ersten Öffnen
+      Pflicht, eine eigene Geräte-PIN zu vergeben (nur lokal
+      gespeichert). OFFEN: Rücksetzweg bei vergessener PIN, ohne dass
+      TIDs/API-Keys verloren gehen (z. B. Generalschlüssel nur bei
+      Paco).
+      ERLEDIGT Run 524: PIN je Gerät (AdminPin, lokal). Start-PIN 1929
+      bleibt im Code, wirkt aber nur auf einem Handy ohne eigene PIN und
+      nur zum Festlegen einer eigenen PIN. "PIN vergessen?" im Dialog
+      löscht PIN + alle Keys (Flurbocash aller Standorte, Belegscan);
+      TIDs, URLs, Verlauf bleiben (Paco 26.11.: Keys dürfen verloren
+      gehen, kein Generalschlüssel).
+
 - [x] **G1 HOCH: Der eigentliche Sendeablauf ist ungetestet**
       `ApiUploadService.upload()` (Erstversand, Korrektur per
       settlement_number, Fallback "Abrechnung existiert nicht mehr",

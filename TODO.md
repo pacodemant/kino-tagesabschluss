@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 523 · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 524 · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -143,17 +143,6 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       Stand Run 520: Code-Teil erledigt (Worker-Weg und Feld entfernt,
       beide Handys haben den Key). Offen nur noch: Paco löscht den
       Worker bei Cloudflare, dann diesen Punkt nach TODO_ERLEDIGT.md.
-
-- [ ] **A3 MITTEL: Admin-PIN im Code** `1929` fest in
-      einstellungen_seite.dart:436 und in CHANGELOG.md,
-      PROJECT_CONTEXT.md, TODO_ERLEDIGT.md — öffentlich und in der
-      ausgelieferten Web-App lesbar. Eine PIN ohne Server ist nur
-      Schutz gegen versehentliches Bedienen, nie echte Sicherheit.
-      Paco-Idee (2026-10-25): Start-PIN im Code, beim ersten Öffnen
-      Pflicht, eine eigene Geräte-PIN zu vergeben (nur lokal
-      gespeichert). OFFEN: Rücksetzweg bei vergessener PIN, ohne dass
-      TIDs/API-Keys verloren gehen (z. B. Generalschlüssel nur bei
-      Paco).
 
 ### B — Fehler, die abgefangen und verschluckt werden
 
