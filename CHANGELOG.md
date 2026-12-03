@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 517c: stand.md – Mail-Entwurf an Yannick geprüft und
+  überarbeitet (Repo-Adresse, CORS Test-App, WLAN-Adressen, Live-Test
+  nur nach Absprache, Prüftermin). Kein App-Code geändert.
+
 - Run 517b: stand.md – Ablauf und Zeitpunkte für den Umzug auf
   Yannicks Server in Phase 3 (kein Live-Testversand vor dem 4.1.,
   Reihenfolge GitHub Pro / Leseschlüssel / Repo privat). Kein

@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 517b · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 517c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,12 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 517c: Mail-Entwurf an Yannick geprüft und überarbeitet
+  (Repo-Adresse fehlte, Holen/Ausliefern getrennt, CORS Test-App,
+  WLAN-Adressen, Live-Test nur nach Absprache, Prüftermin 5.1.).
+  Fund: App lädt CanvasKit + Schrift Caveat von Google (gstatic);
+  Vorschlag lokal einbauen, wartet auf Paco. Offen intern: Release
+  lokal (Flutter 3.50.1) oder per GitHub-Build (3.44.0) bauen.
 - 3.12. Run 517b: Ablauf Umzug auf Yannicks Server mit Zeitpunkten in
   Phase 3 (nächtliches Holen, Umstellen nur tagsüber, kein Live-
   Testversand vor 4.1., Reihenfolge Pro/Schlüssel/privat). Lage
@@ -286,6 +292,11 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Mail an Yannick (Entwurf, von Paco zu senden)
 
+Geprüft 3.12. (Run 517c): Repo-Adresse ergänzt, Holen/Ausliefern
+getrennt, CORS für Test-App, Verbindungen im internen WLAN,
+Widerspruch "Testversand" zu Phase 3 behoben, Termin für die
+gemeinsame Prüfung am 4./5.1.
+
 Betreff: Kassenabrechnung – was für den Start noch fehlt
 
 Hallo Yannick,
@@ -293,21 +304,28 @@ Hallo Yannick,
 die App ist für den Start in SB, AT und CO so weit fertig. Damit wir
 live gehen können, brauche ich noch vier Dinge von dir:
 
-1. Hosting: Ich nehme deinen Vorschlag (a). Ich stelle jede neue
-   Version als Release in mein GitHub-Repo, dein Server holt sie sich.
-   Adresse: kassenabrechnung.c137-prime.de. Das Repo stelle ich nach
-   dem Umzug auf privat, du bekommst dafür von mir einen Schlüssel,
-   der nur dieses Repo lesen darf.
-   Jedes Release enthält eine Datei kassenabrechnung-web.zip, darin
-   der fertige Webordner (index.html usw.), gebaut für die Adresse
-   ohne Unterordner. Den Inhalt einfach ausliefern. Passt das so?
+1. Hosting: Ich nehme deinen Vorschlag (a). Jede neue Version stelle
+   ich als Release in mein GitHub-Repo:
+   https://github.com/pacodemant/kino-tagesabschluss/releases
+   Dein Server holt sie sich dort und liefert sie unter
+   https://kassenabrechnung.c137-prime.de aus. Das ist die Adresse,
+   die die Handys öffnen.
+   Das Repo stelle ich nach dem Umzug auf privat. Für den Abruf
+   bekommst du von mir einen Schlüssel, der nur dieses Repo lesen
+   darf.
+   Jedes Release enthält eine Datei kassenabrechnung-web.zip. Darin
+   liegt der fertige Webordner (index.html direkt auf oberster
+   Ebene), gebaut für die Adresse ohne Unterordner. Den Inhalt
+   einfach ausliefern. Passt das so?
    Zwei Fragen dazu: Kann dein Server ein dringendes Update auch
    sofort holen, nicht erst nachts? Und kannst du die neue Adresse in
    Flurbocash für Uploads freigeben (CORS), in der Sandbox und im
-   Livesystem? Sonst blockiert der Browser jeden Versand.
+   Livesystem? Sonst blockiert der Browser jeden Versand. Die
+   bisherige Freigabe für https://pacodemant.github.io bitte in der
+   Sandbox stehen lassen, darüber laufen weiter meine Tests.
    Kleine Bitte zum Server: index.html, flutter_bootstrap.js und
-   main.dart.js mit "Cache-Control: no-cache" ausliefern, sonst kommen
-   Updates auf den Handys verzögert an.
+   main.dart.js mit "Cache-Control: no-cache" ausliefern, sonst
+   kommen Updates auf den Handys verzögert an.
 
 2. Live-Zugangsdaten: die Live-URL von Flurbocash (über Port 443?
    Port 666 ist im Gäste-WLAN gesperrt) und die Live-API-Keys für SB,
@@ -316,14 +334,25 @@ live gehen können, brauche ich noch vier Dinge von dir:
    und CO (5). Ich bin mir nicht sicher, ob du mir die übrigen schon
    genannt hast, deshalb frage ich lieber noch mal: Welche
    Live-location_ids haben SB, AT und BT?
+   Und zum internen WLAN: Die Handys müssen dort diese Adressen
+   erreichen: kassenabrechnung.c137-prime.de, Flurbocash,
+   api.anthropic.com (Belegscan) sowie www.gstatic.com und
+   fonts.gstatic.com (Google, lädt Teile der App und eine Schrift).
+   Ist das in SB, AT und CO offen?
 
 3. Smartphones für AT und CO: Welches Modell, und wann sind sie da?
    Bekommt die SB auch ein neues?
 
 4. Termin: Wir haben Montag, den 4.1.2027 vereinbart. Damit ich die
-   Handys vorher in Ruhe einrichten und einen echten Testversand
-   machen kann, bräuchte ich 1 und 2 bis etwa 18.12. Klappt das?
-   AT und CO folgen, sobald die Handys da sind.
+   Handys vorher in Ruhe einrichten und von der neuen Adresse aus
+   einen Testversand in die Sandbox machen kann, bräuchte ich 1 und 2
+   bis etwa 18.12. Klappt das? AT und CO folgen, sobald die Handys da
+   sind.
+   Die erste echte Abrechnung im Livesystem ist dann die vom 4.1.
+   (parallel noch auf Papier). Hast du am 5.1. kurz Zeit, mit mir in
+   Flurbocash nachzusehen, ob sie vollständig angekommen ist?
+   Falls du vorher lieber einen Testversand ins Livesystem willst:
+   Kannst du so eine Test-Abrechnung danach wieder löschen?
 
 Viele Grüße
 Paco
