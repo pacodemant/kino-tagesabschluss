@@ -46,89 +46,86 @@ class EinstellungenFlurbocashSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppFarben.gruppierungBandA,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
+    // Run 522: ohne eigene Hintergrundfarbe und Trennlinie oben (die
+    // Gruppen-Überschrift "Flurbocash" trennt jetzt).
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        SwitchListTile(
+          title: const Text('Flurbocash-Anbindung'),
+          value: apiUploadAktiv,
+          onChanged: onApiUploadGeaendert,
+          activeThumbColor: AppFarben.appBarRot,
+        ),
+        if (apiUploadAktiv) ...<Widget>[
           const Divider(height: 1),
           SwitchListTile(
-            title: const Text('Flurbocash-Anbindung'),
-            value: apiUploadAktiv,
-            onChanged: onApiUploadGeaendert,
+            title: Text('Livesystem ($kinoKuerzel)'),
+            subtitle: Text(
+              flurbocashLive
+                  ? 'Abrechnungen gehen an das echte Flurbocash'
+                  : 'Aus = Sandbox (Testsystem)',
+            ),
+            value: flurbocashLive,
+            onChanged: onFlurbocashLiveGeaendert,
             activeThumbColor: AppFarben.appBarRot,
           ),
-          if (apiUploadAktiv) ...<Widget>[
-            const Divider(height: 1),
-            SwitchListTile(
-              title: Text('Livesystem ($kinoKuerzel)'),
-              subtitle: Text(
-                flurbocashLive
-                    ? 'Abrechnungen gehen an das echte Flurbocash'
-                    : 'Aus = Sandbox (Testsystem)',
-              ),
-              value: flurbocashLive,
-              onChanged: onFlurbocashLiveGeaendert,
-              activeThumbColor: AppFarben.appBarRot,
-            ),
-            const Divider(height: 1),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  TextField(
-                    controller: apiUploadUrlController,
-                    decoration: InputDecoration(
-                      labelText: flurbocashLive
-                          ? 'Upload-URL (Live)'
-                          : 'Upload-URL (Sandbox)',
-                      hintText: 'https://...',
-                      isDense: true,
-                    ),
-                    onChanged: (_) => onApiUploadUrlGeaendert(),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: locationIdController,
-                    focusNode: locationIdFocusNode,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: <TextInputFormatter>[
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
-                    decoration: InputDecoration(
-                      labelText: flurbocashLive
-                          ? 'location_id (Live)'
-                          : 'location_id (Sandbox)',
-                      hintText: locationIdStandard != null
-                          ? 'leer = Standard $locationIdStandard'
-                          : 'kein Standard hinterlegt – bitte eintragen',
-                      helperText: locationIdStandard != null
-                          ? 'Standard: $locationIdStandard'
-                          : null,
-                      isDense: true,
-                    ),
-                    onChanged: (_) => onLocationIdGeaendert(),
-                    onEditingComplete: () => locationIdFocusNode.unfocus(),
-                  ),
-                  const SizedBox(height: 12),
-                  // Run 513: verdeckt wie ein Passwort; seit Run 517 per
-                  // Augen-Symbol lesbar schaltbar.
-                  KeyEingabefeld(
-                    controller: flurbocashApiKeyController,
-                    focusNode: flurbocashApiKeyFocusNode,
-                    labelText: 'API-Key',
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                TextField(
+                  controller: apiUploadUrlController,
+                  decoration: InputDecoration(
+                    labelText: flurbocashLive
+                        ? 'Upload-URL (Live)'
+                        : 'Upload-URL (Sandbox)',
+                    hintText: 'https://...',
                     isDense: true,
-                    onChanged: onFlurbocashApiKeyGeaendert,
-                    onEditingComplete: () =>
-                        flurbocashApiKeyFocusNode.unfocus(),
                   ),
-                ],
-              ),
+                  onChanged: (_) => onApiUploadUrlGeaendert(),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: locationIdController,
+                  focusNode: locationIdFocusNode,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: <TextInputFormatter>[
+                    FilteringTextInputFormatter.digitsOnly,
+                  ],
+                  decoration: InputDecoration(
+                    labelText: flurbocashLive
+                        ? 'location_id (Live)'
+                        : 'location_id (Sandbox)',
+                    hintText: locationIdStandard != null
+                        ? 'leer = Standard $locationIdStandard'
+                        : 'kein Standard hinterlegt – bitte eintragen',
+                    helperText: locationIdStandard != null
+                        ? 'Standard: $locationIdStandard'
+                        : null,
+                    isDense: true,
+                  ),
+                  onChanged: (_) => onLocationIdGeaendert(),
+                  onEditingComplete: () => locationIdFocusNode.unfocus(),
+                ),
+                const SizedBox(height: 12),
+                // Run 513: verdeckt wie ein Passwort; seit Run 517 per
+                // Augen-Symbol lesbar schaltbar.
+                KeyEingabefeld(
+                  controller: flurbocashApiKeyController,
+                  focusNode: flurbocashApiKeyFocusNode,
+                  labelText: 'API-Key',
+                  isDense: true,
+                  onChanged: onFlurbocashApiKeyGeaendert,
+                  onEditingComplete: () => flurbocashApiKeyFocusNode.unfocus(),
+                ),
+              ],
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 }

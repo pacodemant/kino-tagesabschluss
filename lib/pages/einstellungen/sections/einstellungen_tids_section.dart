@@ -164,17 +164,15 @@ class _EinstellungenTidsSectionState extends State<EinstellungenTidsSection> {
   Widget build(BuildContext context) {
     final int anzahl = _anzahlEingetragen;
     // Material statt Container: ListTile braucht für den Tipp-Effekt einen
-    // Material-Vorfahren direkt über sich.
+    // Material-Vorfahren direkt über sich. Run 522: durchsichtig, die
+    // Farbe kommt einheitlich vom Admin-Bereich.
     return Material(
-      color: AppFarben.gruppierungBandB,
+      type: MaterialType.transparency,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           ListTile(
-            title: const Text(
-              'TIDs',
-              style: TextStyle(fontWeight: FontWeight.w600),
-            ),
+            title: const Text('TIDs'),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[

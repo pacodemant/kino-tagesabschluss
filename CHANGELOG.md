@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 522: Einstellungen – Admin-Bereich in drei Gruppen mit gleicher
+  Überschrift (Einrichtung, Flurbocash, Test & Diagnose) statt
+  wechselnder Farbbänder. "Admin-Status halten" zu den Test-Werkzeugen,
+  roter Knopf "Heutige Abrechnung zurücksetzen" mit Abstand ganz unten.
+  Alle Felder und Schalter unverändert.
+
 - Run 521: Belegscan – bei erreichtem Anthropic-Monatslimit kommt
   "Monatslimit für den Belegscan erreicht – bitte der Leitung Bescheid
   geben" statt "HTTP 400" mit englischem Text. 3 neue Tests.

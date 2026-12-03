@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.174 · Run 521
+Version: 0.9.175 · Run 522
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,14 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 521)
+## Laufender Entwicklungsstand (Run 522)
+
+- Run 522: Admin-Bereich der Einstellungen gegliedert: neue Widget
+  EinstellungenGruppenTitel (ui/einstellungen_gruppen_titel.dart);
+  Sections ohne eigene Farbbänder (Card einheitlich weiß);
+  "Admin-Status halten" von StandortAdmin- in DevModus-Section verschoben.
+  Reihenfolge: Standort, Wechselgeld, TIDs, Anthropic-Key | Flurbocash |
+  Sende-Protokoll, Admin-Status halten, Dev-Modus, Testwerte, Reset.
 
 - Run 521: BelegScanService erkennt das Anthropic-Monatslimit (eigenes
   Limit: HTTP 400 "reached your specified ..."; Stufen-Obergrenze:

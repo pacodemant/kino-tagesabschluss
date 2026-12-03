@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 521 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 522 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -122,6 +122,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 522: Einstellungen übersichtlicher (Paco-Nebenprompt):
+  Admin-Bereich in Gruppen Einrichtung / Flurbocash / Test & Diagnose,
+  Reset-Knopf mit Abstand ganz unten. Nur Layout, keine Funktion.
 - 3.12. Run 521: Belegscan meldet erreichtes Monatslimit verständlich.
   Anthropic kennt nur Monatslimits, kein Tageslimit (Doku 3.12.);
   Einrichtung des Kino-Kontos überlässt Paco Yannick.
@@ -311,6 +314,9 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   erreichbar, Dialog ohne Übersetzungs-Hinweis?
 - Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
   Beleg-Scan funktioniert wie bisher?
+- Run 522: Einstellungen -> Admin: drei Gruppen (Einrichtung,
+  Flurbocash, Test & Diagnose) gut lesbar? Werte (Wechselgeld, TIDs,
+  Keys, Schalter) noch alle wie vorher?
 - Startmenü: Zeigt das SB-Handy "Handy nicht fertig eingerichtet"?
   Antippen, Liste notieren (sagt, was dort noch fehlt). (Run 511)
 - Android: Schritt 3 senden mit schlechtem Netz – kommt nach spätestens

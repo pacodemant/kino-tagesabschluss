@@ -70,8 +70,6 @@ class EinstellungenGruppenOrchestrierung {
       standortAdmin: EinstellungenStandortAdminSection(
         standortModusKinoId: standortModusKinoId,
         onStandortModusGeaendert: onStandortModusGeaendert,
-        adminStatusHaltenAktiv: adminStatusHaltenAktiv,
-        onAdminStatusHaltenGeaendert: onAdminStatusHaltenGeaendert,
       ),
       wechselgeld: EinstellungenWechselgeldSection(
         wgController: wgController,
@@ -98,6 +96,8 @@ class EinstellungenGruppenOrchestrierung {
         onFlurbocashApiKeyGeaendert: onFlurbocashApiKeyGeaendert,
       ),
       devModus: EinstellungenDevModusSection(
+        adminStatusHaltenAktiv: adminStatusHaltenAktiv,
+        onAdminStatusHaltenGeaendert: onAdminStatusHaltenGeaendert,
         devModusAktiv: devModusAktiv,
         onDevModusGeaendert: onDevModusGeaendert,
         testwertAufgeklappt: testwertAufgeklappt,

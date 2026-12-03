@@ -4,6 +4,7 @@ import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/domain/usecases/stueckelung_konfiguration.dart';
 import 'package:kino_bar_app/pages/einstellungen/ui/einstellungen_gruppen_orchestrierung.dart';
+import 'package:kino_bar_app/pages/einstellungen/ui/einstellungen_gruppen_titel.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
 import 'package:kino_bar_app/models/kassenzeile.dart';
 import 'package:kino_bar_app/models/kino.dart';
@@ -1084,6 +1085,9 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
             einstellungenSections.pwaInstall!,
           ],
           Card(
+            // Run 522: ein einheitlicher Hintergrund für alle Gruppen.
+            color: AppFarben.gruppierungBandA,
+            clipBehavior: Clip.antiAlias,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -1106,19 +1110,27 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
                     }
                   },
                 ),
+                // Run 522: drei Gruppen mit gleicher Überschrift statt
+                // wechselnder Farbbänder; Test-Werkzeuge gesammelt unten,
+                // der rote Zurücksetzen-Knopf mit Abstand ganz am Ende.
                 if (_devAufgeklappt) ...<Widget>[
                   const Divider(height: 1),
+                  const EinstellungenGruppenTitel(
+                    'Einrichtung',
+                    mitTrennlinie: false,
+                  ),
                   einstellungenSections.standortAdmin,
                   einstellungenSections.wechselgeld,
-                  einstellungenSections.flurbocash,
-                  einstellungenSections.belegscan,
-                  einstellungenSections.devModus,
                   EinstellungenTidsSection(
                     key: ValueKey<String>(_aktiveKinoId),
                     kinoId: _aktiveKinoId,
                   ),
+                  einstellungenSections.belegscan,
+                  const EinstellungenGruppenTitel('Flurbocash'),
+                  einstellungenSections.flurbocash,
+                  const EinstellungenGruppenTitel('Test & Diagnose'),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                     child: SizedBox(
                       width: double.infinity,
                       child: OutlinedButton(
@@ -1127,8 +1139,9 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
                       ),
                     ),
                   ),
+                  einstellungenSections.devModus,
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                    padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
                     child: SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
