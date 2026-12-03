@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.171 · Run 518a
+Version: 0.9.171 · Run 518b
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -162,10 +162,10 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 - Run 518a: Hilfe-Sprachmenü (kurzeinstieg_seite.dart) nur noch
   lateinische/kyrillische Sprachen (Roboto reicht): de, en, fr, tr, it,
-  uk, ru, es, pt, pl. Flaggen aus Asset-Schrift "Flaggen"
+  uk, ru, es, pt, pl. 518b: uebersetzungsHinweis je Sprache vorbereitet,
+  aber noch nirgends angezeigt (erst in der übersetzten Hilfe). Flaggen aus Asset-Schrift "Flaggen"
   (assets/fonts/flaggen/Flaggen.ttf, Ausschnitt aus Noto Color Emoji,
-  erzeugt mit scripts/flaggen_zuschnitt.py). Jeder "Bald verfügbar"-
-  Hinweis hat einen Übersetzungs-Hinweis. Menü scrollbar
+  erzeugt mit scripts/flaggen_zuschnitt.py). Menü scrollbar
   (isScrollControlled), vorher war die letzte Sprache abgeschnitten.
   Damit lädt die App nirgends mehr etwas von Google.
 

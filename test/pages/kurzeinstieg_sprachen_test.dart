@@ -13,8 +13,9 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('Sprachmenü: 10 Sprachen in der festgelegten Reihenfolge',
-      (WidgetTester tester) async {
+  testWidgets('Sprachmenü: 10 Sprachen in der festgelegten Reihenfolge', (
+    WidgetTester tester,
+  ) async {
     await oeffneSprachmenue(tester);
 
     const List<String> erwartet = <String>[
@@ -37,8 +38,9 @@ void main() {
     expect(find.text('हिन्दी'), findsNothing);
   });
 
-  testWidgets('Flaggen nutzen die mitgelieferte Schrift "Flaggen"',
-      (WidgetTester tester) async {
+  testWidgets('Flaggen nutzen die mitgelieferte Schrift "Flaggen"', (
+    WidgetTester tester,
+  ) async {
     await oeffneSprachmenue(tester);
 
     for (final ListTile t in tester.widgetList<ListTile>(
@@ -49,17 +51,38 @@ void main() {
     }
   });
 
-  testWidgets('Hinweis "bald verfügbar" mit Übersetzungs-Hinweis',
-      (WidgetTester tester) async {
+  testWidgets('Hinweis "bald verfügbar" ohne Übersetzungs-Hinweis', (
+    WidgetTester tester,
+  ) async {
     await oeffneSprachmenue(tester);
     await tester.tap(find.text('Русский'));
     await tester.pumpAndSettle();
 
     expect(find.text('Скоро'), findsOneWidget);
-    expect(
-      find.text('Автоматический перевод – возможны небольшие ошибки.'),
-      findsOneWidget,
-    );
     expect(find.text('Понятно'), findsOneWidget);
+    // Run 518b: der Hinweis gehört erst in die übersetzte Hilfe.
+    expect(find.textContaining('Автоматический перевод'), findsNothing);
+  });
+
+  testWidgets('Kleiner Bildschirm: Menü scrollt bis zur letzten Sprache', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 480);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await oeffneSprachmenue(tester);
+
+    expect(find.text('Polski').hitTestable(), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Polski'),
+      100,
+      scrollable: find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(find.text('Polski'));
+    await tester.pumpAndSettle();
+    expect(find.text('Wkrótce'), findsOneWidget);
   });
 }

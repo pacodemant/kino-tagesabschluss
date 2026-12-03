@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 518b: Hilfe-Sprachmenü: Hinweis "maschinell übersetzt" nicht mehr
+  im "Bald verfügbar"-Dialog, sondern vorgemerkt für die übersetzte
+  Hilfe (TODO). Neuer Test: Menü scrollt auf kleinem Bildschirm bis zur
+  letzten Sprache. Mail-Entwurf Punkt 1 gestrafft.
+
 - Run 518a: Hilfe-Sprachmenü: Hindi raus, Russisch und Polnisch neu,
   Flaggen aus einer eigenen kleinen Schrift in der App (99 KB) statt
   von Google. Jeder Hinweis sagt, dass maschinell übersetzt wurde.

@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 518a · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 518b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -69,14 +69,14 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 - **V1 Sendestatus-Lücken** (1 Run, klein, wartet auf "go V1")
   a) Grüner Haken im Startmenü wird nicht neu geprüft, wenn die App
-     nur im Hintergrund war (Haken vom Vortag bleibt stehen).
-     "Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick"
+  nur im Hintergrund war (Haken vom Vortag bleibt stehen).
+  "Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick"
   b) "Erneut senden" im Verlauf setzt den grünen Haken im Startmenü
-     nicht; ein Fehlversuch für einen ALTEN Tag färbt HEUTE rot.
-     "Gesendet-Status aus einer Quelle" (nur diese 2 Lücken)
+  nicht; ein Fehlversuch für einen ALTEN Tag färbt HEUTE rot.
+  "Gesendet-Status aus einer Quelle" (nur diese 2 Lücken)
   c) "testdaten"-Kommentar bleibt nach Ausschalten des Dev-Modus im
-     Entwurf stehen und würde echt mitgesendet.
-     "testdaten-Kommentar verschwindet nicht"
+  Entwurf stehen und würde echt mitgesendet.
+  "testdaten-Kommentar verschwindet nicht"
   Warum vorher: "Erneut senden" im Verlauf ist genau der Rettungsweg
   aus der Checkliste; c) betrifft den Einrichtungstag. Alle drei im
   Code bestätigt (1.12.).
@@ -123,6 +123,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 518b: Hinweis "maschinell übersetzt" aus dem "Bald
+  verfügbar"-Dialog genommen, gehört erst in die übersetzte Hilfe
+  (klein, grau, kursiv; in TODO "Hilfe-Übersetzung" notiert). Test:
+  Menü scrollt auf kleinem Bildschirm. Mail Punkt 1 gestrafft.
 - 3.12. Run 518a: Hilfe-Sprachmenü: 10 Sprachen (de en fr tr it uk ru
   es pt pl), Flaggen aus eigener Schrift in der App, Hinweis
   "maschinell übersetzt", Menü scrollbar (letzte Sprache war
@@ -215,15 +219,16 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ## Phase 1 – Claude allein (Status)
 
-| Run | Inhalt | Status |
-|-----|--------|--------|
-| 508 | Diese Plan-Datei, veraltete Doku korrigiert | erledigt |
-| 509 | App-Start ohne Internet: Abruf von Getränkeliste/Wechselgeld aus dem Repo entfällt (Werte werden live vor Ort von Hand eingetragen, mitgelieferte Liste bleibt Startwert). Behebt Audit D2. | erledigt |
-| 510 | Sendeablauf an Flurbocash mit Tests absichern (Erstversand, Korrektur, Fehlerfälle), Audit G1 + Zeitlimit 90 s | erledigt (18 Tests, kein Fehler gefunden) |
-| 511 | Online-Versand aus → App meldet NIE "gesendet" (Paco-Vorgabe 25.11.); dazu Hinweis, wenn ein Handy unvollständig eingerichtet ist | erledigt |
-| 512 | Sendestatus: kein rotes Icon während des Sendens; geänderter Kommentar nach dem Senden geht als Korrektur raus | erledigt |
-| 513 | API-Key-Feld in den Einstellungen verdeckt (wie Passwort); Zeitlimit beim Belegscan (hängt sonst endlos); ~~echte Belegfotos aus .dev/ entfernen~~ entfällt (wirkungslos bei öffentlicher Historie, gelöst durch privates Repo) | erledigt |
-| 514 | Einrichtungs-Checkliste für die Handys (eine Seite, zum Abhaken vor Ort) | erledigt: `.dev/einrichtung_checkliste.md` |
+
+| Run | Inhalt                                                                                                                                                                                                                             | Status                                    |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 508 | Diese Plan-Datei, veraltete Doku korrigiert                                                                                                                                                                                        | erledigt                                  |
+| 509 | App-Start ohne Internet: Abruf von Getränkeliste/Wechselgeld aus dem Repo entfällt (Werte werden live vor Ort von Hand eingetragen, mitgelieferte Liste bleibt Startwert). Behebt Audit D2.                                      | erledigt                                  |
+| 510 | Sendeablauf an Flurbocash mit Tests absichern (Erstversand, Korrektur, Fehlerfälle), Audit G1 + Zeitlimit 90 s                                                                                                                    | erledigt (18 Tests, kein Fehler gefunden) |
+| 511 | Online-Versand aus → App meldet NIE "gesendet" (Paco-Vorgabe 25.11.); dazu Hinweis, wenn ein Handy unvollständig eingerichtet ist                                                                                                | erledigt                                  |
+| 512 | Sendestatus: kein rotes Icon während des Sendens; geänderter Kommentar nach dem Senden geht als Korrektur raus                                                                                                                   | erledigt                                  |
+| 513 | API-Key-Feld in den Einstellungen verdeckt (wie Passwort); Zeitlimit beim Belegscan (hängt sonst endlos);~~echte Belegfotos aus .dev/ entfernen~~ entfällt (wirkungslos bei öffentlicher Historie, gelöst durch privates Repo) | erledigt                                  |
+| 514 | Einrichtungs-Checkliste für die Handys (eine Seite, zum Abhaken vor Ort)                                                                                                                                                          | erledigt:`.dev/einrichtung_checkliste.md` |
 
 ## Hinweise für den Wiedereinstieg
 
@@ -237,44 +242,44 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ## Phase 2 – Paco (siehe oben "Was gerade gebraucht wird")
 
-- [ ] Mail an Yannick gesendet
-- [x] Ausgabenlimit Anthropic gesetzt (Prepaid je 5 €, 26.11.)
-- [x] Hosting-Variante entschieden: (a) GitHub-Release, Yannicks Server
-      holt die Releases mit Leseschlüssel (Paco, 25.11.)
+- [ ]  Mail an Yannick gesendet
+- [X]  Ausgabenlimit Anthropic gesetzt (Prepaid je 5 €, 26.11.)
+- [X]  Hosting-Variante entschieden: (a) GitHub-Release, Yannicks Server
+  holt die Releases mit Leseschlüssel (Paco, 25.11.)
 
 ## Phase 3 – nach Yannicks Antwort
 
 Reihenfolge und Zeitpunkte (mit Paco besprochen 3.12.):
 
-- [ ] Live-Zugangsdaten da: Live-URL, API-Keys SB/AT/CO,
-      Live-location_id SB + AT (CO = 5 bekannt)
-- [ ] Yannick hat Server eingerichtet (kassenabrechnung.c137-prime.de)
-      und die Adresse für Uploads freigegeben (CORS, Sandbox + Live)
-- [ ] Claude: Release-Build für die neue Adresse (neuer base-href),
-      QR-Code im Footer auf neue Adresse, erstes GitHub-Release
-      (braucht Pacos "go", geht nach außen)
-- [ ] Yannicks Server holt das Release (laut Vorschlag nachts): App
-      ist frühestens am nächsten Morgen erreichbar. Gilt für jedes
-      Update, jeder Fehler im Release kostet also einen Tag.
-      Zielmarke: erstes Release läuft bis ca. 28.12. (Puffer
-      Weihnachten).
-- [ ] Browser-Test ohne Handy: neue Adresse öffnen, Versand an die
-      Sandbox -> prüft CORS. Erst danach Handys anfassen.
-- [ ] SB: Handy nach Checkliste umstellen, tagsüber vor Schichtbeginn,
-      nie mitten in einer Abrechnung (neue Adresse = leerer Speicher;
-      Entwurf, Verlauf, Keys, TIDs, Getränke, Wechselgeld bleiben in
-      der alten App). Vorher alte Abrechnungen bestätigt gesendet.
-- [ ] KEIN Testversand ins Livesystem vor dem 4.1. ohne Absprache mit
-      Yannick: jeder Versand legt eine echte Abrechnung an, Nr. 1
-      eines Tages ist nicht löschbar (zumindest Sandbox). Der Test ist
-      die erste echte Abrechnung am 4.1., parallel auf Papier, danach
-      mit Yannick in Flurbocash prüfen.
-- [ ] AT, CO: sobald die Handys da sind, gleiche Checkliste
-- [ ] Zum Schluss, genau in dieser Reihenfolge: GitHub Pro aktiv ->
-      Leseschlüssel für Yannick (Claude sagt Paco, wo klicken) ->
-      Yannicks Server hat damit erfolgreich ein Release geholt -> erst
-      dann Repo auf privat. Andersherum ist die Test-App (GitHub Pages)
-      weg oder sein Server findet nichts mehr.
+- [ ]  Live-Zugangsdaten da: Live-URL, API-Keys SB/AT/CO,
+  Live-location_id SB + AT (CO = 5 bekannt)
+- [ ]  Yannick hat Server eingerichtet (kassenabrechnung.c137-prime.de)
+  und die Adresse für Uploads freigegeben (CORS, Sandbox + Live)
+- [ ]  Claude: Release-Build für die neue Adresse (neuer base-href),
+  QR-Code im Footer auf neue Adresse, erstes GitHub-Release
+  (braucht Pacos "go", geht nach außen)
+- [ ]  Yannicks Server holt das Release (laut Vorschlag nachts): App
+  ist frühestens am nächsten Morgen erreichbar. Gilt für jedes
+  Update, jeder Fehler im Release kostet also einen Tag.
+  Zielmarke: erstes Release läuft bis ca. 28.12. (Puffer
+  Weihnachten).
+- [ ]  Browser-Test ohne Handy: neue Adresse öffnen, Versand an die
+  Sandbox -> prüft CORS. Erst danach Handys anfassen.
+- [ ]  SB: Handy nach Checkliste umstellen, tagsüber vor Schichtbeginn,
+  nie mitten in einer Abrechnung (neue Adresse = leerer Speicher;
+  Entwurf, Verlauf, Keys, TIDs, Getränke, Wechselgeld bleiben in
+  der alten App). Vorher alte Abrechnungen bestätigt gesendet.
+- [ ]  KEIN Testversand ins Livesystem vor dem 4.1. ohne Absprache mit
+  Yannick: jeder Versand legt eine echte Abrechnung an, Nr. 1
+  eines Tages ist nicht löschbar (zumindest Sandbox). Der Test ist
+  die erste echte Abrechnung am 4.1., parallel auf Papier, danach
+  mit Yannick in Flurbocash prüfen.
+- [ ]  AT, CO: sobald die Handys da sind, gleiche Checkliste
+- [ ]  Zum Schluss, genau in dieser Reihenfolge: GitHub Pro aktiv ->
+  Leseschlüssel für Yannick (Claude sagt Paco, wo klicken) ->
+  Yannicks Server hat damit erfolgreich ein Release geholt -> erst
+  dann Repo auf privat. Andersherum ist die Test-App (GitHub Pages)
+  weg oder sein Server findet nichts mehr.
 
 Unkritisch: Updates im Betrieb. Handy prüft höchstens 1x/Tag (Start
 oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
@@ -282,8 +287,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 ## Handy-Test-Termin (wird gesammelt)
 
 - Run 518: App startet, Handschrift in Schritt 3 da (Paco, 3.12.). OK.
-- Run 518a: Hilfe -> Weltkugel: 10 Flaggen sichtbar, bis Polski
-  scrollbar?
+- Run 518a/b: Hilfe -> Weltkugel: 10 Flaggen sichtbar, Polski
+  erreichbar, Dialog ohne Übersetzungs-Hinweis?
 - Startmenü: Zeigt das SB-Handy "Handy nicht fertig eingerichtet"?
   Antippen, Liste notieren (sagt, was dort noch fehlt). (Run 511)
 - Android: Schritt 3 senden mit schlechtem Netz – kommt nach spätestens
@@ -296,7 +301,6 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   Schritt 3 getippt wird? Auto-Save läuft beim Öffnen, Kommentar-
   Änderungen speichern nur den Entwurf. Flurbocash bekommt den
   richtigen Kommentar (note), betroffen wäre nur die lokale Anzeige.
-
 - Eigene Admin-PIN pro Gerät (Audit A3)
 - Feld "Anthropic API-Key" (Einstellungen → Belegscan) wird gespeichert,
   aber nirgends benutzt: entfernen.
@@ -307,6 +311,7 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Mail an Yannick (Entwurf, von Paco zu senden)
 
+Punkt 1 gestrafft 3.12. (Run 518b).
 Gekürzt 3.12. (Run 518a): Lösch-Frage, Port-Klammer, "nicht sicher"-
 Satz, Begründungen, die Yannick kennt, und "Papier" raus.
 Geprüft 3.12. (Run 517c): Repo-Adresse ergänzt, Holen/Ausliefern
@@ -321,25 +326,17 @@ Hallo Yannick,
 die App ist für den Start in SB, AT und CO so weit fertig. Damit wir
 live gehen können, brauche ich noch vier Dinge von dir:
 
-1. Hosting: Ich nehme deinen Vorschlag (a). Jede neue Version stelle
-   ich als Release in mein GitHub-Repo:
+1. Hosting: Ich nehme deinen Vorschlag (a). Die Releases liegen hier:
    https://github.com/pacodemant/kino-tagesabschluss/releases
-   Dein Server holt sie sich dort und liefert sie unter
-   https://kassenabrechnung.c137-prime.de aus.
-   Das Repo stelle ich nach dem Umzug auf privat. Für den Abruf
-   bekommst du von mir einen Schlüssel, der nur dieses Repo lesen
-   darf.
-   Jedes Release enthält eine Datei kassenabrechnung-web.zip. Darin
-   liegt der fertige Webordner (index.html direkt auf oberster
-   Ebene), gebaut für die Adresse ohne Unterordner. Passt das so?
-   Zwei Fragen dazu: Kann dein Server ein dringendes Update auch
-   sofort holen, nicht erst nachts? Und kannst du die neue Adresse in
-   Flurbocash für Uploads freigeben (CORS), in der Sandbox und im
-   Livesystem? Die bisherige Freigabe für https://pacodemant.github.io bitte in der
-   Sandbox stehen lassen, darüber laufen weiter meine Tests.
-   Kleine Bitte zum Server: index.html, flutter_bootstrap.js und
-   main.dart.js mit "Cache-Control: no-cache" ausliefern, sonst
-   kommen Updates auf den Handys verzögert an.
+   Jedes enthält kassenabrechnung-web.zip mit dem fertigen Webordner
+   (index.html oben), gebaut für https://kassenabrechnung.c137-prime.de/.
+   Das Repo wird später privat, dann bekommst du einen Leseschlüssel.
+   Dazu drei Fragen bzw. Bitten:
+   - Geht ein dringendes Update auch sofort statt erst nachts?
+   - Gibst du die neue Adresse in Flurbocash für CORS frei (Sandbox
+     und Live)? pacodemant.github.io bitte in der Sandbox lassen.
+   - index.html, flutter_bootstrap.js und main.dart.js bitte mit
+     "Cache-Control: no-cache" ausliefern.
 
 2. Live-Zugangsdaten: die Live-URL von Flurbocash und die
    Live-API-Keys für SB, AT und CO.
@@ -348,10 +345,8 @@ live gehen können, brauche ich noch vier Dinge von dir:
    Und zum internen WLAN: Die Handys müssen dort diese Adressen
    erreichen: kassenabrechnung.c137-prime.de, Flurbocash und
    api.anthropic.com (Belegscan). Ist das in SB, AT und CO offen?
-
 3. Smartphones für AT und CO: Welches Modell, und wann sind sie da?
    Bekommt die SB auch ein neues?
-
 4. Termin: Wir haben Montag, den 4.1.2027 vereinbart. Damit ich die
    Handys vorher in Ruhe einrichten und von der neuen Adresse aus
    einen Testversand in die Sandbox machen kann, bräuchte ich 1 und 2

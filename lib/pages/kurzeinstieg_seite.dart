@@ -7,8 +7,10 @@ import 'package:kino_bar_app/widgets/tagesabschluss_scaffold.dart';
 /// Sprachen fürs Flaggen-Menü der Hilfe-Seite (Auswahl noch ohne
 /// Funktion, siehe _zeigeSprachHinweis() — nur der "Bald verfügbar"-
 /// Hinweis ist bereits je Sprache übersetzt, nicht die Hilfe selbst.
-/// Die Übersetzungen sind maschinell; deshalb zeigt jeder Hinweis
-/// zusätzlich [uebersetzungsHinweis] (Run 518a).
+/// Die Übersetzungen sind maschinell. [uebersetzungsHinweis] ist dafür
+/// schon je Sprache vorbereitet, wird aber erst in der übersetzten Hilfe
+/// angezeigt (klein, grau, kursiv; Paco 3.12., Run 518b) — nicht im
+/// "Bald verfügbar"-Hinweis.
 ///
 /// Run 518a: Nur Sprachen in lateinischer oder kyrillischer Schrift —
 /// die deckt die mitgelieferte Roboto ab. Andere Schriftsysteme (z. B.
@@ -213,9 +215,10 @@ class _KurzeinstiegSeiteState extends State<KurzeinstiegSeite> {
   }
 
   void _zeigeSprachauswahl(BuildContext context) {
-    // Run 518a: scrollbar und bis fast zur vollen Höhe — vorher war das
-    // Menü auf 9/16 der Bildschirmhöhe begrenzt, die letzte Sprache
-    // (Français) war abgeschnitten und nicht erreichbar.
+    // Run 518a: so hoch wie der Inhalt (isScrollControlled), höchstens
+    // Bildschirmhöhe; passt er nicht ganz drauf, wird gescrollt. Vorher
+    // war das Menü auf 9/16 der Bildschirmhöhe begrenzt, die letzte
+    // Sprache (Français) war abgeschnitten und nicht erreichbar.
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -263,18 +266,7 @@ class _KurzeinstiegSeiteState extends State<KurzeinstiegSeite> {
     zeigeInfoDialog(
       context,
       titel: sprache.hinweisTitel,
-      inhalt: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(sprache.hinweisText),
-          const SizedBox(height: 12),
-          Text(
-            sprache.uebersetzungsHinweis,
-            style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
-          ),
-        ],
-      ),
+      inhalt: Text(sprache.hinweisText),
       buttonText: sprache.hinweisButton,
     );
   }

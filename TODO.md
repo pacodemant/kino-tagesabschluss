@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 518a · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 518b · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -1221,6 +1221,10 @@ TODO_ERLEDIGT.md, "Aufräumen Run 515b".)*
       (Run 443) zeigt seit Run 445 den "Bald verfügbar"-Hinweis
       bereits je Sprache übersetzt (nicht muttersprachlich geprüft)
       — die eigentliche Übersetzung der Hilfe-Texte selbst
-      (Türkisch, Ukrainisch, Spanisch, Italienisch, Portugiesisch,
-      Hindi, Englisch, Französisch) ist weiterhin offen.
+      (seit Run 518a: Englisch, Französisch, Türkisch, Italienisch,
+      Ukrainisch, Russisch, Spanisch, Portugiesisch, Polnisch; Hindi
+      entfällt) ist weiterhin offen. Paco 3.12.: In der übersetzten
+      Hilfe oben klein, grau, kursiv und unaufdringlich den Hinweis
+      "maschinell übersetzt" zeigen; Text je Sprache liegt schon in
+      _Sprache.uebersetzungsHinweis (kurzeinstieg_seite.dart).
 
