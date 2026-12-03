@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 522 · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 523 · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -41,6 +41,10 @@ Paco-Wunsch wieder gelöscht, Run 493d2) — beim Fix jeweils einen
 Regressionstest neu schreiben.
 
 - [ ] **Gesendet-Status aus einer Quelle statt vier** (Notiz 8/12)
+      TEILWEISE Run 523 (V1b): Die zwei konkreten Lücken unten sind
+      geschlossen ("Erneut senden" setzt jetzt den Haken für heute;
+      Fehlversuch/Erfolg für alten Tag berührt den Status von heute
+      nicht mehr). Offen bleibt nur der Umbau auf einen Status-Service.
       BESTEHT. Heute bestimmen vier getrennt gespeicherte Merker den
       Status: (1) `sende_bestaetigung_datum_<kinoId>` → grüner Haken
       Startseite; (2) `versand_nicht_bestaetigt_datum_<kinoId>` → rotes
@@ -322,25 +326,6 @@ Rechen- und Hilfslogik.
       Run 329/329a). Siehe auch Roadmap-Punkt "Offline-Hinweis"
       weiter unten (allgemeiner Banner app-weit, anderer Ort/Umfang).
 
-- [ ] **Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick, wenn
-      App im Hintergrund bleibt** Der grüne Haken auf dem
-      "Kassenabrechnung"-Button im Startmenü wird nur bei
-      `initState()` und `didPopNext()` (Rückkehr von einer anderen
-      Seite) neu geprüft (`_pruefeAbrechnungHeuteGesendet()` in
-      startmenue_seite.dart) — es gibt keinen
-      AppLifecycleState-Listener für den Fall, dass die App nur in
-      den Hintergrund geschickt ("weggewischt", nicht beendet) und
-      über den 5-Uhr-Knick hinweg wieder in den Vordergrund geholt
-      wird, ohne dass zwischendurch navigiert wurde. Die Prüfung
-      selbst berücksichtigt den logischen Tag korrekt
-      (`DatumsHelper.logischesIsoDatum()`), sie wird in diesem Fall
-      nur nicht erneut ausgeführt. Beobachtet von Paco: App um 10:45
-      geöffnet, grüner Haken noch vom Vortag sichtbar. Nicht zu
-      verwechseln mit dem bereits in Run 396a behobenen Fall (Haken
-      blieb nach Löschen der heutigen Abrechnung stehen) — hier fehlt
-      das erneute Prüfen beim Resume, nicht das Löschen der
-      Sende-Signatur.
-
 - [ ] **CocoaPods → Swift Package Manager migrieren (ios/)**
       KORRIGIERT (Run 398a2): Ursprüngliche Annahme "iOS wird nicht
       gebraucht" war falsch — Paco nutzt die native iOS-App aktiv
@@ -384,27 +369,6 @@ Rechen- und Hilfslogik.
       welche der beiden (oder beide) soll auf "Bar-Umsatz" geändert
       werden? (Schritt 1 "Kassenbestand gesamt" ist ein ANDERER, noch
       nicht um Wechselgeld bereinigter Wert — vermutlich nicht gemeint.)
-
-- [ ] **"testdaten"-Kommentar verschwindet nicht, wenn Dev-Modus wieder
-      ausgeschaltet wird** (Paco-Notiz 2026-08-30, verifiziert) Aktueller
-      Stand: `_wendeDevModusKommentarAn()`
-      (tagesabschluss_schritt2_seite.dart:867-876) füllt das
-      Kommentarfeld nur automatisch, wenn Dev-Modus AN ist und das Feld
-      noch leer ist — es LÖSCHT das Feld aber nie, wenn Dev-Modus wieder
-      AUS ist. Ein zuvor mit Dev-Modus erzeugter/geladener
-      "testdaten HH:mm"-Kommentar (z. B. aus einem gespeicherten
-      Entwurf) bleibt also stehen, auch nachdem Dev-Modus deaktiviert
-      wurde — Risiko, dass er unbemerkt in eine ECHTE Abrechnung
-      mitgesendet wird. Gewünscht: bei Dev-Modus AUS soll kein
-      automatisch gesetzter "testdaten"-Text mehr im Feld stehen —
-      MA füllt das Kommentarfeld dann bei Bedarf manuell aus. Bei der
-      Umsetzung vorsichtig sein: nur automatisch gesetzten Text löschen,
-      nicht einen echten, vom MA getippten Kommentar, der zufällig das
-      Wort "testdaten" enthält (z. B. eigenes Feld/Flag statt reinem
-      Text-Vergleich). Hängt inhaltlich mit dem Punkt "Kommentar:
-      Sendezeitpunkt erst unmittelbar beim Senden ergänzen/ersetzen"
-      oben zusammen (beide betreffen denselben Mechanismus) — bei
-      Umsetzung zusammen betrachten, nicht als zwei unabhängige Patches.
 
 - [ ] **Getränkeliste in den Einstellungen: Löschen ohne Rückfrage**
       *(UX-Audit, Paco-Entscheidung: vorerst so lassen)*

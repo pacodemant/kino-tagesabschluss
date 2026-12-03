@@ -9,6 +9,14 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 523 (Paket V1): Sendestatus-Lücken geschlossen. a) Startmenü
+  prüft den grünen Haken beim Zurückholen der App aus dem Hintergrund
+  neu (Haken vom Vortag blieb stehen). b) "Erneut senden" im Verlauf
+  setzt für die heutige Abrechnung den grünen Haken; Erfolg oder
+  Fehlversuch für einen alten Tag ändert den Status von heute nicht
+  mehr. c) Bei ausgeschaltetem Dev-Modus entfernt Schritt 3 das
+  automatische "testdaten <Zeit>" aus dem Kommentar. 7 neue Tests.
+
 - Run 522a: Mail-Entwurf an Yannick (stand.md): Absatz zum
   Kino-Anthropic-Konto ohne Einrichtungsschritte und Hilfe-Angebot.
 

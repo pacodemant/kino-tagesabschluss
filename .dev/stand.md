@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 522 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 523 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -23,15 +23,11 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    angekündigt ("schicke dir heute noch ne Mail", Yannick: "ok"). Der
    Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannick"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
-2. **Belegscan:** Beide Handys (SB, dein iPhone) haben den Key, der
-   alte Weg ist seit Run 520 aus der App raus. Offen: a) Worker bei
-   Cloudflare löschen (benutzt jetzt niemand mehr), b) bei
-   Gelegenheit neuen Anthropic-Key anlegen und den alten löschen
-   (der alte war am 2.12. auf einem Foto im Chat lesbar); dann den
-   neuen auf beiden Geräten eintragen.
-   **Admin-PIN je Gerät** (Teil 2 von V2) wartet weiter auf "go PIN".
-3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
-   ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
+2. **Anthropic-Key rotieren** (Worker ist gelöscht, 3.12.): bei
+   Gelegenheit neuen Key anlegen, auf beiden Handys eintragen, Scan
+   testen, dann den alten löschen (war am 2.12. auf einem Foto im Chat
+   lesbar).
+3. (erledigt: "go V1" und "go PIN" am 3.12. gegeben)
 4. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
    Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
    kostet es nur Geld. Danach in den Repo-Einstellungen prüfen, dass
@@ -41,7 +37,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich als Nächstes mache
 
-- Mit "go V1": Paket V1 (1 Run, selbst getestet).
+- Run 524: Admin-PIN je Gerät ("go PIN", 3.12.), dazu Label
+  "Belegscan Anthropic API-Key".
 - Bei jedem Session-Start: Yannick-Mail und Build prüfen.
 
 ## ▶ Wir warten auf
@@ -66,7 +63,7 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ### Vor dem Go-Live
 
-- **V1 Sendestatus-Lücken** (1 Run, klein, wartet auf "go V1")
+- **V1 Sendestatus-Lücken** – ERLEDIGT Run 523.
   a) Grüner Haken im Startmenü wird nicht neu geprüft, wenn die App
   nur im Hintergrund war (Haken vom Vortag bleibt stehen).
   "Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick"
@@ -81,8 +78,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   Code bestätigt (1.12.).
 - **V2 Belegscan-Key + Admin-PIN aufs Handy:** Teil 1 erledigt
   (Run 516 direkt an Anthropic, Run 520 Worker-Weg und Feld
-  "Service-URL" entfernt). Rest: Paco löscht den Worker bei
-  Cloudflare. Teil 2 Admin-PIN je Gerät wartet auf "go PIN".
+  "Service-URL" entfernt, Worker von Paco gelöscht 3.12.). Teil 2
+  Admin-PIN je Gerät: "go PIN" 3.12., Run 524.
 - **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
   NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
   (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
@@ -122,6 +119,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 523 ("go V1"): Paket V1 Sendestatus-Lücken erledigt (Haken
+  nach Rückkehr aus Hintergrund, "Erneut senden" im Verlauf, testdaten-
+  Kommentar bei Dev-Modus aus). Paco hat den Worker bei Cloudflare
+  gelöscht, Belegscan danach getestet: läuft. Als Nächstes: "go PIN".
 - 3.12. Run 522a: Mail-Entwurf: Absatz Kino-Anthropic-Konto ohne
   Anleitung und ohne Hilfe-Angebot (Paco: Yannick ist ITler).
 - 3.12. Run 522: Einstellungen übersichtlicher (Paco-Nebenprompt):
@@ -316,6 +317,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   erreichbar, Dialog ohne Übersetzungs-Hinweis?
 - Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
   Beleg-Scan funktioniert wie bisher?
+- Run 523: Startmenü mit grünem Haken, App in den Hintergrund, am
+  nächsten Morgen (nach 5 Uhr) zurückholen: Haken weg?
 - Run 522: Einstellungen -> Admin: drei Gruppen (Einrichtung,
   Flurbocash, Test & Diagnose) gut lesbar? Werte (Wechselgeld, TIDs,
   Keys, Schalter) noch alle wie vorher?
@@ -364,12 +367,12 @@ live gehen können, brauche ich noch vier Dinge von dir:
    (index.html oben), gebaut für https://kassenabrechnung.c137-prime.de/.
    Das Repo wird später privat, dann bekommst du einen Leseschlüssel.
    Dazu drei Fragen bzw. Bitten:
+
    - Geht ein dringendes Update auch sofort statt erst nachts?
    - Gibst du die neue Adresse in Flurbocash für CORS frei (Sandbox
      und Live)? pacodemant.github.io bitte in der Sandbox lassen.
    - index.html, flutter_bootstrap.js und main.dart.js bitte mit
      "Cache-Control: no-cache" ausliefern.
-
 2. Live-Zugangsdaten: die Live-URL von Flurbocash und die
    Live-API-Keys für SB, AT und CO.
    Außerdem die Live-location_ids: Von dir habe ich bisher nur GO (3)
@@ -388,11 +391,6 @@ live gehen können, brauche ich noch vier Dinge von dir:
    Hast du am 5.1. kurz Zeit, mit mir in Flurbocash nachzusehen, ob
    sie vollständig angekommen ist?
 
-Und noch etwas ohne Eile: Die App liest die EC-Belege per KI aus
-(Anthropic, ca. 1-2 Cent pro Beleg). Bisher läuft das über mein
-privates Konto, das überbrückt auch den Start. Auf Dauer sollte das
-Kino ein eigenes Konto haben. Ein API-Key reicht für alle Standorte;
-schick ihn mir einfach, dann trage ich ihn in die Handys ein.
+Für die Beleg-Scans brauchst Du noch ein eigenes KI-Konto. Ein API-Key für alle Standorte reicht. Noch läuft es über meinen Account, das genügt noch bis zum Start im Januar.
 
-Viele Grüße
-Paco
+LG . Paco

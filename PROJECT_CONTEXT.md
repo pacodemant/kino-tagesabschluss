@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.175 · Run 522
+Version: 0.9.176 · Run 523
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,15 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 522)
+## Laufender Entwicklungsstand (Run 523)
+
+- Run 523 (V1): StartmenueSeite mit AppLifecycleListener (onResume ->
+  _ladeDaten, nur wenn Route oben liegt). LokalerSpeicher.
+  vermerkeVersandAusVerlauf(): Haken nur für heutigen Tag, roter
+  Status nur für denselben Tag gelöscht; Verlauf-Detail markiert
+  Fehlversuche mit dem Tag der Abrechnung statt "heute".
+  TagesabschlussSchritt3Seite.ohneTestdatenKennzeichen(): bei Dev-Modus
+  aus beim Öffnen und vor dem Versand angewandt.
 
 - Run 522: Admin-Bereich der Einstellungen gegliedert: neue Widget
   EinstellungenGruppenTitel (ui/einstellungen_gruppen_titel.dart);

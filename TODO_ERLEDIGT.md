@@ -188,6 +188,52 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 
 ## 🟢 Kleine Fixes (je < 1h, direkt umsetzbar)
 
+- [x] **Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick, wenn
+      App im Hintergrund bleibt** Der grüne Haken auf dem
+      "Kassenabrechnung"-Button im Startmenü wird nur bei
+      `initState()` und `didPopNext()` (Rückkehr von einer anderen
+      Seite) neu geprüft (`_pruefeAbrechnungHeuteGesendet()` in
+      startmenue_seite.dart) — es gibt keinen
+      AppLifecycleState-Listener für den Fall, dass die App nur in
+      den Hintergrund geschickt ("weggewischt", nicht beendet) und
+      über den 5-Uhr-Knick hinweg wieder in den Vordergrund geholt
+      wird, ohne dass zwischendurch navigiert wurde. Die Prüfung
+      selbst berücksichtigt den logischen Tag korrekt
+      (`DatumsHelper.logischesIsoDatum()`), sie wird in diesem Fall
+      nur nicht erneut ausgeführt. Beobachtet von Paco: App um 10:45
+      geöffnet, grüner Haken noch vom Vortag sichtbar. Nicht zu
+      verwechseln mit dem bereits in Run 396a behobenen Fall (Haken
+      blieb nach Löschen der heutigen Abrechnung stehen) — hier fehlt
+      das erneute Prüfen beim Resume, nicht das Löschen der
+      Sende-Signatur.
+      ERLEDIGT Run 523 (V1a): Startmenü prüft beim Zurückholen der App
+      (AppLifecycleListener onResume) neu, nur wenn es oben liegt.
+
+- [x] **"testdaten"-Kommentar verschwindet nicht, wenn Dev-Modus wieder
+      ausgeschaltet wird** (Paco-Notiz 2026-08-30, verifiziert) Aktueller
+      Stand: `_wendeDevModusKommentarAn()`
+      (tagesabschluss_schritt2_seite.dart:867-876) füllt das
+      Kommentarfeld nur automatisch, wenn Dev-Modus AN ist und das Feld
+      noch leer ist — es LÖSCHT das Feld aber nie, wenn Dev-Modus wieder
+      AUS ist. Ein zuvor mit Dev-Modus erzeugter/geladener
+      "testdaten HH:mm"-Kommentar (z. B. aus einem gespeicherten
+      Entwurf) bleibt also stehen, auch nachdem Dev-Modus deaktiviert
+      wurde — Risiko, dass er unbemerkt in eine ECHTE Abrechnung
+      mitgesendet wird. Gewünscht: bei Dev-Modus AUS soll kein
+      automatisch gesetzter "testdaten"-Text mehr im Feld stehen —
+      MA füllt das Kommentarfeld dann bei Bedarf manuell aus. Bei der
+      Umsetzung vorsichtig sein: nur automatisch gesetzten Text löschen,
+      nicht einen echten, vom MA getippten Kommentar, der zufällig das
+      Wort "testdaten" enthält (z. B. eigenes Feld/Flag statt reinem
+      Text-Vergleich). Hängt inhaltlich mit dem Punkt "Kommentar:
+      Sendezeitpunkt erst unmittelbar beim Senden ergänzen/ersetzen"
+      oben zusammen (beide betreffen denselben Mechanismus) — bei
+      Umsetzung zusammen betrachten, nicht als zwei unabhängige Patches.
+      ERLEDIGT Run 523 (V1c): Schritt 3 entfernt bei Dev-Modus aus das
+      automatische Kennzeichen (nur volles Zeitstempel-Muster, eigener
+      Text bleibt) beim Öffnen und direkt vor dem Versand. Kein eigenes
+      Flag nötig: das Muster mit Datum+Uhrzeit tippt niemand von Hand.
+
 - [x] **Sonstiges-Zeilen (Schritt 1): Label-Feld breiter, Betrag-Feld
       schmaler** Betrifft `Schritt1UmschlaegeSection`
       (schritt1_umschlaege_section.dart, Abschnitt "Sonstiges

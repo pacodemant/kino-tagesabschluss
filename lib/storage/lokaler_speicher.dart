@@ -631,6 +631,33 @@ class LokalerSpeicher {
     return speicher.getString(_versandNichtBestaetigtDatumKey(kinoId));
   }
 
+  /// Run 523 (V1b): Sendestatus nach erfolgreichem "Erneut senden" aus
+  /// dem Verlauf für den Abrechnungstag [isoDatum]. Ist das der heutige
+  /// logische Tag, gibt es den grünen Haken im Startmenü wie nach
+  /// Schritt 3 (vorher fehlte er). Ein roter Warn-Status wird nur
+  /// gelöscht, wenn er zu genau diesem Tag gehört — ein Erfolg für einen
+  /// alten Tag löscht nicht den Fehlversuch von heute.
+  static Future<void> vermerkeVersandAusVerlauf(
+    String kinoId, {
+    required String isoDatum,
+    required String signatur,
+    required DateTime zeitpunkt,
+    String? heutigesIsoDatum,
+  }) async {
+    if (isoDatum ==
+        (heutigesIsoDatum ?? DatumsHelper.logischesIsoDatum())) {
+      await speichereSendeBestaetigung(
+        kinoId,
+        signatur,
+        isoDatum: isoDatum,
+        zeitpunkt: zeitpunkt,
+      );
+    }
+    if (await ladeVersandNichtBestaetigtDatum(kinoId) == isoDatum) {
+      await loescheVersandNichtBestaetigt(kinoId);
+    }
+  }
+
   static String _versandNichtBestaetigtDatumKey(String kinoId) =>
       'versand_nicht_bestaetigt_datum_$kinoId';
 

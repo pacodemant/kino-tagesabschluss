@@ -45,10 +45,25 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
 
   Kino get kino => widget.kino;
 
+  // Run 523 (V1a): Kommt die App aus dem Hintergrund zurück (z. B. am
+  // nächsten Morgen, ohne dass zwischendurch navigiert wurde), Status neu
+  // prüfen — sonst blieb der grüne Haken vom Vortag stehen.
+  late final AppLifecycleListener _lebenszyklus;
+
   @override
   void initState() {
     super.initState();
+    _lebenszyklus = AppLifecycleListener(onResume: _beiRueckkehrInDieApp);
     _ladeDaten();
+  }
+
+  /// Nur, wenn das Startmenü gerade oben liegt: liegt eine andere Seite
+  /// darüber, lädt [didPopNext] ohnehin beim Zurückkehren neu, und ein
+  /// Standortwechsel-Umleiten aus [_ladeDaten] würde sonst die obere
+  /// Seite ersetzen.
+  void _beiRueckkehrInDieApp() {
+    if (!mounted) return;
+    if (ModalRoute.of(context)?.isCurrent ?? true) _ladeDaten();
   }
 
   @override
@@ -62,6 +77,7 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
 
   @override
   void dispose() {
+    _lebenszyklus.dispose();
     routeObserver.unsubscribe(this);
     super.dispose();
   }

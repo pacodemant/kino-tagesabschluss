@@ -162,6 +162,18 @@ class TagesabschlussSchritt3Seite extends StatefulWidget {
   @override
   State<TagesabschlussSchritt3Seite> createState() =>
       _TagesabschlussSchritt3SeiteState();
+
+  /// Run 523 (V1c): Kommentar ohne das automatisch gesetzte
+  /// `testdaten Datum Uhrzeit` am Anfang. Erkannt nur am vollen
+  /// Zeitstempel-Muster; ein selbst getipptes "testdaten" bleibt, eigener
+  /// Text hinter dem Zeitstempel ebenfalls.
+  @visibleForTesting
+  static String ohneTestdatenKennzeichen(String anmerkung) => anmerkung
+      .replaceFirst(
+        _TagesabschlussSchritt3SeiteState._testdatenZeitstempelMuster,
+        '',
+      )
+      .trim();
 }
 
 class _TagesabschlussSchritt3SeiteState
@@ -339,7 +351,11 @@ class _TagesabschlussSchritt3SeiteState
   /// über Schritt 2 und zurück, die Seite wird dabei neu aufgebaut) den
   /// alten, hier nie persistierten Zeitstempel wieder ein.
   Future<void> _aktualisiereTestdatenZeitstempelVorVersand() async {
-    if (!_devModusAktiv) return;
+    if (!_devModusAktiv) {
+      // Run 523 (V1c): Sicherheitsnetz direkt vor dem Versand.
+      _entferneTestdatenKennzeichen();
+      return;
+    }
     if (!_testdatenZeitstempelMuster.hasMatch(_anmerkung)) return;
     final String rest =
         _anmerkung.replaceFirst(_testdatenZeitstempelMuster, '');
@@ -347,6 +363,22 @@ class _TagesabschlussSchritt3SeiteState
     _anmerkungController.text = _anmerkung;
     _aktualisiereAbschlussVorschau();
     await _speichereAnmerkungEntwurf();
+  }
+
+  /// Run 523 (V1c): Bei ausgeschaltetem Dev-Modus das automatisch
+  /// gesetzte `testdaten Datum Uhrzeit` entfernen (z. B. aus einem
+  /// Entwurf, der noch mit Dev-Modus entstand) — sonst ging es in eine
+  /// echte Abrechnung mit (Regel: TagesabschlussSchritt3Seite.
+  /// ohneTestdatenKennzeichen). Entwurf wird wie beim Tippen nebenbei
+  /// gespeichert.
+  void _entferneTestdatenKennzeichen() {
+    if (!_testdatenZeitstempelMuster.hasMatch(_anmerkung)) return;
+    _anmerkung = TagesabschlussSchritt3Seite.ohneTestdatenKennzeichen(
+      _anmerkung,
+    );
+    _anmerkungController.text = _anmerkung;
+    _aktualisiereAbschlussVorschau();
+    _speichereAnmerkungEntwurf();
   }
 
   /// Lädt einen zuvor auf dieser Seite eingegebenen, noch nicht
@@ -567,6 +599,7 @@ class _TagesabschlussSchritt3SeiteState
     if (!mounted) return;
     await _ladeAnmerkungEntwurf();
     if (!mounted) return;
+    if (!devModusAktiv) _entferneTestdatenKennzeichen();
     _aktualisiereTagBereitsGesendet();
     if (devModusAktiv && _anmerkung.trim().isEmpty) {
       _anmerkung = _testdatenKennzeichenMitZeitstempel();

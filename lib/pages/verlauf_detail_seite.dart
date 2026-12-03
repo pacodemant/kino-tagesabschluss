@@ -125,13 +125,19 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
       // ein Fehler bei diesem rein lokalen Merker darf das nicht mehr als
       // "nicht bestätigt" melden.
       try {
+        final DateTime sendezeitpunkt = DateTime.now();
         await LokalerSpeicher.markiereAlsGesendet(
           widget.abschluss.kinoId,
           widget.abschluss.createdAt,
-          DateTime.now(),
+          sendezeitpunkt,
         );
-        await LokalerSpeicher.loescheVersandNichtBestaetigt(
+        // Run 523 (V1b): grüner Haken im Startmenü, wenn es die heutige
+        // Abrechnung war; roter Status nur für diesen Tag gelöscht.
+        await LokalerSpeicher.vermerkeVersandAusVerlauf(
           widget.abschluss.kinoId,
+          isoDatum: DatumsHelper.isoDatum(widget.abschluss.datum),
+          signatur: ApiUploadService.sendeSignatur(widget.abschluss),
+          zeitpunkt: sendezeitpunkt,
         );
       } catch (lokalerFehler) {
         debugPrint('Lokaler Sende-Merker fehlgeschlagen: $lokalerFehler');
@@ -177,9 +183,12 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
       // sind von hier aus nicht unterscheidbar (siehe ApiUploadService.
       // isCorsArtFehler) und werden deshalb beide als NICHT bestätigt
       // behandelt, statt fälschlich als erledigt markiert zu werden.
+      // Run 523 (V1b): mit dem Tag DIESER Abrechnung statt "heute" —
+      // ein Fehlversuch für einen alten Tag färbte sonst das Startmenü
+      // von heute rot.
       await LokalerSpeicher.markiereVersandNichtBestaetigt(
         widget.abschluss.kinoId,
-        isoDatum: DatumsHelper.logischesIsoDatum(),
+        isoDatum: DatumsHelper.isoDatum(widget.abschluss.datum),
       );
       if (mounted) {
         final bool unklar = ApiUploadService.isCorsArtFehler(e);
