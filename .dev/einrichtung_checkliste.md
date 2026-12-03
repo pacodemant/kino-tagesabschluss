@@ -39,7 +39,6 @@ Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
       Das Feld zeigt nur Punkte, deshalb am besten einfügen statt tippen.
 - [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, ein Key
       für alle Standorte). Einfügen statt tippen.
-      Feld **Service-URL (alt)** leer lassen.
 - [ ] **TIDs**: alle Kartenterminals des Standorts (SB 3, AT 1, CO 1),
       jeweils **Nr.** wie auf dem Gerät, **KK** anhaken, wenn das Gerät
       an der Kinokasse hängt.

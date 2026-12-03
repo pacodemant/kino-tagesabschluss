@@ -15,7 +15,7 @@ void main() {
       'dev_api_upload_aktiv': true,
       ApiUploadService.apiUploadUrlPrefKey: 'https://fc.test',
       ApiUploadService.apiKeyPrefKey(kinoId): 'key',
-      BelegScanService.belegScanUrlPrefKey: 'https://scan.test',
+      BelegScanService.anthropicKeyPrefKey: 'k',
     });
     await TerminalIdsConfigService.speichereTerminals(
       kinoId,
@@ -64,10 +64,12 @@ void main() {
     ]);
   });
 
-  test('Anthropic-Key allein reicht für den Belegscan (Run 516)', () async {
+  test('Belegscan zählt nur mit Key, alte Service-URL reicht nicht '
+      '(Run 520)', () async {
     await vollstaendigEingerichtet('kino_01');
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    await speicher.remove(BelegScanService.belegScanUrlPrefKey);
+    await speicher.remove(BelegScanService.anthropicKeyPrefKey);
+    await speicher.setString('belegscan_service_url', 'https://scan.test');
     expect(await GeraeteEinrichtung.fehlendePunkte('kino_01'), <String>[
       GeraeteEinrichtung.belegScanFehlt,
     ]);

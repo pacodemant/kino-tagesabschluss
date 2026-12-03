@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 519b · wird fortlaufend ergänzt
+Stand: Dezember 2026 · Run 520 · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -136,6 +136,9 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
       noch Übergang. Erledigt, sobald alle aktiven Handys einen Key
       haben und Paco den Worker bei Cloudflare gelöscht hat. Danach
       Worker-Weg und Feld "Service-URL" aus dem Code entfernen.
+      Stand Run 520: Code-Teil erledigt (Worker-Weg und Feld entfernt,
+      beide Handys haben den Key). Offen nur noch: Paco löscht den
+      Worker bei Cloudflare, dann diesen Punkt nach TODO_ERLEDIGT.md.
 
 - [ ] **A3 MITTEL: Admin-PIN im Code** `1929` fest in
       einstellungen_seite.dart:436 und in CHANGELOG.md,

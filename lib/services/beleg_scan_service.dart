@@ -8,9 +8,17 @@ import 'package:kino_bar_app/utils/beleg_foto_komprimierung.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class BelegScanException implements Exception {
-  BelegScanException(this.message);
+  BelegScanException(this.message, {this.fuerNutzer = false});
 
   final String message;
+
+  /// Run 520: true = [message] ist ein Hinweis für die Mitarbeiter
+  /// (Einrichtung, Key, Guthaben, Netz) und wird in Schritt 2 so
+  /// angezeigt. false = Beleg nicht lesbar, Schritt 2 zeigt dann den
+  /// allgemeinen "Scan nicht lesbar"-Hinweis. Vorher erkannte Schritt 2
+  /// das am Textanfang; seit Run 516 passte das nicht mehr, und alle
+  /// Hinweise erschienen als "Scan nicht lesbar".
+  final bool fuerNutzer;
 
   @override
   String toString() => 'BelegScanException: $message';
@@ -19,32 +27,24 @@ class BelegScanException implements Exception {
 class BelegScanService {
   BelegScanService._();
 
-  static const String belegScanUrlPrefKey = 'belegscan_service_url';
-
   /// Anthropic-Schlüssel dieses Geräts (Einstellungen → Belegscan). Seit
-  /// Run 516 geht der Scan damit direkt an Anthropic; der Cloudflare-
-  /// Worker (Service-URL) ist nur noch Ersatzweg für Geräte ohne Key.
+  /// Run 516 geht der Scan damit direkt an Anthropic. Run 520: Der alte
+  /// Weg über den Cloudflare-Worker (Service-URL, Pref
+  /// 'belegscan_service_url') ist entfernt; ein dort noch gespeicherter
+  /// Wert wird nicht mehr gelesen.
   static const String anthropicKeyPrefKey = 'anthropic_api_key';
 
   static final Uri anthropicUrl =
       Uri.parse('https://api.anthropic.com/v1/messages');
-
-  static Future<String> ladeWorkerUrl() async {
-    final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String? gespeichert = speicher.getString(belegScanUrlPrefKey);
-    return gespeichert?.trim() ?? '';
-  }
 
   static Future<String> ladeAnthropicKey() async {
     final SharedPreferences speicher = await SharedPreferences.getInstance();
     return speicher.getString(anthropicKeyPrefKey)?.trim() ?? '';
   }
 
-  /// Ob der Belegscan auf diesem Gerät eingerichtet ist (Key oder, als
-  /// Übergang, die alte Service-URL).
+  /// Ob der Belegscan auf diesem Gerät eingerichtet ist (Anthropic-Key).
   static Future<bool> istEingerichtet() async =>
-      (await ladeAnthropicKey()).isNotEmpty ||
-      (await ladeWorkerUrl()).isNotEmpty;
+      (await ladeAnthropicKey()).isNotEmpty;
 
   static const String _systemPrompt =
       'Du bist ein Belegscanner für Kassensysteme. '
@@ -170,28 +170,21 @@ class BelegScanService {
     };
 
     // Run 516: Mit Key direkt an Anthropic (Browser-Aufruf, dafür der
-    // "direct-browser-access"-Header). Ohne Key wie bisher über den
-    // Worker, der seinen eigenen Key anhängt.
+    // "direct-browser-access"-Header). Run 520: einziger Weg.
     final String anthropicKey = await ladeAnthropicKey();
-    final String workerUrl = await ladeWorkerUrl();
-    final Uri ziel;
-    final Map<String, String> kopfzeilen;
-    if (anthropicKey.isNotEmpty) {
-      ziel = anthropicUrl;
-      kopfzeilen = <String, String>{
-        'content-type': 'application/json',
-        'x-api-key': anthropicKey,
-        'anthropic-version': '2026-10-21',
-        'anthropic-dangerous-direct-browser-access': 'true',
-      };
-    } else if (workerUrl.isNotEmpty) {
-      ziel = Uri.parse(workerUrl);
-      kopfzeilen = <String, String>{'content-type': 'application/json'};
-    } else {
+    if (anthropicKey.isEmpty) {
       throw BelegScanException(
           'Belegscan nicht eingerichtet – bitte in den Einstellungen den '
-          'Anthropic-Key eintragen. Beträge bitte manuell eingeben.');
+          'Anthropic-Key eintragen. Beträge bitte manuell eingeben.',
+          fuerNutzer: true);
     }
+    final Uri ziel = anthropicUrl;
+    final Map<String, String> kopfzeilen = <String, String>{
+      'content-type': 'application/json',
+      'x-api-key': anthropicKey,
+      'anthropic-version': '2026-10-21',
+      'anthropic-dangerous-direct-browser-access': 'true',
+    };
     final http.Response response;
     try {
       final Future<http.Response> anfrage =
@@ -213,27 +206,32 @@ class BelegScanService {
     } on TimeoutException {
       throw BelegScanException(
           'Der Belegscan antwortet gerade nicht. Bitte nochmal versuchen '
-          'oder die Beträge manuell eingeben.');
+          'oder die Beträge manuell eingeben.',
+          fuerNutzer: true);
     } catch (_) {
       throw BelegScanException(
-          'Keine Internetverbindung. Bitte Verbindung prüfen.');
+          'Keine Internetverbindung. Bitte Verbindung prüfen.',
+          fuerNutzer: true);
     }
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
       if (response.statusCode == 401) {
         throw BelegScanException(
             'Anthropic-Key ungültig – bitte in den Einstellungen prüfen. '
-            'Beträge bitte manuell eingeben.');
+            'Beträge bitte manuell eingeben.',
+            fuerNutzer: true);
       }
       // Prepaid-Guthaben leer (Anthropic meldet das als Fehler mit
       // "credit balance" im Text).
       if (response.body.toLowerCase().contains('credit balance')) {
         throw BelegScanException(
             'Belegscan-Guthaben aufgebraucht – bitte der Leitung Bescheid '
-            'geben. Beträge bitte manuell eingeben.');
+            'geben. Beträge bitte manuell eingeben.',
+            fuerNutzer: true);
       }
       throw BelegScanException(
-          'HTTP ${response.statusCode}: ${response.body}');
+          'HTTP ${response.statusCode}: ${response.body}',
+          fuerNutzer: true);
     }
 
     try {

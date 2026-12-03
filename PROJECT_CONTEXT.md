@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.172 · Run 519
+Version: 0.9.173 · Run 520
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,15 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 519)
+## Laufender Entwicklungsstand (Run 520)
+
+- Run 520: Belegscan nur noch mit Anthropic-Key (Pref
+  'anthropic_api_key'); Service-URL/Worker-Weg, belegScanUrlPrefKey,
+  ladeWorkerUrl und das Einstellungsfeld entfernt. Alter Pref-Wert
+  'belegscan_service_url' bleibt ggf. im Speicher, wird nicht gelesen.
+  BelegScanException.fuerNutzer markiert Hinweise für die Mitarbeiter;
+  Schritt 2 entscheidet daran (vorher Textanfang 'Service-URL nicht
+  konfiguriert', seit Run 516 tot).
 
 - Run 519: deploy.yml in zwei Jobs: "build" (bauen + hochladen) und
   "deploy" (needs: build, deploy-pages). Ursache vorher: deploy-pages

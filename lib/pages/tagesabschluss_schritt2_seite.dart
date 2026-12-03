@@ -2075,17 +2075,19 @@ class _TagesabschlussSchritt2SeiteState
         }
       } on BelegScanException catch (e) {
         if (!mounted) return;
-        final bool istNetzwerkFehler = e.message.startsWith('Keine Internet') ||
-            e.message.startsWith('HTTP ');
-        final bool istKonfigurationsFehler =
-            e.message.startsWith('Service-URL nicht konfiguriert');
-        if (istNetzwerkFehler || istKonfigurationsFehler) {
+        // Run 520: Hinweise für die Mitarbeiter (Einrichtung, Key,
+        // Guthaben, Netz) markiert der Service selbst (fuerNutzer), statt
+        // sie hier am Textanfang zu erkennen.
+        if (e.fuerNutzer) {
           zeigeHinweisSnackBarRich(context, <TextSpan>[
-            TextSpan(text: '${e.message}\n'),
-            const TextSpan(
-              text: 'Beleg kann auch manuell eingegeben werden.',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+            TextSpan(text: e.message),
+            // Der Satz zur manuellen Eingabe nur, wenn die Meldung ihn
+            // nicht schon enthält.
+            if (!e.message.contains('manuell'))
+              const TextSpan(
+                text: '\nBeleg kann auch manuell eingegeben werden.',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
           ]);
         } else {
           zeigeHinweisSnackBar(

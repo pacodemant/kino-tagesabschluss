@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 520: Belegscan nur noch mit Anthropic-Key; Feld "Service-URL"
+  und Weg über den Cloudflare-Worker entfernt. Behoben: Seit Run 516
+  erschien bei "Key ungültig", "Guthaben aufgebraucht", "nicht
+  eingerichtet" und Zeitlimit fälschlich "Scan nicht lesbar"; jetzt
+  kommt der passende Hinweis (BelegScanException.fuerNutzer).
+  Tests angepasst, 373 grün.
+
 - Run 519b: stand.md + Einrichtungs-Checkliste – ein gemeinsamer
   Anthropic-Key für alle Standorte (Paco). Kein App-Code geändert.
 

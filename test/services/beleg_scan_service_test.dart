@@ -31,7 +31,7 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues(<String, Object>{
-      BelegScanService.belegScanUrlPrefKey: 'https://worker.example/scan',
+      BelegScanService.anthropicKeyPrefKey: 'test-key',
     });
   });
 
@@ -63,18 +63,21 @@ void main() {
   });
 
   test(
-      'Weder Key noch Service-URL -> BelegScanException mit Hinweis auf '
-      'den Anthropic-Key (Run 516)', () async {
+      'Ohne Key -> BelegScanException mit Hinweis auf den Anthropic-Key, '
+      'als Hinweis für die Mitarbeiter (Run 516/520)', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
 
     expect(
       () => BelegScanService.scan(fakeBild()),
       throwsA(
-        isA<BelegScanException>().having(
-          (BelegScanException e) => e.message,
-          'message',
-          contains('Anthropic-Key eintragen'),
-        ),
+        isA<BelegScanException>()
+            .having(
+              (BelegScanException e) => e.message,
+              'message',
+              contains('Anthropic-Key eintragen'),
+            )
+            .having((BelegScanException e) => e.fuerNutzer, 'fuerNutzer',
+                isTrue),
       ),
     );
   });
@@ -83,7 +86,7 @@ void main() {
       'Mit Anthropic-Key: Anfrage geht direkt an Anthropic, mit Key und '
       'Browser-Header, nicht an den Worker (Run 516)', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{
-      BelegScanService.belegScanUrlPrefKey: 'https://worker.example/scan',
+      'belegscan_service_url': 'https://worker.example/scan',
       BelegScanService.anthropicKeyPrefKey: '  test-key  ',
     });
     Uri? ziel;
@@ -107,24 +110,30 @@ void main() {
   });
 
   test(
-      'Ohne Anthropic-Key: weiter über die Service-URL, ohne Key im '
-      'Header (Übergang, Run 516)', () async {
-    Uri? ziel;
-    Map<String, String>? kopf;
+      'Alte Service-URL ohne Key wird ignoriert: kein Aufruf, Hinweis auf '
+      'den Key (Run 520)', () async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'belegscan_service_url': 'https://worker.example/scan',
+    });
+    var aufgerufen = false;
     BelegScanService.httpPostUeberschreibung =
         (Uri url, Map<String, String> headers, String body) async {
-      ziel = url;
-      kopf = headers;
-      return http.Response(
-        anthropicAntwort(<String, dynamic>{'kein_terminal_beleg': false}),
-        200,
-      );
+      aufgerufen = true;
+      return http.Response('{}', 200);
     };
 
-    await BelegScanService.scan(fakeBild());
-
-    expect(ziel, Uri.parse('https://worker.example/scan'));
-    expect(kopf!.containsKey('x-api-key'), isFalse);
+    await expectLater(
+      BelegScanService.scan(fakeBild()),
+      throwsA(
+        isA<BelegScanException>().having(
+          (BelegScanException e) => e.message,
+          'message',
+          contains('Anthropic-Key eintragen'),
+        ),
+      ),
+    );
+    expect(aufgerufen, isFalse);
+    expect(await BelegScanService.istEingerichtet(), isFalse);
   });
 
   test('Key ungültig (401) -> verständlicher Hinweis (Run 516)', () async {
@@ -135,11 +144,15 @@ void main() {
     await expectLater(
       BelegScanService.scan(fakeBild()),
       throwsA(
-        isA<BelegScanException>().having(
-          (BelegScanException e) => e.message,
-          'message',
-          contains('Anthropic-Key ungültig'),
-        ),
+        isA<BelegScanException>()
+            .having(
+              (BelegScanException e) => e.message,
+              'message',
+              contains('Anthropic-Key ungültig'),
+            )
+            // Run 520: Schritt 2 zeigt den Text, nicht "Scan nicht lesbar".
+            .having((BelegScanException e) => e.fuerNutzer, 'fuerNutzer',
+                isTrue),
       ),
     );
   });
@@ -269,11 +282,15 @@ void main() {
     expect(
       () => BelegScanService.scan(fakeBild()),
       throwsA(
-        isA<BelegScanException>().having(
-          (BelegScanException e) => e.message,
-          'message',
-          contains('nicht eindeutig erkennbar'),
-        ),
+        isA<BelegScanException>()
+            .having(
+              (BelegScanException e) => e.message,
+              'message',
+              contains('nicht eindeutig erkennbar'),
+            )
+            // Run 520: unlesbar -> allgemeiner Hinweis in Schritt 2.
+            .having((BelegScanException e) => e.fuerNutzer, 'fuerNutzer',
+                isFalse),
       ),
     );
   });

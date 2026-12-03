@@ -9,7 +9,6 @@ import 'package:kino_bar_app/models/kassenzeile.dart';
 import 'package:kino_bar_app/models/kino.dart';
 import 'package:kino_bar_app/services/abrechnung_speicher.dart';
 import 'package:kino_bar_app/services/admin_session.dart';
-import 'package:kino_bar_app/services/beleg_scan_service.dart';
 import 'package:kino_bar_app/services/dev_modus.dart';
 import 'package:kino_bar_app/services/getraenke_config_service.dart';
 import 'package:kino_bar_app/services/api_upload_service.dart';
@@ -118,7 +117,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       <TextEditingController>[];
   final TextEditingController _neuesGetraenkCtrl = TextEditingController();
   final TextEditingController _apiUploadUrlCtrl = TextEditingController();
-  final TextEditingController _belegScanUrlCtrl = TextEditingController();
   final TextEditingController _anthropicApiKeyCtrl = TextEditingController();
   final TextEditingController _locationIdCtrl = TextEditingController();
   final TextEditingController _flurbocashApiKeyCtrl = TextEditingController();
@@ -173,7 +171,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
     _neuesGetraenkCtrl.dispose();
     _neuesGetraenkFocus.dispose();
     _apiUploadUrlCtrl.dispose();
-    _belegScanUrlCtrl.dispose();
     _anthropicApiKeyCtrl.dispose();
     _locationIdCtrl.dispose();
     _locationIdFocus.dispose();
@@ -237,8 +234,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       _getraenkeController.add(TextEditingController(text: name));
     }
     final SharedPreferences speicher = await SharedPreferences.getInstance();
-    final String belegScanUrl =
-        speicher.getString(BelegScanService.belegScanUrlPrefKey) ?? '';
     final String anthropicApiKey =
         speicher.getString('anthropic_api_key') ?? '';
     final bool flurbocashLive = await ApiUploadService.ladeLiveModus(_aktiveKinoId);
@@ -257,7 +252,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
         speicher.getBool('admin_status_halten_aktiv') ?? false;
     if (!mounted) return;
     _apiUploadUrlCtrl.text = apiUploadUrl;
-    _belegScanUrlCtrl.text = belegScanUrl;
     _anthropicApiKeyCtrl.text = anthropicApiKey;
     _locationIdCtrl.text = overrideLocationId ?? '';
     _flurbocashApiKeyCtrl.text = overrideApiKey ?? '';
@@ -387,12 +381,6 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       ApiUploadService.uploadUrlPrefKey(live: _flurbocashLive),
       _apiUploadUrlCtrl.text.trim(),
     );
-  }
-
-  Future<void> _speichereBelegScanUrl() async {
-    final SharedPreferences speicher = await SharedPreferences.getInstance();
-    await speicher.setString(
-        BelegScanService.belegScanUrlPrefKey, _belegScanUrlCtrl.text.trim());
   }
 
   Future<void> _speichereAnthropicApiKey() async {
@@ -1024,9 +1012,7 @@ class _EinstellungenSeiteState extends State<EinstellungenSeite> {
       getraenkelisteInhalt: _baueGetraenkelisteInhalt(),
       pwaInstallVerfuegbar: _pwaInstallVerfuegbar,
       onPwaInstall: _starteInstallation,
-      belegScanUrlController: _belegScanUrlCtrl,
       anthropicApiKeyController: _anthropicApiKeyCtrl,
-      onBelegScanUrlGeaendert: _speichereBelegScanUrl,
       onAnthropicApiKeyGeaendert: _speichereAnthropicApiKey,
       standortModusKinoId: _standortModusKinoId,
       onStandortModusGeaendert: _onStandortModusGeaendert,

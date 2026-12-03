@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 519b · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 520 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -23,13 +23,12 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    angekündigt ("schicke dir heute noch ne Mail", Yannick: "ok"). Der
    Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannick"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
-2. **Belegscan:** SB-Handy hat den Key, Scan direkt an Anthropic
-   funktioniert (Paco, 2.12.). Offen: a) dein iPhone (Test-App)
-   genauso einrichten, b) danach Worker bei Cloudflare löschen und
-   mir Bescheid geben, dann nehme ich den alten Weg aus dem Code,
-   c) bei Gelegenheit neuen Anthropic-Key anlegen und den alten
-   löschen (der alte war am 2.12. auf einem Foto im Chat lesbar);
-   dann den neuen auf beiden Geräten eintragen.
+2. **Belegscan:** Beide Handys (SB, dein iPhone) haben den Key, der
+   alte Weg ist seit Run 520 aus der App raus. Offen: a) Worker bei
+   Cloudflare löschen (benutzt jetzt niemand mehr), b) bei
+   Gelegenheit neuen Anthropic-Key anlegen und den alten löschen
+   (der alte war am 2.12. auf einem Foto im Chat lesbar); dann den
+   neuen auf beiden Geräten eintragen.
    **Admin-PIN je Gerät** (Teil 2 von V2) wartet weiter auf "go PIN".
 3. **Paket V1 freigeben?** Drei kleine Sendestatus-Lücken, die
    ich vor dem Go-Live schließen würde (siehe Pakete). "go V1".
@@ -80,10 +79,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   Warum vorher: "Erneut senden" im Verlauf ist genau der Rettungsweg
   aus der Checkliste; c) betrifft den Einrichtungstag. Alle drei im
   Code bestätigt (1.12.).
-- **V2 Belegscan-Key + Admin-PIN aufs Handy:** Teil 1 (Belegscan
-  direkt an Anthropic) erledigt in Run 516; Rest: Key in die Handys,
-  Worker löschen, danach Worker-Weg aus dem Code. Teil 2 Admin-PIN je
-  Gerät wartet auf "go PIN".
+- **V2 Belegscan-Key + Admin-PIN aufs Handy:** Teil 1 erledigt
+  (Run 516 direkt an Anthropic, Run 520 Worker-Weg und Feld
+  "Service-URL" entfernt). Rest: Paco löscht den Worker bei
+  Cloudflare. Teil 2 Admin-PIN je Gerät wartet auf "go PIN".
 - **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
   NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
   (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
@@ -123,6 +122,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 520 ("go URL"): Feld "Service-URL" und Worker-Weg aus der
+  App entfernt; Belegscan nur noch mit Anthropic-Key. Mitgefunden und
+  behoben: Seit Run 516 zeigte Schritt 2 bei Key ungültig/Guthaben
+  leer/nicht eingerichtet/Zeitlimit fälschlich "Scan nicht lesbar".
 - 3.12. Run 519b: Ein Anthropic-Key für alle Standorte (Paco); Mail
   und Checkliste angepasst. Service-URL-Feld entfernen = Rest von V2,
   wartet auf "go URL".
@@ -303,6 +306,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 - Run 518: App startet, Handschrift in Schritt 3 da (Paco, 3.12.). OK.
 - Run 518a/b: Hilfe -> Weltkugel: 10 Flaggen sichtbar, Polski
   erreichbar, Dialog ohne Übersetzungs-Hinweis?
+- Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
+  Beleg-Scan funktioniert wie bisher?
 - Startmenü: Zeigt das SB-Handy "Handy nicht fertig eingerichtet"?
   Antippen, Liste notieren (sagt, was dort noch fehlt). (Run 511)
 - Android: Schritt 3 senden mit schlechtem Netz – kommt nach spätestens
@@ -316,8 +321,6 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   Änderungen speichern nur den Entwurf. Flurbocash bekommt den
   richtigen Kommentar (note), betroffen wäre nur die lokale Anzeige.
 - Eigene Admin-PIN pro Gerät (Audit A3)
-- (Überholt seit Run 516: Das Feld "Anthropic API-Key" wird jetzt
-  benutzt. Stattdessen soll das Feld "Service-URL" weg, siehe V2.)
 - Flutter-Version in deploy.yml anheben
 - Übrige Audit-Punkte aus TODO.md (B, C, E, F, G2)
 

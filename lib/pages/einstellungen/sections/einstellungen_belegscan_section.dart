@@ -5,15 +5,11 @@ import 'package:kino_bar_app/widgets/key_eingabefeld.dart';
 class EinstellungenBelegscanSection extends StatelessWidget {
   const EinstellungenBelegscanSection({
     super.key,
-    required this.belegScanUrlController,
     required this.anthropicApiKeyController,
-    required this.onBelegScanUrlGeaendert,
     required this.onAnthropicApiKeyGeaendert,
   });
 
-  final TextEditingController belegScanUrlController;
   final TextEditingController anthropicApiKeyController;
-  final VoidCallback onBelegScanUrlGeaendert;
   final VoidCallback onAnthropicApiKeyGeaendert;
 
   @override
@@ -31,18 +27,8 @@ class EinstellungenBelegscanSection extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: Colors.grey),
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-            child: TextField(
-              controller: belegScanUrlController,
-              decoration: const InputDecoration(
-                labelText: 'Service-URL (alt, leer lassen)',
-                helperText: 'Nur für Geräte ohne Anthropic-Key',
-                isDense: true,
-              ),
-              onChanged: (_) => onBelegScanUrlGeaendert(),
-            ),
-          ),
+          // Run 520: Feld "Service-URL" (alter Weg über den Cloudflare-
+          // Worker) entfernt, der Scan braucht nur noch den Key.
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             // Run 516: verdeckt wie der Flurbocash-Key; seit Run 517 per

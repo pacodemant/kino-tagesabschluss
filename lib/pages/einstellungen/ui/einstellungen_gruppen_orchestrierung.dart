@@ -21,9 +21,7 @@ class EinstellungenGruppenOrchestrierung {
     required Widget getraenkelisteInhalt,
     required bool pwaInstallVerfuegbar,
     required VoidCallback onPwaInstall,
-    required TextEditingController belegScanUrlController,
     required TextEditingController anthropicApiKeyController,
-    required VoidCallback onBelegScanUrlGeaendert,
     required VoidCallback onAnthropicApiKeyGeaendert,
     required String? standortModusKinoId,
     required ValueChanged<String?> onStandortModusGeaendert,
@@ -66,9 +64,7 @@ class EinstellungenGruppenOrchestrierung {
           ? EinstellungenPwaInstallSection(onInstall: onPwaInstall)
           : null,
       belegscan: EinstellungenBelegscanSection(
-        belegScanUrlController: belegScanUrlController,
         anthropicApiKeyController: anthropicApiKeyController,
-        onBelegScanUrlGeaendert: onBelegScanUrlGeaendert,
         onAnthropicApiKeyGeaendert: onAnthropicApiKeyGeaendert,
       ),
       standortAdmin: EinstellungenStandortAdminSection(
