@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 0.9.170+517
+version: 0.9.171+518
 
 environment:
   sdk: ^3.8.0
@@ -77,6 +77,18 @@ flutter:
     - assets/images/demo_people.png
     - assets/images/logo_apprev.png
     - assets/images/hilfe/
+    # Run 518: Schrift Caveat liegt in der App, statt sie zur Laufzeit von
+    # Google zu laden. Das Paket google_fonts findet die Dateien hier über
+    # den Dateinamen (Caveat-Regular/-Medium/-Bold.ttf).
+    - assets/fonts/caveat/
+
+  # Run 518: Grundschrift Roboto liegt in der App. Ohne diesen Eintrag lädt
+  # Flutter Web sie beim Start von fonts.gstatic.com (Google). Die Datei ist
+  # genau die, die Flutter sonst lädt (Roboto v32), nur als TTF.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/roboto/Roboto-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

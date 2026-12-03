@@ -16,7 +16,7 @@ const SZENARIEN = [
 
 (async () => {
   if (!fs.existsSync(path.join(buildOrdner, 'index.html'))) {
-    console.error(`Kein Web-Build gefunden: ${buildOrdner}\nErst bauen:  flutter build web --release`);
+    console.error(`Kein Web-Build gefunden: ${buildOrdner}\nErst bauen:  flutter build web --release --no-web-resources-cdn`);
     process.exit(2);
   }
   fs.rmSync(path.join(__dirname, 'output'), { recursive: true, force: true });

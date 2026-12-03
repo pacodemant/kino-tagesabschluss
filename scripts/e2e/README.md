@@ -17,7 +17,7 @@ einzeln, dieser Test prüft das Zusammenspiel im echten Browser.
 
 ## Ausführen
 
-    flutter build web --release        # im Projektordner
+    flutter build web --release --no-web-resources-cdn   # im Projektordner
     cd scripts/e2e
     npm install                        # nur beim ersten Mal
     npm test                           # dauert ca. 1,5 Minuten

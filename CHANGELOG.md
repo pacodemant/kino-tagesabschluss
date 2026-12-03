@@ -9,6 +9,14 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 518: App lädt beim Start nichts mehr von Google: Grafik-Engine
+  (CanvasKit) im Build, Schriften Roboto und Caveat in der App. Damit
+  braucht die App im Kino-WLAN nur Yannicks Server, Flurbocash und
+  Anthropic. Ausnahme: Hindi und Flaggen auf der Kurzeinstieg-Seite
+  (Schrift wird bei Bedarf weiter von Google geladen). Browser-Test mit
+  gesperrtem Internet: keine externe Anfrage, Szenario grün; 369 Tests
+  grün (neu: test/flutter_test_config.dart).
+
 - Run 517c: stand.md – Mail-Entwurf an Yannick geprüft und
   überarbeitet (Repo-Adresse, CORS Test-App, WLAN-Adressen, Live-Test
   nur nach Absprache, Prüftermin). Kein App-Code geändert.

@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 517c · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 518 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,12 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 518 ("go Google"): App lädt nichts mehr von Google
+  (CanvasKit im Build, Roboto + Caveat in der App). Getestet: Browser
+  mit gesperrtem Internet, E2E-Szenario grün, 369 Tests grün.
+  Google-Zeile aus dem Mail-Entwurf entfernt. Rest: Hindi/Flaggen auf
+  der Kurzeinstieg-Seite laden ihre Schrift weiter bei Bedarf von
+  Google (selten, App läuft auch ohne).
 - 3.12. Run 517c: Mail-Entwurf an Yannick geprüft und überarbeitet
   (Repo-Adresse fehlte, Holen/Ausliefern getrennt, CORS Test-App,
   WLAN-Adressen, Live-Test nur nach Absprache, Prüftermin 5.1.).
@@ -216,7 +222,8 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ## Hinweise für den Wiedereinstieg
 
-- Browser-Test: `flutter build web --release`, dann
+- Browser-Test: `flutter build web --release --no-web-resources-cdn`,
+  dann
   `cd scripts/e2e && npm test` (ca. 1,5 Min.). Seit Run 511 wieder
   vollständig grün. Achtung: einmal war build/web direkt nach dem Bauen
   verschwunden (Ursache unklar, evtl. VS Code); dann einfach neu bauen.
@@ -269,6 +276,9 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Handy-Test-Termin (wird gesammelt)
 
+- Nach Run 518: Startet die App wie gewohnt, und stehen die Zahlen in
+  Schritt 3 weiter in Handschrift? (Grafik-Engine und Schriften kommen
+  jetzt vom App-Server statt von Google.)
 - Startmenü: Zeigt das SB-Handy "Handy nicht fertig eingerichtet"?
   Antippen, Liste notieren (sagt, was dort noch fehlt). (Run 511)
 - Android: Schritt 3 senden mit schlechtem Netz – kommt nach spätestens
@@ -335,10 +345,8 @@ live gehen können, brauche ich noch vier Dinge von dir:
    genannt hast, deshalb frage ich lieber noch mal: Welche
    Live-location_ids haben SB, AT und BT?
    Und zum internen WLAN: Die Handys müssen dort diese Adressen
-   erreichen: kassenabrechnung.c137-prime.de, Flurbocash,
-   api.anthropic.com (Belegscan) sowie www.gstatic.com und
-   fonts.gstatic.com (Google, lädt Teile der App und eine Schrift).
-   Ist das in SB, AT und CO offen?
+   erreichen: kassenabrechnung.c137-prime.de, Flurbocash und
+   api.anthropic.com (Belegscan). Ist das in SB, AT und CO offen?
 
 3. Smartphones für AT und CO: Welches Modell, und wann sind sie da?
    Bekommt die SB auch ein neues?

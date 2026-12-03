@@ -34,7 +34,9 @@ jobs:
         run: flutter pub get
 
       - name: Build web
-        run: flutter build web --release --base-href /kino-tagesabschluss/
+        # --no-web-resources-cdn: Grafik-Engine (CanvasKit) in den Build
+        # packen statt von www.gstatic.com (Google) zu laden (Run 518).
+        run: flutter build web --release --no-web-resources-cdn --base-href /kino-tagesabschluss/
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

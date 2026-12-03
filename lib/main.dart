@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:kino_bar_app/models/kino.dart';
@@ -32,6 +33,11 @@ import 'package:kino_bar_app/utils/route_observer.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Run 518: Schrift Caveat nur aus den App-Dateien (assets/fonts/caveat/),
+  // nie zur Laufzeit von Google laden. Die App soll im Kino-WLAN nur
+  // Yannicks Server, Flurbocash und Anthropic brauchen.
+  GoogleFonts.config.allowRuntimeFetching = false;
 
   // Layout-Debugging: zeichnet Begrenzungslinien um jede Layout-Box
   // (Tabellen, Zellen, Padding). Nur im Debug-Build UND nicht im Web-

@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.170 · Run 517
+Version: 0.9.171 · Run 518
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,17 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 517)
+## Laufender Entwicklungsstand (Run 518)
+
+- Run 518: App lädt nichts mehr von Google. CanvasKit liegt im Build
+  (`flutter build web --no-web-resources-cdn`, auch in deploy.yml und
+  E2E). Roboto v32 als Asset-Schrift (pubspec fonts, Familie Roboto;
+  sonst lädt die Engine sie von fonts.gstatic.com). Caveat 400/500/700
+  in assets/fonts/caveat/, `GoogleFonts.config.allowRuntimeFetching =
+  false` in main(). test/flutter_test_config.dart lädt Caveat vor allen
+  Tests vor. Rest-Weg zu Google: Fallback-Schriften für Zeichen, die
+  Roboto fehlen (Hindi und Flaggen in kurzeinstieg_seite.dart), lädt
+  die Engine weiter bei Bedarf von fonts.gstatic.com.
 
 - Run 517: lib/widgets/key_eingabefeld.dart (KeyEingabefeld): verdecktes
   Feld mit Augen-Symbol, Zustand nur im Widget (beim Verlassen wieder
@@ -1605,7 +1615,7 @@ Zu Beginn einer neuen Session:
 `scripts/e2e/` spielt die gebaute Web-App in Chrome durch (Handy-Fenster):
 Abrechnung Schritt 1 bis 4 mit Wechselgeldentnahme, Wechselgeldprüfung am
 selben Tag, am nächsten Morgen (Browser-Uhr verstellt) und nach Neuladen.
-Aufruf: `flutter build web --release`, dann `cd scripts/e2e && npm install &&
+Aufruf: `flutter build web --release --no-web-resources-cdn`, dann `cd scripts/e2e && npm install &&
 npm test`. Details, Grenzen und Klickpunkte: `scripts/e2e/README.md`. Eigene
 `package.json` (Playwright), `pubspec.yaml` bleibt unberührt. Nach größeren
 Änderungen an Abrechnung oder Wechselgeldprüfung laufen lassen; er ersetzt
