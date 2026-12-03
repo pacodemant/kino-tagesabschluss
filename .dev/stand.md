@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 519 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 519a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 519a: Mail-Entwurf: Absatz Kino-Konto Anthropic (3 Keys,
+  ohne Eile). Live-Keys kommen per Mail (Paco, wie bisher).
 - 3.12. Run 519 ("go Build"): deploy.yml in zwei Jobs (bauen, dann
   veröffentlichen). Ursache des Artefakt-Fehlers geklärt: Paket war
   hochgeladen, Paketliste < 1 s später noch nicht aktuell; erst seit
@@ -319,6 +321,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Mail an Yannick (Entwurf, von Paco zu senden)
 
+Belegscan-Konto ergänzt 3.12. (Run 519a, nur Key nötig, keine
+Service-URL: mit Key geht der Scan direkt an Anthropic).
 Punkt 1 gestrafft 3.12. (Run 518b).
 Gekürzt 3.12. (Run 518a): Lösch-Frage, Port-Klammer, "nicht sicher"-
 Satz, Begründungen, die Yannick kennt, und "Papier" raus.
@@ -363,6 +367,14 @@ live gehen können, brauche ich noch vier Dinge von dir:
    Die erste echte Abrechnung im Livesystem ist dann die vom 4.1.
    Hast du am 5.1. kurz Zeit, mit mir in Flurbocash nachzusehen, ob
    sie vollständig angekommen ist?
+
+Und noch etwas ohne Eile: Die App liest die EC-Belege per KI aus
+(Anthropic, ca. 1-2 Cent pro Beleg). Bisher läuft das über mein
+privates Konto, das überbrückt auch den Start. Auf Dauer sollte das
+Kino ein eigenes Konto haben: unter console.anthropic.com anlegen,
+etwas Guthaben aufladen (z. B. 10 Euro) und drei API-Keys erstellen,
+je einen für SB, AT und CO. Die Keys bitte an mich, ich trage sie in
+die Handys ein. Gern richte ich das Konto auch zusammen mit dir ein.
 
 Viele Grüße
 Paco
