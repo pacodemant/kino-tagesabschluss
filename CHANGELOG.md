@@ -9,6 +9,8 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524c: stand.md: PIN auf beiden Handys, Key-Rotation vorerst nicht.
+
 - Run 524b: Paco-Test vermerkt: eigene PIN 1929 funktioniert.
 
 - Run 524a: Start-PIN ist jetzt 1234 (statt 1929), damit 1929 als

@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 524b · gepflegt von Claude Code
+Stand: 4.12.2026 · Run 524c · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -23,10 +23,7 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    angekündigt ("schicke dir heute noch ne Mail", Yannick: "ok"). Der
    Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannick"), Punkt 4 nennt jetzt
    den 4.1. und bittet um die Daten bis ca. 18.12.
-2. **Anthropic-Key rotieren** (Worker ist gelöscht, 3.12.): bei
-   Gelegenheit neuen Key anlegen, auf beiden Handys eintragen, Scan
-   testen, dann den alten löschen (war am 2.12. auf einem Foto im Chat
-   lesbar).
+2. (Anthropic-Key rotieren: Paco verzichtet vorerst, 4.12.)
 3. (erledigt: "go V1" und "go PIN" am 3.12. gegeben)
 4. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
    Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
@@ -117,6 +114,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 4.12. Run 524c: PIN auf beiden Handys (SB + Paco). Key-Rotation:
+  Paco verzichtet vorerst. Mail-Fragen (github.io, WLAN, no-cache,
+  CORS) erklärt.
 - 3.12. Run 524b: Paco-Test: eigene PIN 1929 auf einem Handy
   festgelegt, funktioniert.
 - 3.12. Run 524a: Start-PIN 1234, damit Paco 1929 als eigene PIN
@@ -322,8 +322,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   erreichbar, Dialog ohne Übersetzungs-Hinweis?
 - Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
   Beleg-Scan funktioniert wie bisher?
-- Run 524/524a: PIN 1929 auf einem Handy festgelegt, funktioniert
-  (Paco, 3.12.). OK. Noch offen: das zweite Handy.
+- Run 524/524a: PIN 1929 auf beiden Handys festgelegt (Paco, 3./4.12.).
+  OK.
   Auf JEDEM Handy einmal Einstellungen -> Admin: Start-PIN
   1234 eingeben, eigene PIN festlegen (gut merken!). Danach öffnet nur
   noch die eigene PIN. Nicht "PIN vergessen?" antippen, das löscht
