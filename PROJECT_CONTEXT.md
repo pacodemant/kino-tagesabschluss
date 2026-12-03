@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.173 · Run 520
+Version: 0.9.174 · Run 521
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 520)
+## Laufender Entwicklungsstand (Run 521)
+
+- Run 521: BelegScanService erkennt das Anthropic-Monatslimit (eigenes
+  Limit: HTTP 400 "reached your specified ..."; Stufen-Obergrenze:
+  HTTP 429 error_code enforced_spend_limit_reached) und meldet
+  "Monatslimit für den Belegscan erreicht" (fuerNutzer).
 
 - Run 520: Belegscan nur noch mit Anthropic-Key (Pref
   'anthropic_api_key'); Service-URL/Worker-Weg, belegScanUrlPrefKey,

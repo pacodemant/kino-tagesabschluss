@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 521: Belegscan – bei erreichtem Anthropic-Monatslimit kommt
+  "Monatslimit für den Belegscan erreicht – bitte der Leitung Bescheid
+  geben" statt "HTTP 400" mit englischem Text. 3 neue Tests.
+
 - Run 520: Belegscan nur noch mit Anthropic-Key; Feld "Service-URL"
   und Weg über den Cloudflare-Worker entfernt. Behoben: Seit Run 516
   erschien bei "Key ungültig", "Guthaben aufgebraucht", "nicht

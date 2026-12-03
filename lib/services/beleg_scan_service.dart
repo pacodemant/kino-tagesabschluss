@@ -229,6 +229,19 @@ class BelegScanService {
             'geben. Beträge bitte manuell eingeben.',
             fuerNutzer: true);
       }
+      // Run 521: Monatslimit erreicht. Anthropic meldet ein selbst
+      // gesetztes Limit (Console → Spend limits) mit HTTP 400 und
+      // "You have reached your specified (workspace) API usage limits",
+      // die Obergrenze der Stufe mit HTTP 429 und error_code
+      // "enforced_spend_limit_reached" (Doku "Rate limits", 3.12.2026).
+      final String fehlerText = response.body.toLowerCase();
+      if (fehlerText.contains('reached your specified') ||
+          fehlerText.contains('enforced_spend_limit_reached')) {
+        throw BelegScanException(
+            'Monatslimit für den Belegscan erreicht – bitte der Leitung '
+            'Bescheid geben. Beträge bitte manuell eingeben.',
+            fuerNutzer: true);
+      }
       throw BelegScanException(
           'HTTP ${response.statusCode}: ${response.body}',
           fuerNutzer: true);

@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 520 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 521 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -122,6 +122,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 521: Belegscan meldet erreichtes Monatslimit verständlich.
+  Anthropic kennt nur Monatslimits, kein Tageslimit (Doku 3.12.);
+  Einrichtung des Kino-Kontos überlässt Paco Yannick.
 - 3.12. Run 520 ("go URL"): Feld "Service-URL" und Worker-Weg aus der
   App entfernt; Belegscan nur noch mit Anthropic-Key. Mitgefunden und
   behoben: Seit Run 516 zeigte Schritt 2 bei Key ungültig/Guthaben

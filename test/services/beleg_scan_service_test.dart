@@ -157,6 +157,52 @@ void main() {
     );
   });
 
+  for (final ({String fall, int status, String body}) limit
+      in <({String fall, int status, String body})>[
+    (
+      fall: 'eigenes Monatslimit (400)',
+      status: 400,
+      body: '{"type":"error","error":{"type":"invalid_request_error",'
+          '"message":"You have reached your specified API usage limits. '
+          'You will regain access on 2027-01-01 at 00:00 UTC."}}',
+    ),
+    (
+      fall: 'Workspace-Limit (400)',
+      status: 400,
+      body: '{"type":"error","error":{"type":"invalid_request_error",'
+          '"message":"You have reached your specified workspace API usage '
+          'limits."}}',
+    ),
+    (
+      fall: 'Obergrenze der Stufe (429)',
+      status: 429,
+      body: '{"type":"error","error":{"type":"rate_limit_error",'
+          '"message":"You have reached your API usage limits",'
+          '"details":{"error_code":"enforced_spend_limit_reached"}}}',
+    ),
+  ]) {
+    test('${limit.fall} -> Hinweis "Monatslimit erreicht" (Run 521)',
+        () async {
+      BelegScanService.httpPostUeberschreibung =
+          (Uri url, Map<String, String> headers, String body) async =>
+              http.Response(limit.body, limit.status);
+
+      await expectLater(
+        BelegScanService.scan(fakeBild()),
+        throwsA(
+          isA<BelegScanException>()
+              .having(
+                (BelegScanException e) => e.message,
+                'message',
+                contains('Monatslimit für den Belegscan erreicht'),
+              )
+              .having((BelegScanException e) => e.fuerNutzer, 'fuerNutzer',
+                  isTrue),
+        ),
+      );
+    });
+  }
+
   test('Guthaben leer -> Hinweis "Guthaben aufgebraucht" (Run 516)',
       () async {
     BelegScanService.httpPostUeberschreibung =
