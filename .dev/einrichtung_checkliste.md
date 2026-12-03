@@ -37,8 +37,8 @@ Startmenü → **Einstellungen** → **Admin** antippen, PIN eingeben.
       schon "Standard: 5", dann leer lassen.
 - [ ] **API-Key**: Live-Key dieses Standorts eintragen **(Yannick)**.
       Das Feld zeigt nur Punkte, deshalb am besten einfügen statt tippen.
-- [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, eigener
-      Key je Standort, z. B. "Kasse SB"). Einfügen statt tippen.
+- [ ] **Belegscan → Anthropic API-Key**: eintragen (von Paco, ein Key
+      für alle Standorte). Einfügen statt tippen.
       Feld **Service-URL (alt)** leer lassen.
 - [ ] **TIDs**: alle Kartenterminals des Standorts (SB 3, AT 1, CO 1),
       jeweils **Nr.** wie auf dem Gerät, **KK** anhaken, wenn das Gerät

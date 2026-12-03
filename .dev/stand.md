@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 519a · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 519b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 519b: Ein Anthropic-Key für alle Standorte (Paco); Mail
+  und Checkliste angepasst. Service-URL-Feld entfernen = Rest von V2,
+  wartet auf "go URL".
 - 3.12. Run 519a: Mail-Entwurf: Absatz Kino-Konto Anthropic (3 Keys,
   ohne Eile). Live-Keys kommen per Mail (Paco, wie bisher).
 - 3.12. Run 519 ("go Build"): deploy.yml in zwei Jobs (bauen, dann
@@ -313,8 +316,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   Änderungen speichern nur den Entwurf. Flurbocash bekommt den
   richtigen Kommentar (note), betroffen wäre nur die lokale Anzeige.
 - Eigene Admin-PIN pro Gerät (Audit A3)
-- Feld "Anthropic API-Key" (Einstellungen → Belegscan) wird gespeichert,
-  aber nirgends benutzt: entfernen.
+- (Überholt seit Run 516: Das Feld "Anthropic API-Key" wird jetzt
+  benutzt. Stattdessen soll das Feld "Service-URL" weg, siehe V2.)
 - Flutter-Version in deploy.yml anheben
 - Übrige Audit-Punkte aus TODO.md (B, C, E, F, G2)
 
@@ -373,9 +376,9 @@ Und noch etwas ohne Eile: Die App liest die EC-Belege per KI aus
 (Anthropic, ca. 1-2 Cent pro Beleg). Bisher läuft das über mein
 privates Konto, das überbrückt auch den Start. Auf Dauer sollte das
 Kino ein eigenes Konto haben: unter console.anthropic.com anlegen,
-etwas Guthaben aufladen (z. B. 10 Euro) und drei API-Keys erstellen,
-je einen für SB, AT und CO. Die Keys bitte an mich, ich trage sie in
-die Handys ein. Gern richte ich das Konto auch zusammen mit dir ein.
+etwas Guthaben aufladen (z. B. 10 Euro) und einen API-Key erstellen.
+Den Key bitte an mich, ich trage ihn in die Handys ein. Gern richte
+ich das Konto auch zusammen mit dir ein.
 
 Viele Grüße
 Paco

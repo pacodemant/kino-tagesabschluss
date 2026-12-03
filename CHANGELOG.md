@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 519b: stand.md + Einrichtungs-Checkliste – ein gemeinsamer
+  Anthropic-Key für alle Standorte (Paco). Kein App-Code geändert.
+
 - Run 519a: stand.md – Mail-Entwurf an Yannick um das Kino-Konto für
   den Belegscan ergänzt. Kein App-Code geändert.
 
