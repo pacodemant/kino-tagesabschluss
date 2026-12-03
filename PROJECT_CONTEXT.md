@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.171 · Run 518
+Version: 0.9.171 · Run 518a
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,16 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 518)
+## Laufender Entwicklungsstand (Run 518a)
+
+- Run 518a: Hilfe-Sprachmenü (kurzeinstieg_seite.dart) nur noch
+  lateinische/kyrillische Sprachen (Roboto reicht): de, en, fr, tr, it,
+  uk, ru, es, pt, pl. Flaggen aus Asset-Schrift "Flaggen"
+  (assets/fonts/flaggen/Flaggen.ttf, Ausschnitt aus Noto Color Emoji,
+  erzeugt mit scripts/flaggen_zuschnitt.py). Jeder "Bald verfügbar"-
+  Hinweis hat einen Übersetzungs-Hinweis. Menü scrollbar
+  (isScrollControlled), vorher war die letzte Sprache abgeschnitten.
+  Damit lädt die App nirgends mehr etwas von Google.
 
 - Run 518: App lädt nichts mehr von Google. CanvasKit liegt im Build
   (`flutter build web --no-web-resources-cdn`, auch in deploy.yml und
@@ -166,9 +175,9 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
   sonst lädt die Engine sie von fonts.gstatic.com). Caveat 400/500/700
   in assets/fonts/caveat/, `GoogleFonts.config.allowRuntimeFetching =
   false` in main(). test/flutter_test_config.dart lädt Caveat vor allen
-  Tests vor. Rest-Weg zu Google: Fallback-Schriften für Zeichen, die
-  Roboto fehlen (Hindi und Flaggen in kurzeinstieg_seite.dart), lädt
-  die Engine weiter bei Bedarf von fonts.gstatic.com.
+  Tests vor. Rest-Weg zu Google (Hindi, Flaggen) in 518a beseitigt.
+  Neue Zeichen außerhalb Roboto würde die Engine weiter bei Bedarf von
+  fonts.gstatic.com laden.
 
 - Run 517: lib/widgets/key_eingabefeld.dart (KeyEingabefeld): verdecktes
   Feld mit Augen-Symbol, Zustand nur im Widget (beim Verlassen wieder

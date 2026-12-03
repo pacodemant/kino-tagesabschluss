@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 518a: Hilfe-Sprachmenü: Hindi raus, Russisch und Polnisch neu,
+  Flaggen aus einer eigenen kleinen Schrift in der App (99 KB) statt
+  von Google. Jeder Hinweis sagt, dass maschinell übersetzt wurde.
+  Menü scrollbar, vorher war die letzte Sprache abgeschnitten. Neuer
+  Widget-Test (3 Fälle), 372 Tests grün. Mail-Entwurf an Yannick
+  gekürzt.
+
 - Run 518: App lädt beim Start nichts mehr von Google: Grafik-Engine
   (CanvasKit) im Build, Schriften Roboto und Caveat in der App. Damit
   braucht die App im Kino-WLAN nur Yannicks Server, Flurbocash und

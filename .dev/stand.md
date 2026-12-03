@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 518 · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 518a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -123,6 +123,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 518a: Hilfe-Sprachmenü: 10 Sprachen (de en fr tr it uk ru
+  es pt pl), Flaggen aus eigener Schrift in der App, Hinweis
+  "maschinell übersetzt", Menü scrollbar (letzte Sprache war
+  abgeschnitten). Jetzt lädt die App nirgends mehr etwas von Google.
+  Mail-Entwurf gekürzt. Stash-Kopie gelöscht (Paco).
 - 3.12. Run 518 ("go Google"): App lädt nichts mehr von Google
   (CanvasKit im Build, Roboto + Caveat in der App). Getestet: Browser
   mit gesperrtem Internet, E2E-Szenario grün, 369 Tests grün.
@@ -276,9 +281,9 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Handy-Test-Termin (wird gesammelt)
 
-- Nach Run 518: Startet die App wie gewohnt, und stehen die Zahlen in
-  Schritt 3 weiter in Handschrift? (Grafik-Engine und Schriften kommen
-  jetzt vom App-Server statt von Google.)
+- Run 518: App startet, Handschrift in Schritt 3 da (Paco, 3.12.). OK.
+- Run 518a: Hilfe -> Weltkugel: 10 Flaggen sichtbar, bis Polski
+  scrollbar?
 - Startmenü: Zeigt das SB-Handy "Handy nicht fertig eingerichtet"?
   Antippen, Liste notieren (sagt, was dort noch fehlt). (Run 511)
 - Android: Schritt 3 senden mit schlechtem Netz – kommt nach spätestens
@@ -302,6 +307,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Mail an Yannick (Entwurf, von Paco zu senden)
 
+Gekürzt 3.12. (Run 518a): Lösch-Frage, Port-Klammer, "nicht sicher"-
+Satz, Begründungen, die Yannick kennt, und "Papier" raus.
 Geprüft 3.12. (Run 517c): Repo-Adresse ergänzt, Holen/Ausliefern
 getrennt, CORS für Test-App, Verbindungen im internen WLAN,
 Widerspruch "Testversand" zu Phase 3 behoben, Termin für die
@@ -318,32 +325,26 @@ live gehen können, brauche ich noch vier Dinge von dir:
    ich als Release in mein GitHub-Repo:
    https://github.com/pacodemant/kino-tagesabschluss/releases
    Dein Server holt sie sich dort und liefert sie unter
-   https://kassenabrechnung.c137-prime.de aus. Das ist die Adresse,
-   die die Handys öffnen.
+   https://kassenabrechnung.c137-prime.de aus.
    Das Repo stelle ich nach dem Umzug auf privat. Für den Abruf
    bekommst du von mir einen Schlüssel, der nur dieses Repo lesen
    darf.
    Jedes Release enthält eine Datei kassenabrechnung-web.zip. Darin
    liegt der fertige Webordner (index.html direkt auf oberster
-   Ebene), gebaut für die Adresse ohne Unterordner. Den Inhalt
-   einfach ausliefern. Passt das so?
+   Ebene), gebaut für die Adresse ohne Unterordner. Passt das so?
    Zwei Fragen dazu: Kann dein Server ein dringendes Update auch
    sofort holen, nicht erst nachts? Und kannst du die neue Adresse in
    Flurbocash für Uploads freigeben (CORS), in der Sandbox und im
-   Livesystem? Sonst blockiert der Browser jeden Versand. Die
-   bisherige Freigabe für https://pacodemant.github.io bitte in der
+   Livesystem? Die bisherige Freigabe für https://pacodemant.github.io bitte in der
    Sandbox stehen lassen, darüber laufen weiter meine Tests.
    Kleine Bitte zum Server: index.html, flutter_bootstrap.js und
    main.dart.js mit "Cache-Control: no-cache" ausliefern, sonst
    kommen Updates auf den Handys verzögert an.
 
-2. Live-Zugangsdaten: die Live-URL von Flurbocash (über Port 443?
-   Port 666 ist im Gäste-WLAN gesperrt) und die Live-API-Keys für SB,
-   AT und CO.
+2. Live-Zugangsdaten: die Live-URL von Flurbocash und die
+   Live-API-Keys für SB, AT und CO.
    Außerdem die Live-location_ids: Von dir habe ich bisher nur GO (3)
-   und CO (5). Ich bin mir nicht sicher, ob du mir die übrigen schon
-   genannt hast, deshalb frage ich lieber noch mal: Welche
-   Live-location_ids haben SB, AT und BT?
+   und CO (5). Welche haben SB, AT und BT?
    Und zum internen WLAN: Die Handys müssen dort diese Adressen
    erreichen: kassenabrechnung.c137-prime.de, Flurbocash und
    api.anthropic.com (Belegscan). Ist das in SB, AT und CO offen?
@@ -357,10 +358,8 @@ live gehen können, brauche ich noch vier Dinge von dir:
    bis etwa 18.12. Klappt das? AT und CO folgen, sobald die Handys da
    sind.
    Die erste echte Abrechnung im Livesystem ist dann die vom 4.1.
-   (parallel noch auf Papier). Hast du am 5.1. kurz Zeit, mit mir in
-   Flurbocash nachzusehen, ob sie vollständig angekommen ist?
-   Falls du vorher lieber einen Testversand ins Livesystem willst:
-   Kannst du so eine Test-Abrechnung danach wieder löschen?
+   Hast du am 5.1. kurz Zeit, mit mir in Flurbocash nachzusehen, ob
+   sie vollständig angekommen ist?
 
 Viele Grüße
 Paco

@@ -7,7 +7,14 @@ import 'package:kino_bar_app/widgets/tagesabschluss_scaffold.dart';
 /// Sprachen fürs Flaggen-Menü der Hilfe-Seite (Auswahl noch ohne
 /// Funktion, siehe _zeigeSprachHinweis() — nur der "Bald verfügbar"-
 /// Hinweis ist bereits je Sprache übersetzt, nicht die Hilfe selbst.
-/// Übersetzungen sind nicht muttersprachlich geprüft.
+/// Die Übersetzungen sind maschinell; deshalb zeigt jeder Hinweis
+/// zusätzlich [uebersetzungsHinweis] (Run 518a).
+///
+/// Run 518a: Nur Sprachen in lateinischer oder kyrillischer Schrift —
+/// die deckt die mitgelieferte Roboto ab. Andere Schriftsysteme (z. B.
+/// Hindi, Arabisch) bräuchten eine eigene Schrift von Google. Neue
+/// Sprache = auch ihre Flagge in assets/fonts/flaggen/Flaggen.ttf
+/// aufnehmen (scripts/flaggen_zuschnitt.py), sonst fehlt die Flagge.
 class _Sprache {
   const _Sprache(
     this.flagge,
@@ -15,6 +22,7 @@ class _Sprache {
     this.hinweisTitel,
     this.hinweisText,
     this.hinweisButton,
+    this.uebersetzungsHinweis,
   );
 
   final String flagge;
@@ -22,64 +30,20 @@ class _Sprache {
   final String hinweisTitel;
   final String hinweisText;
   final String hinweisButton;
+  final String uebersetzungsHinweis;
 }
+
+/// Run 518a: Flaggen kommen aus der mitgelieferten Schrift "Flaggen"
+/// (Ausschnitt aus Noto Color Emoji, nur die Flaggen unten), nicht mehr
+/// zur Laufzeit von Google.
+const TextStyle _flaggenStil = TextStyle(fontFamily: 'Flaggen', fontSize: 24);
 
 /// Aktuell aktive Sprache — bis eine echte Übersetzung existiert
 /// immer Deutsch, da das die einzige tatsächlich verfügbare Sprache
 /// ist (siehe TODO.md "Hilfe-Übersetzung").
-const _Sprache _aktuelleSprache = _Sprache('🇩🇪', 'Deutsch', '', '', '');
+const _Sprache _aktuelleSprache = _Sprache('🇩🇪', 'Deutsch', '', '', '', '');
 
 const List<_Sprache> _verfuegbareSprachen = <_Sprache>[
-  _Sprache(
-    '🇹🇷',
-    'Türkçe',
-    'Yakında',
-    'Bu dil, Yardım bölümünün gelecek sürümlerinden birinde '
-        'eklenecek. Şu anda Yardım yalnızca Almanca olarak mevcut.',
-    'Anladım',
-  ),
-  _Sprache(
-    '🇺🇦',
-    'Українська',
-    'Незабаром',
-    'Ця мова з’явиться в одній з наступних версій довідки. Наразі '
-        'довідка доступна лише німецькою мовою.',
-    'Зрозуміло',
-  ),
-  _Sprache(
-    '🇪🇸',
-    'Español',
-    'Próximamente',
-    'Este idioma estará disponible en una de las próximas '
-        'versiones de la Ayuda. Por ahora, la Ayuda solo está '
-        'disponible en alemán.',
-    'Entendido',
-  ),
-  _Sprache(
-    '🇮🇹',
-    'Italiano',
-    'Presto disponibile',
-    'Questa lingua sarà disponibile in una delle prossime versioni '
-        'della Guida. Al momento la Guida è disponibile solo in '
-        'tedesco.',
-    'Capito',
-  ),
-  _Sprache(
-    '🇵🇹',
-    'Português',
-    'Brevemente',
-    'Este idioma estará disponível numa das próximas versões da '
-        'Ajuda. Por agora, a Ajuda só está disponível em alemão.',
-    'Entendi',
-  ),
-  _Sprache(
-    '🇮🇳',
-    'हिन्दी',
-    'जल्द उपलब्ध होगा',
-    'यह भाषा सहायता के किसी अगले संस्करण में उपलब्ध होगी। फिलहाल '
-        'सहायता केवल जर्मन भाषा में उपलब्ध है।',
-    'समझ गया',
-  ),
   _Sprache(
     '🇬🇧',
     'English',
@@ -88,6 +52,7 @@ const List<_Sprache> _verfuegbareSprachen = <_Sprache>[
         'of the Help section. For now, the Help is only available '
         'in German.',
     'Got it',
+    'Translated automatically – there may be small mistakes.',
   ),
   _Sprache(
     '🇫🇷',
@@ -97,6 +62,72 @@ const List<_Sprache> _verfuegbareSprachen = <_Sprache>[
         'l’Aide. Pour l’instant, l’Aide n’est disponible qu’en '
         'allemand.',
     'Compris',
+    'Traduction automatique – il peut y avoir de petites erreurs.',
+  ),
+  _Sprache(
+    '🇹🇷',
+    'Türkçe',
+    'Yakında',
+    'Bu dil, Yardım bölümünün gelecek sürümlerinden birinde '
+        'eklenecek. Şu anda Yardım yalnızca Almanca olarak mevcut.',
+    'Anladım',
+    'Otomatik çeviri – küçük hatalar olabilir.',
+  ),
+  _Sprache(
+    '🇮🇹',
+    'Italiano',
+    'Presto disponibile',
+    'Questa lingua sarà disponibile in una delle prossime versioni '
+        'della Guida. Al momento la Guida è disponibile solo in '
+        'tedesco.',
+    'Capito',
+    'Traduzione automatica – potrebbero esserci piccoli errori.',
+  ),
+  _Sprache(
+    '🇺🇦',
+    'Українська',
+    'Незабаром',
+    'Ця мова з’явиться в одній з наступних версій довідки. Наразі '
+        'довідка доступна лише німецькою мовою.',
+    'Зрозуміло',
+    'Автоматичний переклад – можливі невеликі помилки.',
+  ),
+  _Sprache(
+    '🇷🇺',
+    'Русский',
+    'Скоро',
+    'Этот язык появится в одной из следующих версий справки. Пока '
+        'справка доступна только на немецком языке.',
+    'Понятно',
+    'Автоматический перевод – возможны небольшие ошибки.',
+  ),
+  _Sprache(
+    '🇪🇸',
+    'Español',
+    'Próximamente',
+    'Este idioma estará disponible en una de las próximas '
+        'versiones de la Ayuda. Por ahora, la Ayuda solo está '
+        'disponible en alemán.',
+    'Entendido',
+    'Traducción automática: puede haber pequeños errores.',
+  ),
+  _Sprache(
+    '🇵🇹',
+    'Português',
+    'Brevemente',
+    'Este idioma estará disponível numa das próximas versões da '
+        'Ajuda. Por agora, a Ajuda só está disponível em alemão.',
+    'Entendi',
+    'Tradução automática – pode haver pequenos erros.',
+  ),
+  _Sprache(
+    '🇵🇱',
+    'Polski',
+    'Wkrótce',
+    'Ten język pojawi się w jednej z kolejnych wersji pomocy. Na '
+        'razie pomoc jest dostępna tylko po niemiecku.',
+    'Rozumiem',
+    'Tłumaczenie automatyczne – mogą zdarzyć się drobne błędy.',
   ),
 ];
 
@@ -182,47 +213,47 @@ class _KurzeinstiegSeiteState extends State<KurzeinstiegSeite> {
   }
 
   void _zeigeSprachauswahl(BuildContext context) {
+    // Run 518a: scrollbar und bis fast zur vollen Höhe — vorher war das
+    // Menü auf 9/16 der Bildschirmhöhe begrenzt, die letzte Sprache
+    // (Français) war abgeschnitten und nicht erreichbar.
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       builder: (BuildContext sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            const Padding(
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Sprache wählen',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Sprache wählen',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
               ),
-            ),
-            ListTile(
-              leading: Text(
-                _aktuelleSprache.flagge,
-                style: const TextStyle(fontSize: 24),
-              ),
-              title: Text(_aktuelleSprache.name),
-              subtitle: const Text('Aktuell aktiv'),
-              trailing: Icon(Icons.check, color: Colors.green.shade600),
-              onTap: () => Navigator.of(sheetContext).pop(),
-            ),
-            const Divider(height: 1),
-            for (final _Sprache sprache in _verfuegbareSprachen)
               ListTile(
-                leading: Text(
-                  sprache.flagge,
-                  style: const TextStyle(fontSize: 24),
-                ),
-                title: Text(sprache.name),
-                onTap: () {
-                  Navigator.of(sheetContext).pop();
-                  _zeigeSprachHinweis(context, sprache);
-                },
+                leading: Text(_aktuelleSprache.flagge, style: _flaggenStil),
+                title: Text(_aktuelleSprache.name),
+                subtitle: const Text('Aktuell aktiv'),
+                trailing: Icon(Icons.check, color: Colors.green.shade600),
+                onTap: () => Navigator.of(sheetContext).pop(),
               ),
-            const SizedBox(height: 8),
-          ],
+              const Divider(height: 1),
+              for (final _Sprache sprache in _verfuegbareSprachen)
+                ListTile(
+                  leading: Text(sprache.flagge, style: _flaggenStil),
+                  title: Text(sprache.name),
+                  onTap: () {
+                    Navigator.of(sheetContext).pop();
+                    _zeigeSprachHinweis(context, sprache);
+                  },
+                ),
+              const SizedBox(height: 8),
+            ],
+          ),
         ),
       ),
     );
@@ -232,7 +263,18 @@ class _KurzeinstiegSeiteState extends State<KurzeinstiegSeite> {
     zeigeInfoDialog(
       context,
       titel: sprache.hinweisTitel,
-      inhalt: Text(sprache.hinweisText),
+      inhalt: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(sprache.hinweisText),
+          const SizedBox(height: 12),
+          Text(
+            sprache.uebersetzungsHinweis,
+            style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
+          ),
+        ],
+      ),
       buttonText: sprache.hinweisButton,
     );
   }
