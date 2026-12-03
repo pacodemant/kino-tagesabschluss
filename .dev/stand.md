@@ -261,7 +261,8 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 Reihenfolge und Zeitpunkte (mit Paco besprochen 3.12.):
 
-- [ ]  Live-Zugangsdaten da: Live-URL, API-Keys SB/AT/CO,
+- [ ]  Live-Zugangsdaten da (kommen per Mail, Paco 3.12.): Live-URL,
+  API-Keys SB/AT/CO,
   Live-location_id SB + AT (CO = 5 bekannt)
 - [ ]  Yannick hat Server eingerichtet (kassenabrechnung.c137-prime.de)
   und die Adresse für Uploads freigegeben (CORS, Sandbox + Live)

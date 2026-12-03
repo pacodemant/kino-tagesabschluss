@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 519a: stand.md – Mail-Entwurf an Yannick um das Kino-Konto für
+  den Belegscan ergänzt. Kein App-Code geändert.
+
 - Run 519: GitHub-Build – Bauen und Veröffentlichen in zwei getrennten
   Jobs (wie GitHubs Pages-Vorlage). Behebt "No artifacts named
   github-pages": Das Paket war hochgeladen, die Paketliste aber
