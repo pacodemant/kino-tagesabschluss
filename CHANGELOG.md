@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 522a: Mail-Entwurf an Yannick (stand.md): Absatz zum
+  Kino-Anthropic-Konto ohne Einrichtungsschritte und Hilfe-Angebot.
+
 - Run 522: Einstellungen – Admin-Bereich in drei Gruppen mit gleicher
   Überschrift (Einrichtung, Flurbocash, Test & Diagnose) statt
   wechselnder Farbbänder. "Admin-Status halten" zu den Test-Werkzeugen,

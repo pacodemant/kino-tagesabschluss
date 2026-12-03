@@ -122,6 +122,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 522a: Mail-Entwurf: Absatz Kino-Anthropic-Konto ohne
+  Anleitung und ohne Hilfe-Angebot (Paco: Yannick ist ITler).
 - 3.12. Run 522: Einstellungen übersichtlicher (Paco-Nebenprompt):
   Admin-Bereich in Gruppen Einrichtung / Flurbocash / Test & Diagnose,
   Reset-Knopf mit Abstand ganz unten. Nur Layout, keine Funktion.
@@ -337,6 +339,8 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
 
 ## Mail an Yannick (Entwurf, von Paco zu senden)
 
+Kino-Konto-Absatz gekürzt 3.12. (Run 522a): keine Einrichtungsschritte
+und kein Hilfe-Angebot, Yannick ist ITler (Paco).
 Belegscan-Konto ergänzt 3.12. (Run 519a, nur Key nötig, keine
 Service-URL: mit Key geht der Scan direkt an Anthropic).
 Punkt 1 gestrafft 3.12. (Run 518b).
@@ -387,10 +391,8 @@ live gehen können, brauche ich noch vier Dinge von dir:
 Und noch etwas ohne Eile: Die App liest die EC-Belege per KI aus
 (Anthropic, ca. 1-2 Cent pro Beleg). Bisher läuft das über mein
 privates Konto, das überbrückt auch den Start. Auf Dauer sollte das
-Kino ein eigenes Konto haben: unter console.anthropic.com anlegen,
-etwas Guthaben aufladen (z. B. 10 Euro) und einen API-Key erstellen.
-Den Key bitte an mich, ich trage ihn in die Handys ein. Gern richte
-ich das Konto auch zusammen mit dir ein.
+Kino ein eigenes Konto haben. Ein API-Key reicht für alle Standorte;
+schick ihn mir einfach, dann trage ich ihn in die Handys ein.
 
 Viele Grüße
 Paco
