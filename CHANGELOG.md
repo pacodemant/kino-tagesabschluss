@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524d: Mail-Entwurf an Yannick: Grund für github.io in der
+  Sandbox ergänzt, WLAN-Frage auf einen Satz gekürzt.
+
 - Run 524c: stand.md: PIN auf beiden Handys, Key-Rotation vorerst nicht.
 
 - Run 524b: Paco-Test vermerkt: eigene PIN 1929 funktioniert.
