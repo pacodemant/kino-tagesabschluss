@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 3.12.2026 · Run 524a · gepflegt von Claude Code
+Stand: 3.12.2026 · Run 524b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -117,6 +117,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 3.12. Run 524b: Paco-Test: eigene PIN 1929 auf einem Handy
+  festgelegt, funktioniert.
 - 3.12. Run 524a: Start-PIN 1234, damit Paco 1929 als eigene PIN
   festlegen kann.
 - 3.12. Run 524 ("go PIN"): Admin-PIN je Gerät (Start-PIN nur zum
@@ -320,7 +322,9 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   erreichbar, Dialog ohne Übersetzungs-Hinweis?
 - Run 520: Einstellungen -> Belegscan: nur noch das Key-Feld? Ein
   Beleg-Scan funktioniert wie bisher?
-- Run 524: Auf JEDEM Handy einmal Einstellungen -> Admin: Start-PIN
+- Run 524/524a: PIN 1929 auf einem Handy festgelegt, funktioniert
+  (Paco, 3.12.). OK. Noch offen: das zweite Handy.
+  Auf JEDEM Handy einmal Einstellungen -> Admin: Start-PIN
   1234 eingeben, eigene PIN festlegen (gut merken!). Danach öffnet nur
   noch die eigene PIN. Nicht "PIN vergessen?" antippen, das löscht
   die Keys.
