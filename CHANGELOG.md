@@ -9,6 +9,8 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524e: stand.md: Mail an Yannick gesendet (4.12.).
+
 - Run 524d: Mail-Entwurf an Yannick: Grund für github.io in der
   Sandbox ergänzt, WLAN-Frage auf einen Satz gekürzt.
 

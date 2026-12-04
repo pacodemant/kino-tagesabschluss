@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 4.12.2026 · Run 524d · gepflegt von Claude Code
+Stand: 4.12.2026 · Run 524e · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -19,10 +19,7 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich von dir brauche
 
-1. **Mail an Yannick senden** – offen seit 25.11., am 2.12. von dir
-   angekündigt ("schicke dir heute noch ne Mail", Yannick: "ok"). Der
-   Engpass für alles Weitere. Entwurf ganz unten ("Mail an Yannick"), Punkt 4 nennt jetzt
-   den 4.1. und bittet um die Daten bis ca. 18.12.
+1. (erledigt: Mail an Yannick am 4.12. gesendet; Antwort abwarten)
 2. (Anthropic-Key rotieren: Paco verzichtet vorerst, 4.12.)
 3. (erledigt: "go V1" und "go PIN" am 3.12. gegeben)
 4. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
@@ -39,8 +36,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 ## ▶ Wir warten auf
 
 - Yannick: Live-URL, Live-API-Keys SB/AT/CO, location_id SB + AT,
-  Server kassenabrechnung.c137-prime.de, CORS-Freigabe. (Mail noch
-  nicht raus.)
+  Server kassenabrechnung.c137-prime.de, CORS-Freigabe, WLAN-Antwort,
+  Handy-Modelle, Termin 5.1. (Mail am 4.12. gesendet, bis ca. 18.12.)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
 
 ## ▶ Weitere offene Fäden (nicht App-Code)
@@ -114,6 +111,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 4.12. Run 524e: Mail an Yannick gesendet (Paco). Ab jetzt bei jedem
+  Session-Start auf Antwort prüfen; erbeten bis ca. 18.12.
 - 4.12. Run 524d: Mail-Entwurf: Grund für github.io in der Sandbox,
   WLAN-Frage gekürzt (Paco). Klargestellt per Yannick-Mail 15.7.: Das
   öffentliche WLAN "Bremer Filmkunsttheater" kam nicht an die Sandbox
@@ -276,7 +275,7 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
 
 ## Phase 2 – Paco (siehe oben "Was gerade gebraucht wird")
 
-- [ ]  Mail an Yannick gesendet
+- [x]  Mail an Yannick gesendet (4.12.)
 - [X]  Ausgabenlimit Anthropic gesetzt (Prepaid je 5 €, 26.11.)
 - [X]  Hosting-Variante entschieden: (a) GitHub-Release, Yannicks Server
   holt die Releases mit Leseschlüssel (Paco, 25.11.)
