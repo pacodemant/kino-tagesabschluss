@@ -154,6 +154,30 @@ Bei Bedarf hier weiter ergänzen, wenn Punkte in TODO.md abgehakt werden.
 
 ### A — Sensible Daten im öffentlichen Repo
 
+- [x] **A1 HOCH: Belegscan-Worker frei benutzbar?** Die Worker-Adresse
+      (kartenzahlungsbelegscan…workers.dev) steht in der Git-Historie
+      (Runs 313i–334, Code-Fallback vor Run 334). Die App schickt an
+      den Worker keinen Schlüssel (beleg_scan_service.dart, nur
+      content-type). Prüft der Worker selbst nichts, kann jeder, der
+      die Adresse findet, über ihn Claude-Anfragen auf Pacos
+      Anthropic-Konto stellen. Nicht verifiziert (Worker-Code liegt
+      nicht im Repo, nichts an den Worker gesendet). Wichtig: Eine
+      Web-App ohne eigenen Server kann kein Geheimnis verbergen — ein
+      Schlüssel in der App wäre ebenfalls öffentlich. Sofort ohne
+      Code möglich: Ausgabenlimit im Anthropic-Konto setzen,
+      Rate-Limit + Herkunftsprüfung (Origin) im Worker, ggf. Worker
+      unter neuem Namen anlegen.
+      Stand Run 516: Scan geht mit Key direkt an Anthropic, Worker nur
+      noch Übergang. Erledigt, sobald alle aktiven Handys einen Key
+      haben und Paco den Worker bei Cloudflare gelöscht hat. Danach
+      Worker-Weg und Feld "Service-URL" aus dem Code entfernen.
+      Stand Run 520: Code-Teil erledigt (Worker-Weg und Feld entfernt,
+      beide Handys haben den Key). Offen nur noch: Paco löscht den
+      Worker bei Cloudflare, dann diesen Punkt nach TODO_ERLEDIGT.md.
+      ERLEDIGT (abgeglichen Run 524f): Paco hat den Worker am 3.12.
+      bei Cloudflare gelöscht; Belegscan danach getestet, läuft direkt
+      mit Anthropic-Key.
+
 - [x] **A3 MITTEL: Admin-PIN im Code** `1929` fest in
       einstellungen_seite.dart:436 und in CHANGELOG.md,
       PROJECT_CONTEXT.md, TODO_ERLEDIGT.md — öffentlich und in der

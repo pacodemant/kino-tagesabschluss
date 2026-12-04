@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 4.12.2026 · Run 524e · gepflegt von Claude Code
+Stand: 4.12.2026 · Run 524f · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -14,20 +14,30 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 - **App:** für den Go-Live fertig (Phase 1, Runs 508–514). Es fehlen
   nur Dinge von außen: Live-Zugangsdaten + Server von Yannick, Handys
   für AT/CO.
-- **Test-App (GitHub Pages):** Build läuft wieder (Run 515), zeigt
-  Version 0.9.168.
+- **Test-App (GitHub Pages):** Build läuft (zuletzt grün: Run 524e,
+  4.12.), Version 0.9.177.
 
 ## ▶ Was ich von dir brauche
 
-1. (erledigt: Mail an Yannick am 4.12. gesendet; Antwort abwarten)
-2. (Anthropic-Key rotieren: Paco verzichtet vorerst, 4.12.)
-3. (erledigt: "go V1" und "go PIN" am 3.12. gegeben)
-4. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
+1. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
    Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
    kostet es nur Geld. Danach in den Repo-Einstellungen prüfen, dass
    Pages weiterläuft (Claude prüft mit).
-5. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
+2. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
    sagen, welche bleiben sollen. Nicht eilig.
+3. **Fehler-Audit starten** (vereinbart 4.12.): lokale Nacht-Session
+   (Paco startet sie selbst, vermutlich 4.12. spätabends), nur lesen,
+   Fundliste nach .dev/audit_2026-12.md. Cloud wäre auch möglich
+   (dann Fundliste nur im Chat, Repo ist öffentlich). Bereiche a) Senden/
+   Sendestatus b) Beträge c) Speichern/Tageswechsel d) Rest.
+   Spätestens bis 12.12., damit Fixes + Handytests vor dem 4.1.
+   passen. Claude erinnert bei jedem Session-Start, bis es gelaufen
+   ist.
+4. **Persönliche Frage 6.6 im öffentlichen Repo** (gefunden 4.12.
+   beim Sessions-Aufräumen): Gesundheitsangabe steht seit Run 504
+   (3.11.) in fragen_yannick.md + fragen_yannick_nov3mi.md auf GitHub.
+   Entscheidung: neutral umformulieren ("go 6.6") oder lassen bis
+   Repo privat. Historie bleibt bis zum Privatmachen sichtbar.
 
 ## ▶ Was ich als Nächstes mache
 
@@ -39,6 +49,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
   Server kassenabrechnung.c137-prime.de, CORS-Freigabe, WLAN-Antwort,
   Handy-Modelle, Termin 5.1. (Mail am 4.12. gesendet, bis ca. 18.12.)
 - Smartphones für AT und CO: Modell und Termin unbekannt.
+- Mail an Yannick vom 4.12. im Wortlaut: .dev/flurbocash stuff/
+  mail_yannick_2026-12-04.md
 
 ## ▶ Weitere offene Fäden (nicht App-Code)
 
@@ -55,23 +67,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ### Vor dem Go-Live
 
-- **V1 Sendestatus-Lücken** – ERLEDIGT Run 523.
-  a) Grüner Haken im Startmenü wird nicht neu geprüft, wenn die App
-  nur im Hintergrund war (Haken vom Vortag bleibt stehen).
-  "Gesendet-Haken verschwindet nicht über den 5-Uhr-Knick"
-  b) "Erneut senden" im Verlauf setzt den grünen Haken im Startmenü
-  nicht; ein Fehlversuch für einen ALTEN Tag färbt HEUTE rot.
-  "Gesendet-Status aus einer Quelle" (nur diese 2 Lücken)
-  c) "testdaten"-Kommentar bleibt nach Ausschalten des Dev-Modus im
-  Entwurf stehen und würde echt mitgesendet.
-  "testdaten-Kommentar verschwindet nicht"
-  Warum vorher: "Erneut senden" im Verlauf ist genau der Rettungsweg
-  aus der Checkliste; c) betrifft den Einrichtungstag. Alle drei im
-  Code bestätigt (1.12.).
-- **V2 Belegscan-Key + Admin-PIN aufs Handy:** Teil 1 erledigt
-  (Run 516 direkt an Anthropic, Run 520 Worker-Weg und Feld
-  "Service-URL" entfernt, Worker von Paco gelöscht 3.12.). Teil 2
-  Admin-PIN je Gerät: ERLEDIGT Run 524.
+- **V1 Sendestatus-Lücken** – ERLEDIGT Run 523 (Details: CHANGELOG).
+- **V2 Belegscan-Key + Admin-PIN aufs Handy** – ERLEDIGT Runs 516–524
+  (Details: CHANGELOG).
 - **V3 Umzug** (= Phase 3 unten): Release für die neue Adresse.
   NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
   (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
@@ -86,7 +84,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   Fehlerbehandlung, toter Hive-Code Getränkeliste, try/catch
   Zahlungsarten.
 - **N3 Verlauf:** JSON-Knopf, Unterkategorien klappbar, Kartenarten
-  pro Beleg, Verlauf löschen (Dev). Dazu Audit C4 Aufbewahrung
+  pro Beleg, Verlauf löschen (Dev), "Kommentar nach Öffnen von
+  Schritt 3 im Verlauf?" (Fund Run 512). Dazu Audit C4 Aufbewahrung
   (braucht deine Entscheidung: wie lange bleiben Einträge?).
 - **N4 Bar Tabak + Gondel:** zwei Startseiten-Buttons, 2-Settlement-
   Logik, Hinweis "2. Abrechnung Soll niedriger", Gondel-Abrechnung.
@@ -111,6 +110,14 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 4.12. Run 524f: Doku-Run stand.md/TODO.md entdoppelt (Paco "go").
+  Mail-Entwurf nach .dev/flurbocash stuff/mail_yannick_2026-12-04.md,
+  Abschnitt "Nach dem Go-Live (bewusst zurückgestellt)" aufgelöst
+  (Fund Run 512 jetzt in TODO.md + Paket N3), V1/V2 gekürzt,
+  erledigte Paco-Aufgaben raus. TODO.md: Wartet-Block nur noch
+  Verweis hierher, Kopf ohne Run-Nummer (AGENTS.md angepasst), A1
+  Worker nach TODO_ERLEDIGT.md. Verlauf blieb, ist komplett jünger
+  als 2 Wochen.
 - 4.12. Run 524e: Mail an Yannick gesendet (Paco). Ab jetzt bei jedem
   Session-Start auf Antwort prüfen; erbeten bis ca. 18.12.
 - 4.12. Run 524d: Mail-Entwurf: Grund für github.io in der Sandbox,
@@ -232,8 +239,14 @@ Projektleitung (Paco, 1.12.2026, "go Projekt"):
   und Build-Status und gibt Paco ZUERST die Lage in max. 10 Zeilen.
 - Nach jedem Schritt: Kopf dieser Datei aktualisieren (Lage, Paco-
   Aufgaben mit "offen seit", nächster Schritt, Verlauf).
-- TODO.md ist das Archiv aller Ideen/Punkte; welche als Nächstes
-  drankommen, steht hier unter "Pakete".
+- Rollen (Run 524f): TODO.md = WAS es gibt (alle offenen Punkte mit
+  Details). stand.md = WANN, WER, WORAUF wir warten (Lage, Pakete,
+  Paco-Aufgaben). Wartet-auf-Yannick steht nur hier, nicht in
+  TODO.md. Neue Funde kommen nach TODO.md, hier nur als Verweis in
+  einem Paket.
+- Verlauf unten: Einträge älter als 2 Wochen beim Session-Start
+  löschen (stehen im CHANGELOG). Erledigte Pakete auf eine Zeile
+  kürzen.
 
 ## Technische Leitplanken für diesen Plan
 
@@ -340,74 +353,3 @@ oder Rückkehr) und lädt nur im Startmenü/Kinoauswahl neu.
   Antippen, Liste notieren (sagt, was dort noch fehlt). (Run 511)
 - Android: Schritt 3 senden mit schlechtem Netz – kommt nach spätestens
   90 s die Meldung statt endlosem Ladekreis? (Run 510)
-
-## Nach dem Go-Live (bewusst zurückgestellt)
-
-- ZU PRÜFEN (Fund Run 512, nicht verifiziert): Bekommt der
-  Verlaufseintrag einen Kommentar, der erst NACH dem Öffnen von
-  Schritt 3 getippt wird? Auto-Save läuft beim Öffnen, Kommentar-
-  Änderungen speichern nur den Entwurf. Flurbocash bekommt den
-  richtigen Kommentar (note), betroffen wäre nur die lokale Anzeige.
-- Eigene Admin-PIN pro Gerät (Audit A3)
-- Flutter-Version in deploy.yml anheben
-- Übrige Audit-Punkte aus TODO.md (B, C, E, F, G2)
-
----
-
-## Mail an Yannick (Entwurf, von Paco zu senden)
-
-github.io-Grund ergänzt, WLAN-Frage auf einen Satz gekürzt 4.12.
-(Run 524d).
-Kino-Konto-Absatz gekürzt 3.12. (Run 522a): keine Einrichtungsschritte
-und kein Hilfe-Angebot, Yannick ist ITler (Paco).
-Belegscan-Konto ergänzt 3.12. (Run 519a, nur Key nötig, keine
-Service-URL: mit Key geht der Scan direkt an Anthropic).
-Punkt 1 gestrafft 3.12. (Run 518b).
-Gekürzt 3.12. (Run 518a): Lösch-Frage, Port-Klammer, "nicht sicher"-
-Satz, Begründungen, die Yannick kennt, und "Papier" raus.
-Geprüft 3.12. (Run 517c): Repo-Adresse ergänzt, Holen/Ausliefern
-getrennt, CORS für Test-App, Verbindungen im internen WLAN,
-Widerspruch "Testversand" zu Phase 3 behoben, Termin für die
-gemeinsame Prüfung am 4./5.1.
-
-Betreff: Kassenabrechnung – was für den Start noch fehlt
-
-Hallo Yannick,
-
-die App ist für den Start in SB, AT und CO so weit fertig. Damit wir
-live gehen können, brauche ich noch vier Dinge von dir:
-
-1. Hosting: Ich nehme deinen Vorschlag (a). Die Releases liegen hier:
-   https://github.com/pacodemant/kino-tagesabschluss/releases
-   Jedes enthält kassenabrechnung-web.zip mit dem fertigen Webordner
-   (index.html oben), gebaut für https://kassenabrechnung.c137-prime.de/.
-   Das Repo wird später privat, dann bekommst du einen Leseschlüssel.
-   Dazu drei Fragen bzw. Bitten:
-
-   - Geht ein dringendes Update auch sofort statt erst nachts?
-   - Gibst du die neue Adresse in Flurbocash für CORS frei (Sandbox
-     und Live)? pacodemant.github.io bitte in der Sandbox zusätzlich
-     freigegeben lassen (dort teste ich neue Versionen).
-   - index.html, flutter_bootstrap.js und main.dart.js bitte mit
-     "Cache-Control: no-cache" ausliefern.
-2. Live-Zugangsdaten: die Live-URL von Flurbocash und die
-   Live-API-Keys für SB, AT und CO.
-   Außerdem die Live-location_ids: Von dir habe ich bisher nur GO (3)
-   und CO (5). Welche haben SB, AT und BT?
-   Kommen die Handys im Schauburg-AP an allen drei Standorten an
-   kassenabrechnung.c137-prime.de, Flurbocash (live) und
-   api.anthropic.com?
-3. Smartphones für AT und CO: Welches Modell, und wann sind sie da?
-   Bekommt die SB auch ein neues?
-4. Termin: Wir haben Montag, den 4.1.2027 vereinbart. Damit ich die
-   Handys vorher in Ruhe einrichten und von der neuen Adresse aus
-   einen Testversand in die Sandbox machen kann, bräuchte ich 1 und 2
-   bis etwa 18.12. Klappt das? AT und CO folgen, sobald die Handys da
-   sind.
-   Die erste echte Abrechnung im Livesystem ist dann die vom 4.1.
-   Hast du am 5.1. kurz Zeit, mit mir in Flurbocash nachzusehen, ob
-   sie vollständig angekommen ist?
-
-Für die Beleg-Scans brauchst Du noch ein eigenes KI-Konto. Ein API-Key für alle Standorte reicht. Noch läuft es über meinen Account, das genügt noch bis zum Start im Januar.
-
-LG . Paco

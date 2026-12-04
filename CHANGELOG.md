@@ -9,6 +9,12 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524f: Doku: stand.md und TODO.md entdoppelt. Rollen: TODO.md =
+  alle offenen Punkte, stand.md = Lage/Pakete/Wartet-auf. Mail an
+  Yannick archiviert (.dev/flurbocash stuff/mail_yannick_2026-12-04.md),
+  TODO-Kopfzeile ohne Run-Nummer (AGENTS.md angepasst), Audit A1
+  (Worker) als erledigt nach TODO_ERLEDIGT.md.
+
 - Run 524e: stand.md: Mail an Yannick gesendet (4.12.).
 
 - Run 524d: Mail-Entwurf an Yannick: Grund für github.io in der

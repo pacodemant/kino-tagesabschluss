@@ -1,5 +1,5 @@
 # TODO — kino_bar_app
-Stand: Dezember 2026 · Run 524e · wird fortlaufend ergänzt
+Stand: Dezember 2026 · wird fortlaufend ergänzt
 
 Erledigte Punkte stehen nicht mehr hier, sondern in TODO_ERLEDIGT.md
 (gleiche Abschnittsstruktur) — sie werden bei jedem Run per Read
@@ -23,10 +23,8 @@ um Durcheinander zu vermeiden.
 
 ## 🔴 Blockiert — wartet auf IT (Yannick)
 
-- [ ] **Basis-URL Flurbocash-Server** HTTPS-Adresse der API.
-      Sandbox bekannt: https://sandbox.flurbocash.c137-prime.de:666
-      (wird aktuell für alle Tests genutzt). Ob das auch die
-      Produktiv-URL ist oder Yannick später eine andere gibt: offen.
+Was wir von Yannick brauchen (Live-URL, Keys, location_ids, Server
+usw.), steht nur noch in `.dev/stand.md` unter "Wir warten auf".
 
 ---
 
@@ -123,26 +121,7 @@ FC, parallele EC-Listen in Schritt 2) hier nur verwiesen.
 
 ### A — Sensible Daten im öffentlichen Repo
 
-- [ ] **A1 HOCH: Belegscan-Worker frei benutzbar?** Die Worker-Adresse
-      (kartenzahlungsbelegscan…workers.dev) steht in der Git-Historie
-      (Runs 313i–334, Code-Fallback vor Run 334). Die App schickt an
-      den Worker keinen Schlüssel (beleg_scan_service.dart, nur
-      content-type). Prüft der Worker selbst nichts, kann jeder, der
-      die Adresse findet, über ihn Claude-Anfragen auf Pacos
-      Anthropic-Konto stellen. Nicht verifiziert (Worker-Code liegt
-      nicht im Repo, nichts an den Worker gesendet). Wichtig: Eine
-      Web-App ohne eigenen Server kann kein Geheimnis verbergen — ein
-      Schlüssel in der App wäre ebenfalls öffentlich. Sofort ohne
-      Code möglich: Ausgabenlimit im Anthropic-Konto setzen,
-      Rate-Limit + Herkunftsprüfung (Origin) im Worker, ggf. Worker
-      unter neuem Namen anlegen.
-      Stand Run 516: Scan geht mit Key direkt an Anthropic, Worker nur
-      noch Übergang. Erledigt, sobald alle aktiven Handys einen Key
-      haben und Paco den Worker bei Cloudflare gelöscht hat. Danach
-      Worker-Weg und Feld "Service-URL" aus dem Code entfernen.
-      Stand Run 520: Code-Teil erledigt (Worker-Weg und Feld entfernt,
-      beide Handys haben den Key). Offen nur noch: Paco löscht den
-      Worker bei Cloudflare, dann diesen Punkt nach TODO_ERLEDIGT.md.
+(zurzeit keine offenen Punkte)
 
 ### B — Fehler, die abgefangen und verschluckt werden
 
@@ -593,6 +572,14 @@ Rechen- und Hilfslogik.
       project_zielplattform_android) möglich.
 
 ### Verlauf
+
+- [ ] **ZU PRÜFEN: Kommentar nach Öffnen von Schritt 3 im Verlauf?**
+      (Fund Run 512, nicht verifiziert; aus stand.md übernommen
+      Run 524f.) Bekommt der Verlaufseintrag einen Kommentar, der erst
+      NACH dem Öffnen von Schritt 3 getippt wird? Auto-Save läuft beim
+      Öffnen, Kommentar-Änderungen speichern nur den Entwurf.
+      Flurbocash bekommt den richtigen Kommentar (note), betroffen wäre
+      nur die lokale Anzeige.
 
 - [ ] **"JSON anzeigen"-Button im Dev-Modus auch in Verlauf-Detail**
       Existiert in tagesabschluss_schritt3_seite.dart bereits

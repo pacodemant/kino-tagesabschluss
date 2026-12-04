@@ -221,8 +221,10 @@ Inhalt:
     Einschränkung, Entfall), eine kurze Notiz hinter den Eintrag schreiben,
     damit TODO_ERLEDIGT.md dokumentiert was tatsächlich gemacht wurde.
     Keine anderen TODO.md-Inhalte umformulieren oder verschieben.
-    Kopfzeile (Zeile 2, „Stand: ... · Run NNN") bei jedem Run — auch
-    Sub-Runs — auf die aktuelle Run-Nummer aktualisieren.
+    Kopfzeile (Zeile 2) trägt seit Run 524f keine Run-Nummer mehr,
+    nur „Stand: Monat Jahr"; nicht bei jedem Run anfassen.
+    Was wir von Yannick brauchen, steht nur in .dev/stand.md
+    („Wir warten auf"), nicht in TODO.md.
   - PROJECT_CONTEXT.md: Kopfzeile (Version + Run), Entwicklungsstand und bei
     Bedarf betroffene Architekturabschnitte aktualisieren.
 
