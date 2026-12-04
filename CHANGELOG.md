@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 524f2: Doku: Auftrag für das Fehler-Audit vor dem Go-Live in
+  .dev/audit_auftrag.md abgelegt, stand.md verweist darauf.
+
 - Run 524f: Doku: stand.md und TODO.md entdoppelt. Rollen: TODO.md =
   alle offenen Punkte, stand.md = Lage/Pakete/Wartet-auf. Mail an
   Yannick archiviert (.dev/flurbocash stuff/mail_yannick_2026-12-04.md),

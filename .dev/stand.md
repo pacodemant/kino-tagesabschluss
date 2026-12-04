@@ -26,7 +26,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 2. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
    sagen, welche bleiben sollen. Nicht eilig.
 3. **Fehler-Audit starten** (vereinbart 4.12.): lokale Nacht-Session
-   (Paco startet sie selbst, vermutlich 4.12. spätabends), nur lesen,
+   (Paco startet sie selbst, vermutlich 4.12. spätabends; Auftrag
+   steht in .dev/audit_auftrag.md), nur lesen,
    Fundliste nach .dev/audit_2026-12.md. Cloud wäre auch möglich
    (dann Fundliste nur im Chat, Repo ist öffentlich). Bereiche a) Senden/
    Sendestatus b) Beträge c) Speichern/Tageswechsel d) Rest.
