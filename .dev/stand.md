@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 10.12.2026 · Run 526 · gepflegt von Claude Code
+Stand: 10.12.2026 · Run 527 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -38,7 +38,7 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich als Nächstes mache
 
-- Paket V4 weiter: nächster Run A1 (Zeitlimit), dann B1.
+- Paket V4 weiter: nächster Run B1 (Kartenart-Summe bei "Weiter").
 - Bei jedem Session-Start: Yannick-Mail und Build prüfen.
 
 ## ▶ Wir warten auf
@@ -77,8 +77,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   .dev/audit_2026-12.md; Reihenfolge mit Paco 10.12. festgelegt):
   A3 ERLEDIGT Run 525 (Startmenü meldet ungesendete Vortage) · A6
   ERLEDIGT Run 526 (Verlauf-Senden nur mit Schalter, älter als 7
-  Tage nur Admin) · A1 Zeitlimit
-  bricht Upload wirklich ab · B1 Kartenart-Summe schon bei "Weiter" ·
+  Tage nur Admin) · A1 ERLEDIGT Run
+  527 (Zeitlimit bricht Upload wirklich ab, PUT 180 s) · B1 Kartenart-Summe schon bei "Weiter" ·
   D1 Sandbox als Mangel (erst kurz vor dem Go-Live). Danach die
   übrigen Funde (Paco 10.12.: "die verbleibenden danach"). C1 als
   Regel in die Kurzanleitung, Code-Fix vorher mit Paco besprechen.
@@ -119,6 +119,8 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 10.12. Run 527: Audit A1 umgesetzt (Zeitlimit bricht FC-Anfrage
+  wirklich ab, PUT 180 s). Lokal, nicht gepusht.
 - 10.12. Run 526: Audit A6 umgesetzt (Verlauf-Senden: Schalter,
   7-Tage-Fenster, älter nur Admin). Lokal, nicht gepusht.
 - 10.12. Run 525: Audit A3 umgesetzt (Startmenü meldet ungesendete

@@ -515,6 +515,8 @@ Rechen- und Hilfslogik.
       TEILWEISE ERLEDIGT (Run 510): FC-Anfragen haben ein Zeitlimit von
       90 s (ApiUploadService.zeitlimit), danach Meldung wie bei
       fehlendem Netz ("nicht sicher übertragen", erneut senden).
+      Run 527 (Audit A1): Anfrage wird beim Zeitlimit wirklich
+      abgebrochen, PUT mit Fotos hat 180 s (zeitlimitSettlements).
       Run 513: Belegscan-Zeitlimit 60 s (BelegScanService.zeitlimit) mit
       Hinweis auf manuelle Eingabe. Offen: die beiden Kommentar-Vermerke.
 

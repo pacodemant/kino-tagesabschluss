@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.179 · Run 526
+Version: 0.9.180 · Run 527
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,12 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 526)
+## Laufender Entwicklungsstand (Run 527)
+
+- Run 527 (Audit A1): ApiUploadService._sendeMitAbbruch (ensure +
+  settlements): http.AbortableRequest, beim Zeitlimit abortTrigger ->
+  Abbruch, TimeoutException wie bisher. Neues zeitlimitSettlements
+  (180 s, @visibleForTesting) für den PUT; zeitlimit (90 s) für ensure.
 
 - Run 526 (Audit A6): VerlaufDetailSeite._erneuthSenden prüft zuerst
   FeatureFlags.apiUploadAktiv und UngesendeteAbrechnungen.

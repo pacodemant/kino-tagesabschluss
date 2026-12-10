@@ -32,6 +32,14 @@ class ApiUploadService {
   @visibleForTesting
   static Duration zeitlimit = const Duration(seconds: 90);
 
+  /// Höchstwartezeit für den PUT der Abrechnung mit Belegfotos (Run 527,
+  /// Audit A1): mehrere MB können bei schwachem Netz länger als 90 s
+  /// brauchen. Seit Run 527 wird die Anfrage beim Zeitlimit wirklich
+  /// abgebrochen (vorher lief sie im Browser weiter und kam teils doch an
+  /// -> erneutes Tippen legte eine zweite Abrechnung an).
+  @visibleForTesting
+  static Duration zeitlimitSettlements = const Duration(seconds: 180);
+
   static const String _zeitlimitText =
       'Keine Antwort von Flurbocash (Zeitüberschreitung).';
 
@@ -571,11 +579,7 @@ class ApiUploadService {
     final Map<String, String> headers = _headers(apiKey);
     final String daten = jsonEncode(ensureBody(abrechnung, locationId));
     try {
-      final http.Client? client = testClient;
-      response = await (client != null
-              ? client.post(uri, headers: headers, body: daten)
-              : http.post(uri, headers: headers, body: daten))
-          .timeout(zeitlimit);
+      response = await _sendeMitAbbruch('POST', uri, headers, daten, zeitlimit);
     } on TimeoutException {
       throw Exception(_zeitlimitText);
     } catch (e) {
@@ -583,6 +587,47 @@ class ApiUploadService {
     }
     _pruefeStatus(response);
     return jsonDecode(response.body) as Map<String, dynamic>;
+  }
+
+  /// Run 527 (Audit A1): Sendet [daten] und bricht die Anfrage nach
+  /// [limit] wirklich ab (http-Paket: AbortableRequest -> im Browser
+  /// AbortController.abort()). Vorher warf nur Future.timeout, der
+  /// Browser schickte weiter. Ist der Upload beim Abbruch noch nicht
+  /// vollständig, kommt bei FC nichts an und erneutes Senden ist sicher;
+  /// war er schon durch und nur die Antwort langsam, kann FC trotzdem
+  /// gespeichert haben (dann hilft nur eine Kennung auf FC-Seite).
+  /// Wirft bei Zeitüberschreitung eine [TimeoutException].
+  static Future<http.Response> _sendeMitAbbruch(
+    String methode,
+    Uri uri,
+    Map<String, String> headers,
+    String daten,
+    Duration limit,
+  ) async {
+    final Completer<void> abbruch = Completer<void>();
+    final http.AbortableRequest anfrage = http.AbortableRequest(
+      methode,
+      uri,
+      abortTrigger: abbruch.future,
+    )
+      ..headers.addAll(headers)
+      ..body = daten;
+    final http.Client client = testClient ?? http.Client();
+    final Future<http.Response> laufend = () async {
+      final http.StreamedResponse gestreamt = await client.send(anfrage);
+      return http.Response.fromStream(gestreamt);
+    }();
+    try {
+      return await laufend.timeout(limit);
+    } on TimeoutException {
+      if (!abbruch.isCompleted) abbruch.complete();
+      // Der abgebrochene Aufruf endet mit RequestAbortedException — die
+      // ist erwartet und darf nicht als unbehandelter Fehler auftauchen.
+      laufend.ignore();
+      rethrow;
+    } finally {
+      if (testClient == null) client.close();
+    }
   }
 
   static Future<Map<String, dynamic>?> _settlements(
@@ -597,11 +642,13 @@ class ApiUploadService {
     final Map<String, String> headers = _headers(apiKey);
     final String daten = jsonEncode(body);
     try {
-      final http.Client? client = testClient;
-      response = await (client != null
-              ? client.put(uri, headers: headers, body: daten)
-              : http.put(uri, headers: headers, body: daten))
-          .timeout(zeitlimit);
+      response = await _sendeMitAbbruch(
+        'PUT',
+        uri,
+        headers,
+        daten,
+        zeitlimitSettlements,
+      );
     } on TimeoutException {
       throw Exception(_zeitlimitText);
     } catch (e) {

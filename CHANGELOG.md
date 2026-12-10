@@ -9,6 +9,14 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 527: Flurbocash-Versand bricht beim Zeitlimit die Anfrage
+  wirklich ab (Audit A1; http AbortableRequest -> AbortController im
+  Browser), statt sie im Hintergrund weiterlaufen zu lassen. Damit
+  legt erneutes Tippen nach einem abgebrochenen Foto-Upload keine
+  zweite Abrechnung mehr an. PUT mit Belegfotos: Zeitlimit 180 s
+  (ensure weiter 90 s). Restfall (Upload fertig, nur Antwort
+  langsam) braucht eine Kennung auf FC-Seite. Lokal, nicht gepusht.
+
 - Run 526: "Jetzt senden"/"Erneut senden" im Verlauf (Audit A6):
   sendet nicht mehr bei ausgeschalteter Flurbocash-Anbindung (Popup
   "Senden ist ausgeschaltet"); Einträge älter als 7 Tage nur noch mit

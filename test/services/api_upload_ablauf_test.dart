@@ -103,6 +103,37 @@ http.Response _json(Map<String, dynamic> daten, [int code = 200]) =>
     http.Response(jsonEncode(daten), code,
         headers: <String, String>{'content-type': 'application/json'});
 
+/// Run 527 (Audit A1): FC, der bei [haengtBei] ('ensure' oder
+/// 'settlements') nie antwortet, aber wie der Browser-Client auf das
+/// Abbruch-Signal reagiert. Merkt sich, welche Anfragen abgebrochen wurden.
+class _HaengenderFcServer extends http.BaseClient {
+  _HaengenderFcServer({required this.haengtBei});
+
+  final String haengtBei;
+  final List<String> abgebrochen = <String>[];
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final String art =
+        request.url.path.endsWith('/ensure') ? 'ensure' : 'settlements';
+    if (art != haengtBei) {
+      return http.StreamedResponse(
+        Stream<List<int>>.value(
+          utf8.encode(jsonEncode(<String, dynamic>{'report_id': 42})),
+        ),
+        200,
+      );
+    }
+    if (request case http.Abortable(:final Future<void> abortTrigger?)) {
+      await abortTrigger;
+      abgebrochen.add(art);
+      throw http.RequestAbortedException(request.url);
+    }
+    // Nicht abbrechbar: hängt für immer (so verhielt es sich vor Run 527).
+    return Completer<http.StreamedResponse>().future;
+  }
+}
+
 void _sandboxKonfig({String kinoId = 'kino_01'}) {
   SharedPreferences.setMockInitialValues(<String, Object>{
     ApiUploadService.apiUploadUrlPrefKey: _url,
@@ -116,7 +147,35 @@ void main() {
   tearDown(() {
     ApiUploadService.testClient = null;
     ApiUploadService.zeitlimit = const Duration(seconds: 90);
+    ApiUploadService.zeitlimitSettlements = const Duration(seconds: 180);
   });
+
+  for (final String haengtBei in <String>['ensure', 'settlements']) {
+    test('Zeitlimit bei $haengtBei bricht die Anfrage wirklich ab (Run 527)',
+        () async {
+      _sandboxKonfig();
+      ApiUploadService.zeitlimit = const Duration(milliseconds: 50);
+      ApiUploadService.zeitlimitSettlements =
+          const Duration(milliseconds: 50);
+      final _HaengenderFcServer fc =
+          _HaengenderFcServer(haengtBei: haengtBei);
+      ApiUploadService.testClient = fc;
+
+      Object? fehler;
+      try {
+        await ApiUploadService.upload(_abrechnung());
+      } catch (e) {
+        fehler = e;
+      }
+      await Future<void>.delayed(Duration.zero);
+      expect(fehler.toString(), contains('Zeitüberschreitung'));
+      expect(fc.abgebrochen, <String>[haengtBei]);
+      expect(
+        await ApiUploadService.ladeTagesZuordnung('kino_01', _tag),
+        isNull,
+      );
+    });
+  }
 
   test('Erstversand: ensure + settlements, Nummer wird gemerkt', () async {
     _sandboxKonfig();
