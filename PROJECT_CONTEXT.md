@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.177 · Run 524f2
+Version: 0.9.178 · Run 525
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 524)
+## Laufender Entwicklungsstand (Run 525)
+
+- Run 525 (Audit A3): lib/domain/ungesendete_abrechnungen.dart
+  (UngesendeteAbrechnungen.fruehererTage: Verlauf je Tag ->
+  ungesendete Einträge der letzten 7 Tage vor dem logischen Tag).
+  StartmenueSeite lädt sie in _ladeDaten (nur bei
+  FeatureFlags.apiUploadAktiv) und zeigt _ungesendetHinweis.
 
 - Run 524: lib/services/admin_pin.dart (AdminPin: Pref
   admin_pin_geraet, pruefe() -> richtig/eigenePinFestlegen/falsch,

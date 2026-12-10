@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kino_bar_app/config/app_version.dart';
+import 'package:kino_bar_app/config/feature_flags.dart';
+import 'package:kino_bar_app/domain/ungesendete_abrechnungen.dart';
 import 'package:kino_bar_app/models/kino.dart';
 import 'package:kino_bar_app/models/tagesabschluss_final.dart';
 import 'package:kino_bar_app/theme/app_farben.dart';
@@ -9,6 +11,7 @@ import 'package:kino_bar_app/pages/einstellungen_seite.dart';
 import 'package:kino_bar_app/pages/kurzeinstieg_seite.dart';
 import 'package:kino_bar_app/pages/tagesabschluss_schritt1_seite.dart';
 import 'package:kino_bar_app/pages/uebertrag_umschlag_seite.dart';
+import 'package:kino_bar_app/pages/verlauf_detail_seite.dart';
 import 'package:kino_bar_app/pages/verlauf_seite.dart';
 import 'package:kino_bar_app/pages/getraenke_auffuellen_seite.dart';
 import 'package:kino_bar_app/pages/wechselgeld_pruefen_seite.dart';
@@ -42,6 +45,9 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
   bool _versandHeuteNichtBestaetigt = false;
   // Was auf diesem Gerät für den Standort noch fehlt (Run 511).
   List<String> _fehlendeEinrichtung = const <String>[];
+  // Ungesendete Abrechnungen früherer Tage (Run 525, Audit A3).
+  List<TagesabschlussFinal> _ungesendeteFruehereTage =
+      const <TagesabschlussFinal>[];
 
   Kino get kino => widget.kino;
 
@@ -101,6 +107,20 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
     } catch (_) {
       // Nur ein Hinweis — darf das Startmenü nie blockieren.
     }
+    List<TagesabschlussFinal> ungesendeteFruehereTage =
+        const <TagesabschlussFinal>[];
+    try {
+      // Ohne Flurbocash-Anbindung wird nie gesendet — dann kein Hinweis.
+      if (await FeatureFlags.apiUploadAktiv()) {
+        ungesendeteFruehereTage = UngesendeteAbrechnungen.fruehererTage(
+          await LokalerSpeicher.ladeFinaleTagesabschluesseNeuesteProTag(
+            kino.id,
+          ),
+        );
+      }
+    } catch (_) {
+      // Nur ein Hinweis — darf das Startmenü nie blockieren.
+    }
     if (!mounted) {
       return;
     }
@@ -121,6 +141,7 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
       _abrechnungHeuteGesendet = abrechnungHeuteGesendet;
       _versandHeuteNichtBestaetigt = versandHeuteNichtBestaetigt;
       _fehlendeEinrichtung = fehlendeEinrichtung;
+      _ungesendeteFruehereTage = ungesendeteFruehereTage;
     });
   }
 
@@ -182,6 +203,55 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
             Expanded(
               child: Text(
                 'Handy nicht fertig eingerichtet – antippen',
+                style: TextStyle(
+                  color: Colors.red.shade700,
+                  fontWeight: FontWeight.w600,
+                  decoration: TextDecoration.underline,
+                  decorationColor: Colors.red.shade700,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// Roter Hinweis auf nicht gesendete Abrechnungen früherer Tage (Run
+  /// 525, Audit A3). Eine Abrechnung: direkt deren Verlaufsseite mit
+  /// "Jetzt senden"; mehrere: der Verlauf. Beim Zurückkehren lädt
+  /// [didPopNext] neu, nach erfolgreichem Senden verschwindet der Hinweis.
+  Widget _ungesendetHinweis(BuildContext context) {
+    final List<TagesabschlussFinal> offen = _ungesendeteFruehereTage;
+    final String text;
+    if (offen.length == 1) {
+      final DateTime tag = offen.first.datum;
+      text = 'Abrechnung vom ${tag.day.toString().padLeft(2, '0')}.'
+          '${tag.month.toString().padLeft(2, '0')}. nicht gesendet '
+          '– antippen';
+    } else {
+      text = '${offen.length} Abrechnungen nicht gesendet – antippen';
+    }
+    return InkWell(
+      onTap: () {
+        if (offen.length == 1) {
+          Navigator.of(context).pushNamed(
+            VerlaufDetailSeite.routenName,
+            arguments: offen.first,
+          );
+        } else {
+          _oeffneVerlauf(context);
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: <Widget>[
+            Icon(Icons.error, color: Colors.red.shade700, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                text,
                 style: TextStyle(
                   color: Colors.red.shade700,
                   fontWeight: FontWeight.w600,
@@ -314,8 +384,11 @@ class _StartmenueSeiteState extends State<StartmenueSeite> with RouteAware {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
                 if (_fehlendeEinrichtung.isNotEmpty)
-                  _einrichtungsHinweis(context)
-                else
+                  _einrichtungsHinweis(context),
+                if (_ungesendeteFruehereTage.isNotEmpty)
+                  _ungesendetHinweis(context),
+                if (_fehlendeEinrichtung.isEmpty &&
+                    _ungesendeteFruehereTage.isEmpty)
                   const SizedBox(height: 8),
                 ElevatedButton(
                   onPressed: () => _oeffneTagesabschlussSchritt1(context),

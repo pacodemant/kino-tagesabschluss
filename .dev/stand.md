@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 4.12.2026 · Run 524f · gepflegt von Claude Code
+Stand: 10.12.2026 · Run 525 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -15,7 +15,9 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
   nur Dinge von außen: Live-Zugangsdaten + Server von Yannick, Handys
   für AT/CO.
 - **Test-App (GitHub Pages):** Build läuft (zuletzt grün: Run 524e,
-  4.12.), Version 0.9.177.
+  4.12.), Version 0.9.177. Ab Run 525 wird nur lokal committet, nicht
+  gepusht: Paco testet die Audit-Fixes erst auf dem iPhone, dann ein
+  gemeinsamer Push (Paco-Wunsch 10.12.).
 
 ## ▶ Was ich von dir brauche
 
@@ -25,15 +27,9 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
    Pages weiterläuft (Claude prüft mit).
 2. **Streichkandidaten** (siehe Pakete, unten): "streichen ok" oder
    sagen, welche bleiben sollen. Nicht eilig.
-3. **Fehler-Audit starten** (vereinbart 4.12.): lokale Nacht-Session
-   (Paco startet sie selbst, vermutlich 4.12. spätabends; Auftrag
-   steht in .dev/audit_auftrag.md), nur lesen,
-   Fundliste nach .dev/audit_2026-12.md. Cloud wäre auch möglich
-   (dann Fundliste nur im Chat, Repo ist öffentlich). Bereiche a) Senden/
-   Sendestatus b) Beträge c) Speichern/Tageswechsel d) Rest.
-   Spätestens bis 12.12., damit Fixes + Handytests vor dem 4.1.
-   passen. Claude erinnert bei jedem Session-Start, bis es gelaufen
-   ist.
+3. **Audit-Fixes auf dem iPhone testen** (Runs ab 525, lokal, nicht
+   gepusht). Testschritte stehen im jeweiligen Bericht. Danach sagst
+   du "push", und ich lade alles auf einmal hoch.
 4. **Persönliche Frage 6.6 im öffentlichen Repo** (gefunden 4.12.
    beim Sessions-Aufräumen): Gesundheitsangabe steht seit Run 504
    (3.11.) in fragen_yannick.md + fragen_yannick_nov3mi.md auf GitHub.
@@ -42,6 +38,7 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich als Nächstes mache
 
+- Paket V4 weiter: nächster Run A6 (Verlauf-Senden), dann A1, B1.
 - Bei jedem Session-Start: Yannick-Mail und Build prüfen.
 
 ## ▶ Wir warten auf
@@ -75,6 +72,16 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   NEU gefunden: Der QR-Code unten im Startmenü und in der Kinoauswahl
   (assets/images/qr_webapp_github.png) zeigt auf die GitHub-Adresse,
   muss auf die neue Adresse umgestellt werden.
+
+- **V4 Audit-Fixes ohne Yannick** (Audit 4./5.12., Liste in
+  .dev/audit_2026-12.md; Reihenfolge mit Paco 10.12. festgelegt):
+  A3 ERLEDIGT Run 525 (Startmenü meldet ungesendete Vortage) · A6
+  Verlauf-Senden nur mit Schalter und nur letzte Tage · A1 Zeitlimit
+  bricht Upload wirklich ab · B1 Kartenart-Summe schon bei "Weiter" ·
+  D1 Sandbox als Mangel (erst kurz vor dem Go-Live). Danach die
+  übrigen Funde (Paco 10.12.: "die verbleibenden danach"). C1 als
+  Regel in die Kurzanleitung, Code-Fix vorher mit Paco besprechen.
+  A2 wartet auf Yannick.
 
 ### Nach dem Go-Live (Vorschlag Reihenfolge)
 
@@ -111,6 +118,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
 
 ## ▶ Verlauf (neueste oben)
 
+- 10.12. Run 525: Audit A3 umgesetzt (Startmenü meldet ungesendete
+  Abrechnungen der letzten 7 Tage). Paco "go" für den Plan V4, nicht
+  pushen bis zum iPhone-Test. Audit-Datei mitcommittet.
+- 4./5.12. Fehler-Audit (nur lesen): 23 Funde, Top 10 oben in
+  .dev/audit_2026-12.md. flutter test 387 grün.
 - 4.12. Run 524f: Doku-Run stand.md/TODO.md entdoppelt (Paco "go").
   Mail-Entwurf nach .dev/flurbocash stuff/mail_yannick_2026-12-04.md,
   Abschnitt "Nach dem Go-Live (bewusst zurückgestellt)" aufgelöst

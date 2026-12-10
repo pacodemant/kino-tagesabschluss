@@ -9,6 +9,15 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 525: Startmenü meldet nicht gesendete Abrechnungen der letzten
+  7 Tage vor dem heutigen Abrechnungstag (Audit A3): rote Zeile
+  "Abrechnung vom TT.MM. nicht gesendet – antippen" (eine -> deren
+  Verlaufsseite mit "Jetzt senden", mehrere -> Verlauf). Nur bei
+  eingeschalteter Flurbocash-Anbindung. Regel in
+  lib/domain/ungesendete_abrechnungen.dart mit Unit-Test. Audit-Datei
+  .dev/audit_2026-12.md ins Repo aufgenommen. Lokal committet, noch
+  nicht gepusht (Paco testet erst auf dem iPhone).
+
 - Run 524f2: Doku: Auftrag für das Fehler-Audit vor dem Go-Live in
   .dev/audit_auftrag.md abgelegt, stand.md verweist darauf.
 
