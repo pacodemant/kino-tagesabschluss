@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:kino_bar_app/config/feature_flags.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
+import 'package:kino_bar_app/domain/ungesendete_abrechnungen.dart';
 import 'package:kino_bar_app/domain/usecases/stueckelung_konfiguration.dart';
 import 'package:kino_bar_app/models/kassenzeile.dart';
 import 'package:kino_bar_app/models/kino.dart';
@@ -83,6 +85,38 @@ class _VerlaufDetailSeiteState extends State<VerlaufDetailSeite> {
 
   Future<void> _erneuthSenden() async {
     if (_sendet) return;
+
+    // Run 526 (Audit A6): Schritt 3 sendet nur mit eingeschalteter
+    // Flurbocash-Anbindung — der Verlauf ging bisher trotzdem an die
+    // eingestellte Adresse.
+    if (!await FeatureFlags.apiUploadAktiv()) {
+      if (!mounted) return;
+      await zeigeInfoDialog(
+        context,
+        titel: 'Senden ist ausgeschaltet',
+        inhalt: const Text(
+          'Die Flurbocash-Anbindung ist auf diesem Handy ausgeschaltet. '
+          'Bitte der Leitung Bescheid geben.',
+        ),
+      );
+      return;
+    }
+    // Run 526 (Audit A6): Alte Einträge (z. B. aus der Testzeit) nicht
+    // versehentlich ins Livesystem — nur noch die Leitung (Admin) darf.
+    if (!UngesendeteAbrechnungen.imSendeZeitraum(widget.abschluss.datum) &&
+        !AdminSession.entsperrt) {
+      if (!mounted) return;
+      await zeigeInfoDialog(
+        context,
+        titel: 'Abrechnung zu alt',
+        inhalt: const Text(
+          'Abrechnungen, die älter als '
+          '${UngesendeteAbrechnungen.maxTageZurueck} Tage sind, kann nur '
+          'die Leitung senden. Bitte der Leitung Bescheid geben.',
+        ),
+      );
+      return;
+    }
 
     // Run 477: Hinweis, wenn für diesen Abrechnungstag schon bestätigt
     // gesendet wurde — FC überschreibt dann statt doppelt anzulegen.

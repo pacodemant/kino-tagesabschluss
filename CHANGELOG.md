@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 526: "Jetzt senden"/"Erneut senden" im Verlauf (Audit A6):
+  sendet nicht mehr bei ausgeschalteter Flurbocash-Anbindung (Popup
+  "Senden ist ausgeschaltet"); Einträge älter als 7 Tage nur noch mit
+  entsperrtem Admin (Popup "Abrechnung zu alt"). Regel
+  UngesendeteAbrechnungen.imSendeZeitraum, dasselbe 7-Tage-Fenster
+  wie der Startmenü-Hinweis aus Run 525. Lokal, nicht gepusht.
+
 - Run 525: Startmenü meldet nicht gesendete Abrechnungen der letzten
   7 Tage vor dem heutigen Abrechnungstag (Audit A3): rote Zeile
   "Abrechnung vom TT.MM. nicht gesendet – antippen" (eine -> deren

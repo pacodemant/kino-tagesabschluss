@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kino_bar_app/models/tagesabschluss_final.dart';
 import 'package:kino_bar_app/pages/verlauf_detail_seite.dart';
+import 'package:kino_bar_app/services/admin_session.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Erzeugt echte, dekodierbare PNG-Bytes (1x1 Pixel) zur Laufzeit —
@@ -244,5 +245,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Gesendet'), findsNothing);
     expect(find.text('Noch nicht gesendet'), findsOneWidget);
+  });
+
+  // Run 526 (Audit A6): Senden aus dem Verlauf beachtet den Schalter und
+  // das Alter des Eintrags. Der Testeintrag ist vom 26.08.2026, also
+  // älter als 7 Tage.
+  Future<void> tippeJetztSenden(WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: VerlaufDetailSeite(abschluss: abschluss())),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Jetzt senden'), 200);
+    await tester.tap(find.text('Jetzt senden'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('Schalter "Flurbocash-Anbindung" aus: kein Versand (Run 526)',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'dev_api_upload_aktiv': false,
+    });
+    AdminSession.entsperrt = true;
+    addTearDown(() => AdminSession.entsperrt = false);
+    await tippeJetztSenden(tester);
+    expect(find.text('Senden ist ausgeschaltet'), findsOneWidget);
+    expect(find.text('Erneut senden?'), findsNothing);
+  });
+
+  testWidgets('alter Eintrag ohne Admin: kein Versand (Run 526)',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'dev_api_upload_aktiv': true,
+    });
+    AdminSession.entsperrt = false;
+    await tippeJetztSenden(tester);
+    expect(find.text('Abrechnung zu alt'), findsOneWidget);
+    expect(find.text('Erneut senden?'), findsNothing);
+  });
+
+  testWidgets('alter Eintrag mit Admin: Sende-Rückfrage kommt (Run 526)',
+      (WidgetTester tester) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{
+      'dev_api_upload_aktiv': true,
+    });
+    AdminSession.entsperrt = true;
+    addTearDown(() => AdminSession.entsperrt = false);
+    await tippeJetztSenden(tester);
+    expect(find.text('Abrechnung zu alt'), findsNothing);
+    expect(find.text('Erneut senden?'), findsOneWidget);
   });
 }

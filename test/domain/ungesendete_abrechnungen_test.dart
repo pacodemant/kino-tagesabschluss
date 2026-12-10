@@ -101,4 +101,29 @@ void main() {
       DateTime(2026, 11, 26),
     ]);
   });
+
+  test('Sende-Zeitraum (Run 526): heute und 7 Tage zurück, älter nicht', () {
+    final DateTime jetztAnfang = DateTime(2026, 12, 3, 12);
+    expect(
+      UngesendeteAbrechnungen.imSendeZeitraum(
+        DateTime(2026, 12, 3),
+        jetzt: jetztAnfang,
+      ),
+      isTrue,
+    );
+    expect(
+      UngesendeteAbrechnungen.imSendeZeitraum(
+        DateTime(2026, 11, 26),
+        jetzt: jetztAnfang,
+      ),
+      isTrue,
+    );
+    expect(
+      UngesendeteAbrechnungen.imSendeZeitraum(
+        DateTime(2026, 11, 25),
+        jetzt: jetztAnfang,
+      ),
+      isFalse,
+    );
+  });
 }

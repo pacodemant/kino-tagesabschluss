@@ -22,25 +22,32 @@ class UngesendeteAbrechnungen {
     List<TagesabschlussFinal> verlauf, {
     DateTime? jetzt,
   }) {
-    final DateTime heute = DatumsHelper.logischerAbrechnungsTag(jetzt: jetzt);
-    final String heuteIso = DatumsHelper.isoDatum(heute);
-    // DateTime normalisiert einen negativen Tag in den Vormonat; über
-    // ISO-Strings verglichen, damit Sommer-/Winterzeit keine Rolle spielt.
-    final String grenzeIso = DatumsHelper.isoDatum(
-      DateTime(heute.year, heute.month, heute.day - maxTageZurueck),
-    );
+    final String heuteIso = DatumsHelper.logischesIsoDatum(jetzt: jetzt);
     final List<TagesabschlussFinal> treffer = verlauf.where((
       TagesabschlussFinal eintrag,
     ) {
       if (eintrag.gesendetAm != null) return false;
-      final String tagIso = DatumsHelper.isoDatum(eintrag.datum);
-      return tagIso.compareTo(heuteIso) < 0 &&
-          tagIso.compareTo(grenzeIso) >= 0;
+      return DatumsHelper.isoDatum(eintrag.datum).compareTo(heuteIso) < 0 &&
+          imSendeZeitraum(eintrag.datum, jetzt: jetzt);
     }).toList();
     treffer.sort(
       (TagesabschlussFinal a, TagesabschlussFinal b) =>
           b.datum.compareTo(a.datum),
     );
     return treffer;
+  }
+
+  /// Run 526 (Audit A6): Ob eine Abrechnung vom Tag [datum] noch von
+  /// jeder MA aus dem Verlauf gesendet werden darf — heute und die
+  /// [maxTageZurueck] Tage davor. Ältere (z. B. Test-Einträge aus der
+  /// Sandbox-Zeit) nur noch mit entsperrtem Admin.
+  static bool imSendeZeitraum(DateTime datum, {DateTime? jetzt}) {
+    final DateTime heute = DatumsHelper.logischerAbrechnungsTag(jetzt: jetzt);
+    // DateTime normalisiert einen negativen Tag in den Vormonat; über
+    // ISO-Strings verglichen, damit Sommer-/Winterzeit keine Rolle spielt.
+    final String grenzeIso = DatumsHelper.isoDatum(
+      DateTime(heute.year, heute.month, heute.day - maxTageZurueck),
+    );
+    return DatumsHelper.isoDatum(datum).compareTo(grenzeIso) >= 0;
   }
 }
