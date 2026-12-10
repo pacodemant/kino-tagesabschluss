@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528a: Doku: Fahrplan bis zum Go-Live (4.1.2027) und Plan der
+  persönlichen Einweisung AT/CO in .dev/stand.md; Entwurf der neuen
+  Bedienungsanleitung (.dev/bedienungsanleitung.md, zum Gegenlesen).
+  Kein App-Code außer Versionsstring. Lokal, nicht gepusht.
+
 - Run 528: Kartenarten vom Beleg-Scan (Audit B1): Abgleich ohne
   Leerzeichen/Bindestriche ("VPAY" = "V Pay"); eine Kartenart ohne
   passende Zeile (z. B. "electronic cash", "Amex") wird zur Zeile

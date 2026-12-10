@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 10.12.2026 · Run 528 · gepflegt von Claude Code
+Stand: 10.12.2026 · Run 528a · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -19,7 +19,66 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
   gepusht: Paco testet die Audit-Fixes erst auf dem iPhone, dann ein
   gemeinsamer Push (Paco-Wunsch 10.12.).
 
+## ▶ Fahrplan bis zum Go-Live (mit Paco 10.12.)
+
+Kritischer Pfad: Yannicks Live-Daten + Server -> Release auf seinem
+Server (Ziel 28.12.) -> Handys umstellen. Ohne AT/CO-Handys startet
+am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
+(Entscheidung bis ca. 30.12.; die Test-App kann nur in die Sandbox).
+
+- **bis 13.12.:** Paco testet Runs 525–528 (möglichst auch auf dem
+  SB-Android), dann "push". Paco fragt Schulungstermine AT/CO an.
+  Claude: Entwurf Bedienungsanleitung (.dev/bedienungsanleitung.md).
+- **14.–20.12.:** Anleitung fertig (Screenshots per Playwright, A4,
+  gleicher Text in die In-App-Hilfe = Code-Run, braucht "go").
+  18.12. Frist Yannick; ohne Antwort am Mo 21.12. anrufen und
+  zusätzlich klären: (a) A2 "erst archivieren, dann speichern"
+  umgesetzt? (b) Wer prüft in der 1. Woche jeden Morgen in FC, ob
+  je Standort genau eine Abrechnung für den Vortag da ist? (c) 7.3
+  Ansprechpartner vor Ort, Rundmail, Mello abgestimmt? (d) 2.9
+  Trinkgeld per Karte: Regel für die MA (CO weist es anders aus als
+  AT). Erste Schulungen möglich.
+- **21.–27.12.:** Release-Build neue Adresse + QR-Code (V3, "go"),
+  Browser-Test CORS von der neuen Adresse, D1 (Sandbox als Mangel).
+- **28.12.–3.1.:** SB-Handy umstellen (tagsüber, Checkliste), AT/CO
+  einrichten sobald da (vor Ort: TID, KK-Haken, Wechselgeld-Soll,
+  Getränkeliste). Anleitung ausgedruckt an alle drei Kassen.
+  Letzte Schulungen spätestens 3.1.
+- **Mo 4.1.:** erste echte Abrechnung, Papier parallel. Paco vor
+  Ort in AT oder CO, sonst telefonisch erreichbar.
+  **Di 5.1.:** mit Yannick in FC prüfen. 1. Woche täglich
+  Morgenkontrolle, Papier bis eine Woche fehlerfrei.
+- **Januar:** Pro -> Leseschlüssel -> Release geholt -> Repo privat;
+  Kino-eigener Anthropic-Key.
+
+**Persönliche Einweisung** (Paco macht die Schulung, 7.3):
+3 Personen CO · 3 Personen AT (Namen nicht im Repo). SB läuft
+über Weitergabe, Mello nicht nötig. Am besten während einer echten
+Abendschicht: MA rechnet selbst mit der App ab, Papier wie gewohnt,
+auf Pacos Testhandy mit Test-App, Standort AT bzw. CO, Versand in
+die Sandbox (Sandbox-IDs AT 3, CO 6 vorhanden). 30–45 Min: eine
+Abrechnung komplett, einmal bewusst "manuell eingeben", danach
+"was tun, wenn" (Senden klappt nicht, WLAN, vergessen, wen
+anrufen). Anleitung dalassen. Die sechs sind danach Ansprechpersonen
+für neue MA. Termine: Dienstpläne AT/CO nötig, Zeitraum ca. 15.12.
+bis 3.1.
+
+| Wer     | Standort | Termin | erledigt |
+| ------- | -------- | ------ | -------- |
+| CO 1    | CO       |        |          |
+| CO 2    | CO       |        |          |
+| CO 3    | CO       |        |          |
+| AT 1    | AT       |        |          |
+| AT 2    | AT       |        |          |
+| AT 3    | AT       |        |          |
+
 ## ▶ Was ich von dir brauche
+
+- **Bedienungsanleitung gegenlesen** (offen seit 10.12.):
+  .dev/bedienungsanleitung.md. Ton, Inhalt, Lücken; dazu die
+  offenen Fragen am Ende der Datei.
+- **Schulungstermine AT/CO** (offen seit 10.12.): Dienstpläne
+  besorgen, Termine in die Tabelle oben.
 
 1. **GitHub Pro abschließen** (entschieden 2.12., Paco richtet ein).
    Spätestens bevor das Repo privat wird (Phase 3, Januar); vorher
@@ -38,6 +97,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 
 ## ▶ Was ich als Nächstes mache
 
+- Fahrplan oben abarbeiten; jetzt: Anleitung nach deinem
+  Gegenlesen fertig machen (Screenshots).
 - Paket V4: A3, A6, A1, B1 fertig (lokal). Wartet auf Pacos
   iPhone-Test, dann Push. Danach die übrigen Funde; D1 kurz vor dem
   Go-Live.
@@ -121,6 +182,10 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   native Testbuilds, nicht die PWA.
 
 ## ▶ Verlauf (neueste oben)
+
+- 10.12. Run 528a: Fahrplan bis zum Go-Live + Plan Einweisung AT/CO
+  in diese Datei, Entwurf der neuen Bedienungsanleitung
+  (.dev/bedienungsanleitung.md). Lage: keine neue Yannick-Mail.
 
 - 10.12. Run 528: Audit B1 umgesetzt (Kartenart-Abgleich ohne
   Leerzeichen, unbekannte Kartenart bleibt erhalten, Summe bei
