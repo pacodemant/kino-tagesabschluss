@@ -9,6 +9,16 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528: Kartenarten vom Beleg-Scan (Audit B1): Abgleich ohne
+  Leerzeichen/Bindestriche ("VPAY" = "V Pay"); eine Kartenart ohne
+  passende Zeile (z. B. "electronic cash", "Amex") wird zur Zeile
+  "Unbekannte Kartenart" mit Auswahlliste statt still wegzufallen
+  (Scan-Popup zeigt sie rot mit dem gedruckten Namen). "Weiter" in
+  Schritt 2 prüft je Beleg: unbekannte Zeile ohne gewählte Kartenart
+  und Summe der Kartenarten = EC-Betrag (vorher erst beim Senden).
+  Regeln in lib/domain/kartenart_abgleich.dart mit Unit-Test. Lokal,
+  nicht gepusht.
+
 - Run 527: Flurbocash-Versand bricht beim Zeitlimit die Anfrage
   wirklich ab (Audit A1; http AbortableRequest -> AbortController im
   Browser), statt sie im Hintergrund weiterlaufen zu lassen. Damit

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:kino_bar_app/models/kassenzeile.dart';
+import 'package:kino_bar_app/domain/kartenart_abgleich.dart';
 import 'package:kino_bar_app/domain/tagesabschluss_berechnung.dart';
 import 'package:kino_bar_app/pages/tagesabschluss_schritt3_seite.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -1234,6 +1235,56 @@ class _TagesabschlussSchritt2SeiteState
         return false;
       }
     }
+
+    // Run 528 (Audit B1): Kartenarten je Beleg schon hier prüfen — vorher
+    // fiel ein Unterschied erst beim Senden in Schritt 3 auf.
+    for (int i = 0; i < _zahlungsartZeilen.length; i++) {
+      if (i >= _ecBelegeCent.length || _keinBelegMoeglichAktiv(i)) continue;
+      final List<ZahlungsartZeile> zeilen = _zahlungsartZeilen[i];
+      final ZahlungsartZeile? ohneName = zeilen
+          .where((ZahlungsartZeile z) =>
+              z.istUnbekannt &&
+              z.name.trim().isEmpty &&
+              z.betragCentWert != null)
+          .firstOrNull;
+      final int ecGesamtCent = _ecBelegeCent[i];
+      final bool summeOk = KartenartAbgleich.summePasst(
+        ecGesamtCent: ecGesamtCent,
+        zeilenBetraegeCent:
+            zeilen.map((ZahlungsartZeile z) => z.betragCentWert),
+      );
+      if (ohneName == null && summeOk) continue;
+
+      setState(() => _oeffneBelegZurBearbeitung(i));
+      final String tid = TidEingabe.bereinige(
+        i < _ecBelegLabels.length ? _ecBelegLabels[i] : '',
+      );
+      final String beiTerminal = tid.isEmpty ? '' : ' (Terminal $tid)';
+      final String meldung;
+      final FocusNode fokus;
+      if (ohneName != null) {
+        meldung = 'Bitte für '
+            '${TagesabschlussFormatierung.formatiereEuro(ohneName.betragCentWert!)}'
+            ' die Kartenart auswählen$beiTerminal.';
+        fokus = ohneName.betragFocusNode;
+      } else {
+        final int summe = zeilen.fold<int>(
+          0,
+          (int s, ZahlungsartZeile z) => s + (z.betragCentWert ?? 0),
+        );
+        meldung = 'Die Kartenarten ergeben zusammen '
+            '${TagesabschlussFormatierung.formatiereEuro(summe)}, laut Beleg '
+            'sind es ${TagesabschlussFormatierung.formatiereEuro(ecGesamtCent)}'
+            '$beiTerminal. Bitte die Beträge je Kartenart prüfen.';
+        final ZahlungsartZeile? ersteZeile = zeilen
+            .where((ZahlungsartZeile z) => z.zustand != ZeilenZustand.hidden)
+            .firstOrNull;
+        fokus = ersteZeile?.betragFocusNode ??
+            _kartenartenGesamtBetragFocusNode[i];
+      }
+      await _zeigeTidFehlerUndFokussiere(warnung: meldung, fokusNode: fokus);
+      return false;
+    }
     return true;
   }
 
@@ -2315,11 +2366,20 @@ class _TagesabschlussSchritt2SeiteState
     });
   }
 
-  bool _matchKartenart(String configName, String belegArt) {
-    if (belegArt.trim().isEmpty) return false;
-    final String c = configName.trim().toLowerCase();
-    final String b = belegArt.trim().toLowerCase();
-    return b.contains(c) || c.contains(b);
+  // Run 528 (Audit B1): Vergleich ohne Leerzeichen/Bindestriche, siehe
+  // KartenartAbgleich.
+  bool _matchKartenart(String configName, String belegArt) =>
+      KartenartAbgleich.passt(configName, belegArt);
+
+  /// Kartenart vom Beleg, die zu keiner Zeile passt (Run 528, Audit B1):
+  /// wird wie eine namenlose zur Zeile "Unbekannte Kartenart" mit
+  /// Auswahlliste, statt still wegzufallen.
+  bool _kartenartOhneZeile(String belegArt, List<ZahlungsartZeile> zeilen) {
+    if (belegArt.trim().isEmpty) return true;
+    return !zeilen.any(
+      (ZahlungsartZeile zeile) =>
+          !zeile.istUnbekannt && _matchKartenart(zeile.name, belegArt),
+    );
   }
 
   /// Baut eine reine Lese-Vorschau der Scan-Zahlungsarten für das
@@ -2335,6 +2395,15 @@ class _TagesabschlussSchritt2SeiteState
       if (z.art.trim().isEmpty) {
         vorschau.add(BelegScanZeilenVorschau(
           name: 'Unbekannte Kartenart',
+          betragCent: z.betragCent,
+          nichtLesbar: z.betragCent == null,
+          nameNichtLesbar: true,
+        ));
+        continue;
+      }
+      if (_kartenartOhneZeile(z.art, zeilen)) {
+        vorschau.add(BelegScanZeilenVorschau(
+          name: 'Unbekannte Kartenart „${z.art.trim()}“',
           betragCent: z.betragCent,
           nichtLesbar: z.betragCent == null,
           nameNichtLesbar: true,
@@ -2452,8 +2521,10 @@ class _TagesabschlussSchritt2SeiteState
       zeile.nichtPlausibel = origNichtPlausibel;
     }
 
+    final List<ZahlungsartZeile> bekannteZeilen =
+        List<ZahlungsartZeile>.of(_zahlungsartZeilen[belegIndex]);
     for (final ZahlungsartErgebnis z in geprueftes.zahlungsarten) {
-      if (z.art.trim().isEmpty && z.betragCent != null) {
+      if (z.betragCent != null && _kartenartOhneZeile(z.art, bekannteZeilen)) {
         final ZahlungsartZeile unbekannte =
             ZahlungsartZeile('', istUnbekannt: true);
         unbekannte.betragFocusNode

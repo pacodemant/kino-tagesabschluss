@@ -1,7 +1,7 @@
 # Project Context
 
 Projekt: Flutter-App „Schauburg Tagesabschluss"  
-Version: 0.9.180 · Run 527
+Version: 0.9.181 · Run 528
 
 Zweck: Unterstützung des Kino-Tagesabschlusses (Kassen- und Bargeldzählung)
 für mehrere Standorte der Schauburg GmbH.
@@ -158,7 +158,13 @@ Bei Sub-Runs (275a) den Buchstaben in den Versionsstring eintragen (r275a, nicht
 
 ---
 
-## Laufender Entwicklungsstand (Run 527)
+## Laufender Entwicklungsstand (Run 528)
+
+- Run 528 (Audit B1): lib/domain/kartenart_abgleich.dart
+  (KartenartAbgleich.passt normalisiert, summePasst). Schritt 2:
+  _matchKartenart delegiert, _kartenartOhneZeile -> Unbekannte-Zeile
+  auch bei unbekanntem Namen, _pruefePflichtfelderVorSchritt3 prüft je
+  Beleg Kartenart-Auswahl und Summe.
 
 - Run 527 (Audit A1): ApiUploadService._sendeMitAbbruch (ensure +
   settlements): http.AbortableRequest, beim Zeitlimit abortTrigger ->
