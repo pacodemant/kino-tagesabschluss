@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 11.12.2026 · Run 528b4 · gepflegt von Claude Code
+Stand: 11.12.2026 · Run 528b5 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -182,6 +182,9 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   native Testbuilds, nicht die PWA.
 
 ## ▶ Verlauf (neueste oben)
+
+- 11.12. Run 528b5: Fassung A auch als Word-Datei (.dev/anleitung/),
+  Paco probiert, ob er darin selbst am Design arbeiten mag.
 
 - 11.12. Run 528b3: Fassung B auch als PDF ("Anleitung Kassenapp KURZ
   (Fassung B).pdf" in .dev/anleitung/). Grauschleier auf den Screenshots
