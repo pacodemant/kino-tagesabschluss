@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #111; }
+.seite { width: 297mm; height: 210mm; padding: 9mm 11mm 8mm; position: relative; page-break-after: always; overflow: hidden; }
+.seite:last-child { page-break-after: auto; }
+.titel { background: #000; color: #fff; font: 600 25pt Helvetica, Arial, sans-serif; text-align: center; padding: 2.2mm 0 2.8mm; margin: -9mm -11mm 6mm; }
+.spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; height: calc(100% - 18mm); }
+.block { display: grid; grid-template-columns: 52mm 1fr; gap: 4mm; align-items: start; }
+.kopf { background: #ff9800; font: 700 15pt Helvetica, Arial, sans-serif; padding: 1.3mm 3mm 1.5mm; margin-bottom: 3mm; line-height: 1.15; }
+p { font-size: 9.6pt; line-height: 1.33; margin: 0 0 2.2mm; }
+.handy { width: 52mm; overflow: hidden; border-radius: 2mm; box-shadow: 0 0.6mm 2mm rgba(0,0,0,.35); }
+.handy img { width: 100%; display: block; }
+.ausschnitt { overflow: hidden; border-radius: 2mm; box-shadow: 0 0.6mm 2mm rgba(0,0,0,.35); position: relative; }
+.ausschnitt img { position: absolute; display: block; }
+.kursiv { font: italic 8.6pt/1.35 Helvetica, Arial, sans-serif; margin-top: 3mm; }
+.kursiv b { font-style: italic; }
+.hinweis { border-left: 1.2mm solid #ff9800; background: #fff3e0; padding: 1.8mm 2.5mm; font-size: 9.2pt; line-height: 1.3; margin: 2mm 0; }
+.offen { border: 0.4mm dashed #999; color: #777; padding: 2mm 3mm; font: italic 9pt Helvetica, Arial, sans-serif; margin-top: 3mm; }
+.fall { margin-bottom: 3.2mm; }
+.fall b.frage { display: block; font: 700 10.5pt Helvetica, Arial, sans-serif; margin-bottom: 0.8mm; }
+</style></head><body>
+
+<!-- SEITE 1 -->
+<section class="seite">
+  <div class="titel">Kassenabrechnung mit der Kassen-App</div>
+  <div class="spalten">
+    <div>
+      <div class="block">
+        <div class="handy" style="height:96mm"><img src="shots/50_startmenue_haken.png"></div>
+        <div>
+          <div class="kopf">0. Zusammenfassung</div>
+          <p>Nach dem Öffnen der App seht ihr diesen Screen. Tippt auf <b>Kassenabrechnung (4&nbsp;Schritte)</b> und die App wird Euch durch diese vier Schritte führen:</p>
+          <p><b>1.</b> Das gesamte <b>Bargeld zählen</b> (Personalgetränke bonieren, ggf. Schwund buchen, Kellnerportemonnaie nicht vergessen)</p>
+          <p><b>2. Umsätze eingeben</b> (Kino, Bistro, Ausgaben, Kassenschnitte/Tagesabrechnungen aller Kartenzahlungsterminals).</p>
+          <p><b>3. Übertrag auf Umschlag</b>: Die von der App errechneten Daten wie gewohnt auf den Abrechnungs<b>umschlag</b> schreiben und danach alles <b>an die Buchhaltung senden.</b> (Der Umschlag bleibt für die Abrechnung übrigens weiterhin bestehen).</p>
+          <p><b>4.</b> Tages-<b>Barumsatz stückeln</b>, und zwar so, dass keine großen Scheine oder Kupfermünzen im Wechselgeld für den nächsten Tag landen. Die Stückelung schlägt die App vor, ihr müsst nicht mehr rechnen und mit Geldscheinen jonglieren.</p>
+          <p>Ist die Abrechnung im Büro angekommen, zeigt das Startmenü einen <b>grünen Haken</b> am Button.</p>
+        </div>
+      </div>
+      <div class="kursiv">
+        Die Funktionen der anderen Buttons unterhalb dem „Kassenabrechnung“-Button sind für die Konfiguration der App bzw. Nice-to-haves und für den Hauptzweck der Abrechnung nicht wichtig:<br><br>
+        <b>Übertrag auf Umschlag</b>: wenn ihr die Daten für den Umschlag noch mal prüfen wollt, ohne noch mal durch die Abrechnung swipen zu müssen. Der Button wird erst aktiv nach einer abgeschlossenen Kassenabrechnung.<br>
+        <b>Wechselgeld prüfen</b>: Für die Frühschicht oder die Überprüfung nach der Tagesabrechnung.<br>
+        <b>Getränke auffüllen</b>: nice-to-have, für jeden Standort vorkonfiguriert – die Liste ist in der Reihenfolge sortiert, wie die Getränke im Regal stehen. Einfach ausprobieren oder wie gewohnt mit Kellnerblock und Kuli …<br>
+        <b>Einstellungen</b>: Einstellungen für die App<br>
+        <b>Verlauf</b>: Liste der letzten Abrechnungen, mit Vermerk „Gesendet“<br>
+        <b>Hilfe</b>: hier findet Ihr die Anleitung noch einmal
+      </div>
+    </div>
+    <div>
+      <div class="block">
+        <div>
+          <div class="handy" style="height:96mm"><img src="shots/10_schritt1.png"></div>
+          <div class="ausschnitt" style="width:52mm;height:35mm;margin-top:4mm">
+            <img src="shots/11_popup_erledigt.png" style="width:65.4mm;left:-6.7mm;top:-53.3mm">
+          </div>
+        </div>
+        <div>
+          <div class="kopf">Schritt 1: Bargeld zählen</div>
+          <p>Zuerst zählt ihr das Bargeld. Denkt an das <b>Kellnerportemonnaie</b>, das Bonieren der <b>Personalgetränke</b> und das Buchen von etwaigem <b>Schwund</b> sowie an eventuelle Umschläge mit losem Kleingeld (unter Sonstiges).</p>
+          <p>Für Scheine und Geldrollen tragt ihr nur die <b>Anzahl</b> ein, die App errechnet die Summen. Für die losen Münzen und etwaiges Geld in Umschlägen tragt Ihr die tatsächlichen <b>Beträge</b> ein. Die Beträge gebt Ihr in <b>Cent</b> ein, also ohne Komma, genau so, wie auch an den Kartenzahlungsterminals: für 2,20&nbsp;€ tippt ihr „220“ ein, die App setzt das Komma automatisch.</p>
+          <p>Kupfermünzen (5, 2 und 1 ct) tragt ihr ebenfalls unter <b>Lose Münzen</b> ein.</p>
+          <p>Eventuell vorhandene Umschläge mit losen Münzen und evtl. anderem gebt ihr unter <b>Sonstiges</b> ein.</p>
+          <p>Wenn Ihr alles gezählt habt, tippt ihr ganz unten auf den orangenen Button „Umsätze eingeben“. Die App fragt dann noch einmal kurz nach: <b>Alles erledigt?</b> Personalgetränke gebont, Schwund gebucht, ans Kellnerportemonnaie gedacht? (Im CO entfällt diese Frage.)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEITE 2 -->
+<section class="seite">
+  <div class="spalten" style="height:100%">
+    <div>
+      <div class="block">
+        <div>
+          <div class="handy" style="height:86mm"><img src="shots/23_schritt2_fertig.png"></div>
+          <div class="ausschnitt" style="width:44mm;height:43.1mm;margin-top:4mm">
+            <img src="shots/22_scan_ergebnis.png" style="width:55.35mm;left:-5.68mm;top:-38.3mm">
+          </div>
+        </div>
+        <div>
+          <div class="kopf">Schritt 2:<br>Umsätze ermitteln</div>
+          <p>Im nächsten Schritt ermittelt Ihr wie bisher die <b>Umsätze</b> für Kino und ggf. Bistro, etwaige <b>Ausgaben</b> und die <b>Kassenschnitte</b> der Kartenzahlungsterminals.</p>
+          <p>Zunächst zieht ihr von <b>allen</b> Kartenterminals den Kassenschnitt, auch von denen, über die heute nichts bezahlt wurde. Die Terminals eures Standorts stehen schon in der App. Statt nun alle Beträge manuell einzugeben, <b>fotografiert ihr die Belege einfach</b> (orangefarbenes Kamera-Symbol), die App liest die Daten und trägt sie automatisch ein.</p>
+          <p>Dazu legt ihr die Belege möglichst glatt auf den Tisch, <b>zieht sie, wenn nötig, glatt</b> und fotografiert jeden Beleg einzeln. Achtet darauf, dass das Foto scharf und deutlich ist und wenn das der Fall ist, bestätigt das Foto. Die App arbeitet kurz und zeigt dann an, was sie vom Beleg eingelesen hat.</p>
+          <p>Überprüft die Beträge und tippt dann auf „übernehmen“. Falls irgendetwas nicht stimmt, fotografiert den Beleg einfach noch mal („nochmal“). <b>Wenn der Beleg zu uneben, gewellt oder geknickt ist, werden einige Bereiche des Beleges unscharf und ggf. nicht korrekt erkannt.</b></p>
+        </div>
+      </div>
+      <p style="margin-top:2.5mm">Jeder eingelesene Beleg bekommt einen grünen Haken. Steht nach dem Scan „Unbekannte Kartenart“ da, wählt aus der Liste aus, welche Kartenart gemeint ist. Schließlich tippt ihr auf den orangefarbenen Button „Übertrag auf Umschlag“.</p>
+      <p>Wenn das Scannen mal nicht klappen will (z. B. kein Internet), tippt trotzdem auf „Übertrag auf Umschlag“: Die App zeigt euch, für welches Terminal noch ein Beleg fehlt, und dort könnt ihr die Beträge „manuell eingeben“.</p>
+      <div class="hinweis"><b>SB:</b> Am Kartenterminal der <b>Kinokasse (KK)</b> dürfen ausschließlich <b>Tickets</b> bezahlt werden, keine Getränke. Sonst stimmt die Abrechnung nicht: Die App rechnet den gesamten Kartenumsatz dieses Terminals zum Kino-SOLL.</div>
+    </div>
+    <div>
+      <div class="block">
+        <div>
+          <div class="handy" style="height:86mm"><img src="shots/30_schritt3.png"></div>
+          <div class="ausschnitt" style="width:44mm;height:27.2mm;margin-top:4mm">
+            <img src="shots/33_gesendet.png" style="width:55.35mm;left:-5.68mm;top:-46.3mm">
+          </div>
+        </div>
+        <div>
+          <div class="kopf">Schritt 3:<br>Übertrag auf Umschlag</div>
+          <p>Das Ausfüllen des Abrechnungsumschlages wird weiterhin beibehalten. Diese Seite zeigt die von der App errechneten Beträge an, die ihr einfach auf den Umschlag eintragt.</p>
+          <p>Steht unter der Differenz rot <b>„Großes Minus?“</b>, schaut bitte erst nach: Kellnerportemonnaie, Umschläge mit Kleingeld, Scheine unter der Münzgeldkassette.</p>
+          <p>Ist euch etwas aufgefallen, schreibt es ins Feld <b>„Hinweis / Kommentar“</b>.</p>
+          <p>Wenn Ihr das getan habt, müsst ihr die Abrechnung <b>ans Büro senden</b>. Dazu tippt ihr auf den orangefarbenen Button und bestätigt noch einmal. Die App meldet dann <b>„Abrechnung gesendet“</b>. Erst wenn Ihr die Abrechnung gesendet habt, kommt Ihr weiter zum nächsten Schritt, der Stückelung …</p>
+          <p>Habt ihr nach dem Senden noch etwas geändert, heißt der Button „Korrektur an Büro senden“: einfach noch mal tippen.</p>
+        </div>
+      </div>
+      <div class="block" style="margin-top:4mm">
+        <div class="handy" style="height:50mm"><img src="shots/40_schritt4.png"></div>
+        <div>
+          <div class="kopf">Schritt 4:<br>Stückelung des Bargeldes</div>
+          <p>Zum Schluss legt Ihr den Barumsatz des Tages in den Umschlag. Damit im Wechselgeld für den nächsten Tag keine großen Scheine liegen, empfiehlt die App eine entsprechende Stückelung. Wenn eine Zeile grün hinterlegt ist, kann der komplette, kurz vorher gezählte Stapel Scheine direkt in den Umschlag – ihr müsst ihn nicht noch mal zählen.</p>
+          <p>Jetzt noch Barumsatz und Belege in den Umschlag tun und … fertig.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEITE 3 -->
+<section class="seite">
+  <div class="spalten" style="height:100%">
+    <div>
+      <div class="kopf">Wenn mal was hakt</div>
+      <p style="margin-bottom:4mm">Keine Panik: Kaputt machen könnt ihr nichts. Alles, was ihr eintippt, bleibt auf dem Handy gespeichert, auch wenn ihr die App zwischendurch schließt.</p>
+      <div class="fall"><b class="frage">Senden klappt nicht?</b><p>Prüft, ob das Handy im <b>internen WLAN</b> ist (nicht im Gäste-WLAN), und tippt noch mal auf „Abrechnung an Büro senden“. Klappt es immer noch nicht: Umschlag und Stückelung trotzdem wie gewohnt fertig machen und Bescheid sagen. Die Abrechnung lässt sich später nachsenden.</p></div>
+      <div class="fall"><b class="frage">Rote Zeile im Startmenü „Abrechnung vom … nicht gesendet“?</b><p>Eine Abrechnung der letzten Tage ist nicht im Büro angekommen. Antippen und auf „Jetzt senden“ tippen.</p></div>
+      <div class="fall"><b class="frage">Abrechnung vergessen?</b><p>Bitte nicht einfach am nächsten Tag nachholen, sondern erst Bescheid sagen. Ab 5 Uhr morgens zählt die App alles zum neuen Tag.</p></div>
+      <div class="fall"><b class="frage">„Handy nicht fertig eingerichtet“ im Startmenü?</b><p>Bitte nichts in den Einstellungen verstellen, sondern Bescheid sagen.</p></div>
+      <div class="offen">Platzhalter: Trinkgeld per Karte – wie damit umgehen? Regel folgt nach Klärung mit Yannick (Frage 2.9).</div>
+    </div>
+    <div>
+      <div class="block">
+        <div class="ausschnitt" style="width:52mm;height:61mm">
+          <img src="shots/24_beleg_fehlt.png" style="width:65.4mm;left:-6.7mm;top:-40.3mm">
+        </div>
+        <div>
+          <div class="kopf">Beleg lässt sich nicht scannen?</div>
+          <p>Tippt in Schritt 2 auf „Übertrag auf Umschlag“. Dann erscheint dieser Hinweis mit dem Terminal, für das noch ein Beleg fehlt. Über <b>„manuell eingeben“</b> tragt ihr die Beträge vom Beleg von Hand ein.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body></html>

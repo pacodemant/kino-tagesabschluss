@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 10.12.2026 · Run 528a · gepflegt von Claude Code
+Stand: 11.12.2026 · Run 528b · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -182,6 +182,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   native Testbuilds, nicht die PWA.
 
 ## ▶ Verlauf (neueste oben)
+
+- 11.12. Run 528b: Pacos Anleitung (PDF vom September) als Fassung A
+  nachgebaut, aktualisiert, neue Screenshots (scripts/anleitung/, PDF
+  in ~/Downloads), 3 Seiten. Fassung B (.dev/bedienungsanleitung.md)
+  mit Pacos Antworten aktualisiert. Paco vergleicht A und B.
 
 - 10.12. Run 528a: Fahrplan bis zum Go-Live + Plan Einweisung AT/CO
   in diese Datei, Entwurf der neuen Bedienungsanleitung

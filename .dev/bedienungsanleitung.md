@@ -1,10 +1,11 @@
 # Bedienungsanleitung Kassenabrechnung (ENTWURF)
 
-Stand: Run 528a · 10.12.2026 · Entwurf zum Gegenlesen durch Paco.
-Ziel: 2 Seiten A4 zum Auslegen an der Kasse (SB, AT, CO), derselbe
-Text später in der In-App-Hilfe. Screenshots kommen erst nach dem
-Gegenlesen (Beispiel-Standort CO). Alle Knopf- und Dialogtexte in
-„…“ sind aus dem Code übernommen (Stand Run 528).
+Stand: Run 528b · 11.12.2026 · Fassung B (Claude, kurz) zum
+Vergleich mit Fassung A (Pacos Anleitung vom September, nachgebaut
+und aktualisiert, mit Screenshots: scripts/anleitung/, PDF in
+~/Downloads, nicht im Repo). Pacos Antworten vom 11.12. sind
+eingearbeitet. Alle Knopf- und Dialogtexte in „…“ sind aus dem Code
+übernommen und im Browser geprüft (Stand Run 528).
 
 ---
 
@@ -37,12 +38,9 @@ orangefarbener Knopf zum nächsten Schritt.
 - Bei losen Münzen und Umschlägen („Sonstiges“) tragt ihr den
   **Betrag in Cent** ein, ohne Komma, wie am Kartenterminal: „340“
   heißt 3,40 €.
-- Kupfergeld da? Schalter „Kupfermünzen (1, 2, 5 ct)“ an.
+- Kupfermünzen (5, 2, 1 ct) gehören einfach mit zu den „Losen
+  Münzen“.
 - Kellnerportemonnaie nicht vergessen!
-- Hast du Geld aus der Wechselgeldkasse genommen, um morgen
-  Kleingeld zu holen? Dann Schalter „Wechselgeldentnahme“ an,
-  Betrag und Grund eintragen und eine gut sichtbare Notiz für die
-  Frühschicht in die Wechselgeldkasse legen.
 - Weiter mit **„Umsätze eingeben (2/4)“**. *(Nicht in CO:)* Die
   App fragt dann noch kurz „Alles erledigt?“: Personalgetränke
   gebont, Schwund gebucht, Kellnerportemonnaie gezählt?
@@ -58,7 +56,11 @@ orangefarbener Knopf zum nächsten Schritt.
   hat. Passt alles? Übernehmen. Passt was nicht? Einfach nochmal
   fotografieren.
 - Scannen klappt nicht (kein Internet, Beleg zerknittert)? Tippt
-  auf **„manuell eingeben“** und tragt die Beträge ab.
+  trotzdem auf „Übertrag auf Umschlag“: Die App zeigt „Beleg fehlt“
+  mit dem Terminal, dort **„manuell eingeben“** antippen.
+- **SB:** Am Terminal der Kinokasse (KK) nur Tickets bezahlen
+  lassen, keine Getränke. Die App rechnet den ganzen Kartenumsatz
+  dieses Terminals zum Kino-SOLL, sonst stimmt die Abrechnung nicht.
 - Steht da „Unbekannte Kartenart“? Dann wählt aus der Liste, welche
   Kartenart das ist.
 - Weiter mit **„Übertrag auf Umschlag (3/4)“**.
@@ -95,7 +97,7 @@ im Büro angekommen.
 Keine Panik, nichts ist weg: Eure Eingaben sind gespeichert.
 Prüft, ob das Handy im internen WLAN ist, und tippt nochmal auf
 „Abrechnung an Büro senden“. Geht's immer noch nicht? Dann macht
-erstmal den Umschlag wie gewohnt fertig und sagt Paco Bescheid.
+erstmal den Umschlag wie gewohnt fertig und sagt Bescheid.
 
 **Rote Zeile im Startmenü „Abrechnung vom … nicht gesendet“?**
 Da ist eine Abrechnung von einem der letzten Tage nicht im Büro
@@ -106,12 +108,12 @@ Kein Problem. Statt „senden“ steht dann „Korrektur an Büro
 senden“. Einmal tippen, dann hat das Büro die neue Version.
 
 **Abrechnung vergessen?**
-Bitte nicht einfach am nächsten Tag nachholen, sondern erst Paco
-anrufen. Hintergrund: Ab 5 Uhr morgens zählt die App alles zum
+Bitte nicht einfach am nächsten Tag nachholen, sondern erst
+Bescheid sagen. Hintergrund: Ab 5 Uhr morgens zählt die App alles zum
 neuen Tag.
 
 **„Handy nicht fertig eingerichtet“ im Startmenü?**
-Nicht selbst rumstellen, Paco anrufen. Das ist sein Job.
+Nicht selbst rumstellen, Bescheid sagen.
 
 **Und sonst?**
 
@@ -123,31 +125,22 @@ Nicht selbst rumstellen, Paco anrufen. Das ist sein Job.
   Kellnerblock geht auch.
 - **Einstellungen**: braucht ihr nicht.
 
-**Fragen, Probleme, Ideen?**
-Paco: [Telefonnummer] · vor Ort: [Ansprechperson Standort]
+**Trinkgeld per Karte**
+[Platzhalter: Regel folgt nach Klärung mit Yannick, Frage 2.9]
 
 ---
 
-## Offene Punkte für Paco (nicht Teil der Anleitung)
+## Entscheidungen Paco (11.12.2026)
 
-1. **Ton:** „ihr“ wie in der App-Hilfe. Passt das, oder lieber „du“?
-2. **Telefonnummer + Ansprechperson vor Ort:** Was soll da stehen?
-   Hängt an der Yannick-Frage 7.3 (wer ist vor Ort zuständig).
-3. **Trinkgeld per Karte:** Bisher fehlt es bewusst. Eine Regel
-   gibt es erst, wenn Yannick 2.9 beantwortet hat. Danach als
-   eigener Punkt auf Seite 2?
-4. **„Abrechnung vergessen? Paco anrufen“:** So aus Audit C1
-   übernommen. Ok, dass du dafür die Anlaufstelle bist?
-5. **„Senden klappt nicht → Umschlag trotzdem fertig machen“:**
-   Habe ich so formuliert, weil die Stückelung seit Run 447 auch
-   ohne bestätigten Versand freigegeben ist. Bitte bestätigen, dass
-   das fachlich so gewollt ist.
-6. **Wechselgeldentnahme:** Kommt das in AT/CO überhaupt vor? Sonst
-   kann der Punkt aus der Anleitung raus. In der App ist der
-   Schalter standardmäßig aus.
-7. **Weggelassen** (zu selten oder nur Admin): Differenz im
-   Anfangsbestand, „Kein Beleg möglich“, Übertrag auf Umschlag im
-   Startmenü, Sprachen/Hilfe. Soll etwas davon doch rein?
-8. **SB-Besonderheiten** (3 Terminals, „Kino SOLL (KK)“): Die
-   Anleitung ist bewusst allgemein gehalten. Reicht das für die SB,
-   oder braucht sie einen Zusatz?
+1. Ton „ihr“: passt.
+2. Keine Telefonnummer/Ansprechperson in der Anleitung (ist bekannt).
+3. Trinkgeld fehlt: Platzhalter, Regel nach Yannick 2.9.
+4./5. Senden klappt nicht -> Umschlag trotzdem fertig machen
+   (fachlich bestätigt). „Abrechnung vergessen“ jetzt mit „Bescheid
+   sagen“ statt „Paco anrufen“ (passt zu 2.; bitte bestätigen).
+6. Wechselgeldentnahme: raus (kommt in AT/CO vermutlich nicht vor).
+7. Selten/Admin-Punkte: weggelassen.
+8. KK-Terminal: Regel „nur Tickets“ aufgenommen (SB).
+Korrektur Claude: Einen Kupfer-Schalter gibt es seit Run 492c nicht
+mehr, Kupfer steht direkt unter „Lose Münzen“ (Entwurf vom 10.12.
+war falsch).

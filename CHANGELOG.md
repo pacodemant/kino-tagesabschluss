@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b: Doku/Werkzeug: Bedienungsanleitung Fassung A (Pacos
+  Anleitung nachgebaut, 3 Seiten A4 quer, neue Screenshots) und
+  Fassung B (.dev/bedienungsanleitung.md) aktualisiert. Neu
+  scripts/anleitung/: Screenshots einer SB-Abrechnung im Browser mit
+  erfundenen TIDs und Testantworten für Flurbocash/Belegscan, PDF per
+  Chrome. Kein App-Code außer Versionsstring. Lokal, nicht gepusht.
+
 - Run 528a: Doku: Fahrplan bis zum Go-Live (4.1.2027) und Plan der
   persönlichen Einweisung AT/CO in .dev/stand.md; Entwurf der neuen
   Bedienungsanleitung (.dev/bedienungsanleitung.md, zum Gegenlesen).
