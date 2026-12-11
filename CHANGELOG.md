@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b6: Word-Weg für die Anleitung wieder entfernt (word.js,
+  docx-Paket, .docx): In Pages erschien das Dokument leer (Paco).
+  Lokal.
+
 - Run 528b5: Anleitung Fassung A zusätzlich als Word-Datei zum
   Weiterbearbeiten in Pages/Word (scripts/anleitung/word.js liest
   anleitung.html, Bilder als exakte Ausschnitte; npm-Paket docx in

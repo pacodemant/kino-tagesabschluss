@@ -1,8 +1,0 @@
-{
-  "name": "anleitung",
-  "private": true,
-  "description": "Bedienungsanleitung: PDF (pdf.js) und Word (word.js) aus anleitung.html",
-  "dependencies": {
-    "docx": "^9.16.2"
-  }
-}
