@@ -9,6 +9,10 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b4: Anleitungs-PDFs liegen jetzt im Projektordner unter
+  .dev/anleitung/ (per .gitignore nicht in Git) statt in ~/Downloads.
+  Screenshots liegen lokal unter scripts/anleitung/shots/ (Paco). Lokal.
+
 - Run 528b3: Anleitung: Fassung B (Kurzfassung) auch als PDF
   (scripts/anleitung/kurz.html, A4 hoch, 2 Seiten, kleine
   Screenshots je Schritt). Schatten um die Screenshots durch dünnen

@@ -1,6 +1,7 @@
 // Rendert eine Anleitungs-HTML zu PDF (Seitenformat aus @page der HTML)
 // plus Vorschau-PNGs je section.seite.
 // Aufruf: node pdf.js <ziel.pdf> [anleitung.html | kurz.html]
+// Ziel-PDFs gehören nach .dev/anleitung/ (Projektordner, nicht Downloads).
 const path = require('path');
 const { chromium } = require(path.join(__dirname, '..', 'e2e', 'node_modules', 'playwright'));
 (async () => {

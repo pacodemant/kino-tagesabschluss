@@ -3,7 +3,7 @@
 Stand: Run 528b · 11.12.2026 · Fassung B (Claude, kurz) zum
 Vergleich mit Fassung A (Pacos Anleitung vom September, nachgebaut
 und aktualisiert, mit Screenshots: scripts/anleitung/, PDF in
-~/Downloads, nicht im Repo). Diese Fassung B gibt es als PDF über
+.dev/anleitung/, nicht in Git). Diese Fassung B gibt es als PDF über
 scripts/anleitung/kurz.html (Text bei Änderungen dort nachziehen). Pacos Antworten vom 11.12. sind
 eingearbeitet. Alle Knopf- und Dialogtexte in „…“ sind aus dem Code
 übernommen und im Browser geprüft (Stand Run 528).
