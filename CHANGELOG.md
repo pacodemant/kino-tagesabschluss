@@ -9,6 +9,9 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b2: Anleitung Fassung A, Schritt 3: zusätzlicher Ausschnitt
+  mit Differenz, Kommentarfeld und Senden-Knopf (Paco). Lokal.
+
 - Run 528b: Doku/Werkzeug: Bedienungsanleitung Fassung A (Pacos
   Anleitung nachgebaut, 3 Seiten A4 quer, neue Screenshots) und
   Fassung B (.dev/bedienungsanleitung.md) aktualisiert. Neu
