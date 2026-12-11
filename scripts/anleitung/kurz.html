@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<!-- Fassung B (Kurzfassung) der Bedienungsanleitung, Text aus
+     .dev/bedienungsanleitung.md. Rendern: node pdf.js <ziel.pdf> kurz.html -->
+<style>
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif; color: #111; }
+.seite { width: 210mm; height: 297mm; padding: 10mm 13mm 9mm; position: relative; page-break-after: always; overflow: hidden; }
+.seite:last-child { page-break-after: auto; }
+.titel { background: #000; color: #fff; font: 600 21pt Helvetica, Arial, sans-serif; text-align: center; padding: 2.2mm 0 2.8mm; margin: -10mm -13mm 5mm; }
+.kopf { background: #ff9800; font: 700 13pt Helvetica, Arial, sans-serif; padding: 1.2mm 3mm 1.4mm; margin-bottom: 2.2mm; line-height: 1.15; }
+p, li { font-size: 9.6pt; line-height: 1.32; }
+p { margin: 0 0 2mm; }
+ul { margin: 0 0 2mm; padding-left: 4.5mm; }
+li { margin-bottom: 1mm; }
+.schritt { display: grid; grid-template-columns: 31mm 1fr; gap: 5mm; margin-bottom: 3mm; align-items: start; }
+.handy { width: 31mm; overflow: hidden; border-radius: 1.6mm; border: 0.3mm solid #b9a6a6; }
+.handy img { width: 100%; display: block; }
+.hinweis { border-left: 1.2mm solid #ff9800; background: #fff3e0; padding: 1.6mm 2.5mm; font-size: 9.6pt; line-height: 1.3; margin: 0 0 4mm; }
+.fall { margin-bottom: 3.6mm; }
+.fall b.frage { display: block; font: 700 10.8pt Helvetica, Arial, sans-serif; margin-bottom: 0.8mm; }
+.offen { border: 0.4mm dashed #999; color: #777; padding: 2mm 3mm; font: italic 9.4pt Helvetica, Arial, sans-serif; }
+.unten { display: grid; grid-template-columns: 1fr 42mm; gap: 6mm; align-items: start; }
+.fuss { position: absolute; left: 13mm; right: 13mm; bottom: 7mm; font: italic 8pt Helvetica, Arial, sans-serif; color: #888; text-align: right; }
+</style></head><body>
+
+<!-- SEITE 1 -->
+<section class="seite">
+  <div class="titel">Kassenabrechnung mit der App – kurz &amp; knapp</div>
+
+  <div class="kopf">Moin!</div>
+  <p>Ab dem 4. Januar macht ihr die Kassenabrechnung mit der App. Die Abrechnung geht dann direkt ans Büro. Den Umschlag gibt's weiterhin, nur rechnen müsst ihr nicht mehr: Das macht die App. Kartenbelege fotografiert ihr einfach ab, statt sie abzutippen.</p>
+  <p>Keine Sorge: Kaputt machen könnt ihr nichts. Alles, was ihr eintippt, bleibt auf dem Handy gespeichert, auch wenn ihr die App zwischendurch zumacht.</p>
+  <div class="hinweis"><b>Wichtig:</b> Das Handy muss im <b>internen WLAN</b> sein, nicht im Gäste-WLAN. Sonst kommt die Abrechnung nicht im Büro an.</div>
+  <p>Startet die App und tippt auf <b>„Kassenabrechnung (4&nbsp;Schritte)“</b>. Folgt einfach den Schritten. Unten führt euch jeweils ein orangefarbener Knopf zum nächsten Schritt.</p>
+
+  <div class="schritt">
+    <div class="handy" style="height:44mm"><img src="shots/10_schritt1.png"></div>
+    <div>
+      <div class="kopf">1. Bargeld zählen</div>
+      <ul>
+        <li>Bei Scheinen und Rollen tragt ihr nur die <b>Anzahl</b> ein, also „3“ für drei Fünfziger, nicht „150“.</li>
+        <li>Bei losen Münzen und Umschlägen („Sonstiges“) tragt ihr den <b>Betrag in Cent</b> ein, ohne Komma, wie am Kartenterminal: „340“ heißt 3,40&nbsp;€. Kupfermünzen (5, 2, 1&nbsp;ct) gehören einfach mit zu den „Losen Münzen“.</li>
+        <li><b>Kellnerportemonnaie</b> nicht vergessen!</li>
+        <li>Weiter mit <b>„Umsätze eingeben (2/4)“</b>. Die App fragt dann noch kurz „Alles erledigt?“: Personalgetränke gebont, Schwund gebucht, Kellnerportemonnaie gezählt? (In CO entfällt diese Frage.)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="schritt">
+    <div class="handy" style="height:52mm"><img src="shots/23_schritt2_fertig.png"></div>
+    <div>
+      <div class="kopf">2. Umsätze eingeben</div>
+      <ul>
+        <li>Kino SOLL (und, wo es ein Bistro gibt, Bistro SOLL) aus dem Kassensystem eintragen. Ausgaben mit Quittung unter „Ausgaben“.</li>
+        <li>Kassenschnitt an <b>jedem</b> Kartenterminal ziehen, auch wenn heute niemand mit Karte gezahlt hat.</li>
+        <li><b>„Beleg scannen“</b>: Beleg glatt auf den Tisch legen, scharf fotografieren, kurz warten. Passt alles? Übernehmen. Passt was nicht? Einfach nochmal fotografieren. Steht da „Unbekannte Kartenart“, wählt ihr aus der Liste, welche es ist.</li>
+        <li>Scannen klappt nicht? Tippt trotzdem auf „Übertrag auf Umschlag“: Die App zeigt „Beleg fehlt“, dort <b>„manuell eingeben“</b> antippen.</li>
+        <li><b>SB:</b> Am Terminal der Kinokasse (KK) <b>nur Tickets</b> bezahlen lassen, keine Getränke. Die App rechnet den ganzen Kartenumsatz dieses Terminals zum Kino-SOLL.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="schritt">
+    <div class="handy" style="height:40mm"><img src="shots/30_schritt3.png"></div>
+    <div>
+      <div class="kopf">3. Übertrag auf Umschlag und senden</div>
+      <ul>
+        <li>Die App zeigt euch, was auf den Umschlag gehört. Wie gewohnt abschreiben.</li>
+        <li>Rot <b>„Großes Minus?“</b>: Meist steckt das Geld noch im Kellnerportemonnaie, in einem Umschlag mit Kleingeld oder unter der Münzgeldkassette. Erst nachsehen, dann weiter.</li>
+        <li>Ist euch was aufgefallen? Ab ins Feld „Hinweis / Kommentar“.</li>
+        <li>Tippt auf <b>„Abrechnung an Büro senden“</b>. Erscheint „Abrechnung gesendet“, hat alles geklappt.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="schritt" style="margin-bottom:0">
+    <div class="handy" style="height:34mm"><img src="shots/40_schritt4.png"></div>
+    <div>
+      <div class="kopf">4. Stückelung</div>
+      <ul>
+        <li>Tippt auf <b>„Barumsatz f. Umschlag stückeln“</b>. Die App sagt euch, welche Scheine und Münzen in den Umschlag kommen, damit im Wechselgeld kein großes Geld liegt.</li>
+        <li>Ist eine Zeile <b>grün</b>, kommt der ganze Stapel so in den Umschlag. Nochmal zählen müsst ihr dann nicht.</li>
+        <li>Barumsatz und Belege in den Umschlag: fertig! Im Startmenü steht dann ein <b>grüner Haken</b>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SEITE 2 -->
+<section class="seite">
+  <div class="titel">Wenn was hakt</div>
+
+  <div class="fall"><b class="frage">Senden klappt nicht?</b>
+    <p>Keine Panik, nichts ist weg: Eure Eingaben sind gespeichert. Prüft, ob das Handy im <b>internen WLAN</b> ist, und tippt nochmal auf „Abrechnung an Büro senden“. Geht's immer noch nicht? Dann macht erstmal den Umschlag wie gewohnt fertig und sagt Bescheid.</p></div>
+
+  <div class="fall"><b class="frage">Rote Zeile im Startmenü „Abrechnung vom … nicht gesendet“?</b>
+    <p>Da ist eine Abrechnung von einem der letzten Tage nicht im Büro angekommen. Antippen, dann auf „Jetzt senden“ tippen.</p></div>
+
+  <div class="fall"><b class="frage">Nach dem Senden noch was geändert?</b>
+    <p>Kein Problem. Statt „senden“ steht dann „Korrektur an Büro senden“. Einmal tippen, dann hat das Büro die neue Version.</p></div>
+
+  <div class="fall"><b class="frage">Abrechnung vergessen?</b>
+    <p>Bitte nicht einfach am nächsten Tag nachholen, sondern erst Bescheid sagen. Hintergrund: Ab 5 Uhr morgens zählt die App alles zum neuen Tag.</p></div>
+
+  <div class="fall"><b class="frage">„Handy nicht fertig eingerichtet“ im Startmenü?</b>
+    <p>Nicht selbst rumstellen, Bescheid sagen.</p></div>
+
+  <div class="kopf" style="margin-top:6mm">Und sonst?</div>
+  <div class="unten">
+    <ul>
+      <li><b>Wechselgeld prüfen</b>: Wenn ihr nach der Abrechnung nochmal sichergehen wollt. Stimmt das Wechselgeld, stimmt in der Regel auch die Abrechnung.</li>
+      <li><b>Verlauf</b>: alle Abrechnungen der letzten Tage zum Nachsehen.</li>
+      <li><b>Getränke auffüllen</b>: Liste in Regal-Reihenfolge. Freiwillig, Kellnerblock geht auch.</li>
+      <li><b>Einstellungen</b>: braucht ihr nicht.</li>
+    </ul>
+    <div class="handy" style="width:42mm;height:66mm"><img src="shots/50_startmenue_haken.png"></div>
+  </div>
+
+  <div class="kopf" style="margin-top:6mm">Trinkgeld per Karte</div>
+  <div class="offen">Platzhalter: Regel folgt nach Klärung mit Yannick (Frage 2.9).</div>
+  <div class="fuss">ENTWURF · Fassung B (kurz) · Stand 11.12.2026</div>
+</section>
+
+</body></html>

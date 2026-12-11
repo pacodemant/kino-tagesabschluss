@@ -9,6 +9,13 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b3: Anleitung: Fassung B (Kurzfassung) auch als PDF
+  (scripts/anleitung/kurz.html, A4 hoch, 2 Seiten, kleine
+  Screenshots je Schritt). Schatten um die Screenshots durch dünnen
+  Rand ersetzt: Die Mac-Vorschau legte den Schatten als grauen
+  Schleier über die Bilder, sodass sie nicht im App-Rosa erschienen
+  (Paco). pdf.js nimmt jetzt die HTML-Datei als 2. Argument. Lokal.
+
 - Run 528b2: Anleitung Fassung A, Schritt 3: zusätzlicher Ausschnitt
   mit Differenz, Kommentarfeld und Senden-Knopf (Paco). Lokal.
 
