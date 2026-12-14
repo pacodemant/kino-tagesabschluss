@@ -1,6 +1,6 @@
 # Projektstand Kassenabrechnung
 
-Stand: 11.12.2026 · Run 528b6 · gepflegt von Claude Code
+Stand: 14.12.2026 · Run 528b7 · gepflegt von Claude Code
 
 Einstieg für jede Session. Oben die Lage auf einen Blick, darunter
 die Details. Claude hält diese Datei nach jedem Schritt aktuell.
@@ -17,7 +17,8 @@ die Details. Claude hält diese Datei nach jedem Schritt aktuell.
 - **Test-App (GitHub Pages):** Build läuft (zuletzt grün: Run 524e,
   4.12.), Version 0.9.177. Ab Run 525 wird nur lokal committet, nicht
   gepusht: Paco testet die Audit-Fixes erst auf dem iPhone, dann ein
-  gemeinsamer Push (Paco-Wunsch 10.12.).
+  gemeinsamer Push (Paco-Wunsch 10.12.). Sicherung der lokalen
+  Commits auf GitHub: Branch backup-dez (löst keinen Build aus).
 
 ## ▶ Fahrplan bis zum Go-Live (mit Paco 10.12.)
 
@@ -52,7 +53,8 @@ am 4.1. nur SB, AT/CO bleiben auf Papier, bis die Handys da sind
   Kino-eigener Anthropic-Key.
 
 **Persönliche Einweisung** (Paco macht die Schulung, 7.3):
-3 Personen CO · 3 Personen AT (Namen nicht im Repo). SB läuft
+3 Personen CO · 3 Personen AT (Namen und Termine nur lokal:
+secrets/einweisung_namen.md). SB läuft
 über Weitergabe, Mello nicht nötig. Am besten während einer echten
 Abendschicht: MA rechnet selbst mit der App ab, Papier wie gewohnt,
 auf Pacos Testhandy mit Test-App, Standort AT bzw. CO, Versand in
@@ -182,6 +184,11 @@ gebündelt (1 Paket = meist 1 Run). Titel in "…" = Punkt in TODO.md.
   native Testbuilds, nicht die PWA.
 
 ## ▶ Verlauf (neueste oben)
+
+- 14.12. Run 528b7: Lokale Commits auf Branch backup-dez gesichert,
+  Namen der Einzuweisenden aus dieser Datei entfernt (Repo ist
+  öffentlich). Fassung A liegt jetzt auch als Canva-Design (Ordner
+  "Kassenapp"), Importfehler dort korrigiert.
 
 - 11.12. Run 528b5/b6: Word-Datei probiert, in Pages leer -> wieder
   entfernt. Paco nutzt Affinity; Design-Weg wird geklärt.

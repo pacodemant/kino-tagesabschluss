@@ -9,6 +9,11 @@ unbegrenzt wächst — sie wird vor jedem Eintrag vollständig gelesen.
 
 ## Unreleased
 
+- Run 528b7: Doku: Namen der Einzuweisenden aus .dev/stand.md
+  entfernt, sie liegen nur noch lokal in secrets/. Sicherung der
+  lokalen Commits auf dem Branch backup-dez. Kein App-Code außer
+  Versionsstring. Nicht auf master gepusht.
+
 - Run 528b6: Word-Weg für die Anleitung wieder entfernt (word.js,
   docx-Paket, .docx): In Pages erschien das Dokument leer (Paco).
   Lokal.
